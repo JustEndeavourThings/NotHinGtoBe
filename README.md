@@ -1,6 +1,8 @@
 # NotHinGtoBe
 
-Web, API and mobile security notes in simple English.
+A structured reference for web, API and mobile application penetration testing. Each topic explains the vulnerability, its impact, how to test for it and how to fix it, in clear and simple English.
+
+## Contents
 
 | Area | Pages | Practice |
 |---|---|---|
@@ -11,40 +13,41 @@ Web, API and mobile security notes in simple English.
 
 > For learning and authorized testing only. Test systems you own or have written permission to test.
 
-## About me
+## About the author
 
-I'm **Zeeshan Siddique**, a penetration tester. I work in VAPT (vulnerability assessment and penetration testing): I look for security weaknesses in applications, show what they could lead to, and explain how to fix them.
+**Zeeshan Siddique** | Penetration Tester, Vulnerability Assessment and Penetration Testing (VAPT)
 
-| | |
+I assess the security of web, API, mobile and desktop applications. My work covers finding vulnerabilities, confirming their real impact, and giving development teams clear steps to fix them.
+
+| Area | Experience and tools |
 |---|---|
-| **What I test** | Websites, APIs, mobile apps, desktop (thick client) apps and VS Code extensions |
-| **Tools I use often** | Burp Suite, Frida, objection, jadx, apktool, MobSF, SQLMap |
-| **Also learning** | Active Directory, Windows privilege escalation and cloud security |
+| **Web and API security** | OWASP Top 10 and OWASP API Security Top 10, manual testing with Burp Suite, SQLMap |
+| **Mobile security** | Android and iOS static and dynamic analysis with Frida, objection, jadx, apktool and MobSF |
+| **Desktop and developer tools** | Thick client applications and VS Code extensions |
+| **Current study** | Active Directory, Windows privilege escalation and cloud security |
 
-I made this repository to keep my notes in one place, and to make them easy for others to understand.
+### Professional development
 
-## My pentesting journey
+| Stage | Focus | Training and practice |
+|---|---|---|
+| 1 | Systems and networking | NDG Linux Essentials, CCNA |
+| 2 | Security operations | CyberOps Associate |
+| 3 | Web application security | PortSwigger Web Security Academy, TryHackMe |
+| 4 | API security | OWASP API Security Top 10, API labs and a capture the flag (CTF) challenge |
+| 5 | Mobile application security | InsecureShop, AndroGoat, DVIA-v2 |
+| 6 | Network and Active Directory security | CPTS study topics |
+| 7 | Cloud security | Multi-Cloud Red Team Analyst (MCRTA) study |
 
-| Stage | What I studied or practised |
-|---|---|
-| **1. The basics** | Linux (NDG Linux Essentials) and networking (CCNA) |
-| **2. Security foundations** | CyberOps Associate: how attacks are noticed and handled |
-| **3. Web security** | The OWASP Top 10, with labs from PortSwigger Web Security Academy and TryHackMe |
-| **4. APIs** | The OWASP API Top 10, API labs and a capture the flag (CTF) challenge |
-| **5. Mobile apps** | Android and iOS testing, with practice apps such as InsecureShop, AndroGoat and DVIA-v2 |
-| **6. Networks and Windows** | CPTS topics: Nmap, footprinting, Metasploit, Windows privilege escalation and Active Directory |
-| **7. Cloud** | MCRTA (Multi-Cloud Red Team Analyst) |
+### Working principles
 
-What I keep in mind along the way:
+- **Authorization first.** Testing takes place only with written permission and within the agreed scope.
+- **Manual verification.** Tool results are confirmed by hand before they are reported.
+- **Clear reporting.** Each finding explains the risk, the evidence and the fix.
+- **Confidentiality.** Client names and data are left out of these notes.
 
-- **Understand it first.** Know why an attack works before using a tool.
-- **Check by hand.** A scanner result is only a starting point.
-- **Write it down.** Clear notes save time on the next test.
-- **Always have permission.** Test only what you are allowed to test.
+## Getting started
 
-## Quick links
-
-| You want to | Open |
+| Goal | Start with |
 |---|---|
 | Learn the basics | [OWASP Top 10 at a glance](web-security/01-owasp-top-10.md), then [Basics and key terms](web-security/02-basics.md) |
 | Do your first lab | [Broken access control](web-security/03-broken-access-control.md) |
@@ -54,7 +57,12 @@ What I keep in mind along the way:
 | Test an iOS app | [iOS test checklist](ios-pentesting/04-test-checklist.md) |
 | Find a command | [SQLMap and SQL injection commands](web-security/09-sqlmap-and-sqli.md) |
 
-## Web security
+## Topic index
+
+Select an area to see all its pages.
+
+<details>
+<summary><b>Web security</b></summary>
 
 ### Start here
 
@@ -159,7 +167,10 @@ Small commands to remember.
 |---|---|---|
 | [Tools and reminders](web-security/47-tools-and-reminders.md) | Small commands and things to look up later. | – |
 
-## API security
+</details>
+
+<details>
+<summary><b>API security</b></summary>
 
 ### API security: start here
 
@@ -196,7 +207,10 @@ Check logins, permissions and known problems.
 | [Nuclei](api-security/13-nuclei.md) | Checks a target against thousands of ready-made tests, called templates. |
 | [GraphQL tools](api-security/14-graphql-tools.md) | Three tools for reading a GraphQL schema and finding common problems. |
 
-## Android pentesting
+</details>
+
+<details>
+<summary><b>Android pentesting</b></summary>
 
 ### Android: start here
 
@@ -265,7 +279,10 @@ Automatic tools and harmful apps.
 | [Test automation](android-pentesting/24-automation.md) | Tools that repeat the common Android checks for you. | 2 |
 | [Malware analysis](android-pentesting/25-malware-analysis.md) | Find out whether an Android app is harmful, and what it does. | 2 |
 
-## iOS pentesting
+</details>
+
+<details>
+<summary><b>iOS pentesting</b></summary>
 
 ### iOS: start here
 
@@ -318,7 +335,9 @@ Checks that try to stop you, and how strong they are.
 | [Jailbreak detection bypass](ios-pentesting/15-jailbreak-detection-bypass.md) | Find and switch off the check for jailbroken phones. | 2 |
 | [Biometric bypass](ios-pentesting/16-biometric-bypass.md) | The Face ID or Touch ID check is skipped. | 2 |
 
-## How to read a page
+</details>
+
+## Page structure
 
 | Section | What you get |
 |---|---|
@@ -328,9 +347,9 @@ Checks that try to stop you, and how strong they are.
 | **Labs** or **Tests** | Goal, method and numbered steps. Select one to open it |
 | **Mitigation** | How to fix it |
 
-## Before you do a lab
+## Placeholders
 
-Replace these words with your own values:
+Replace these values with your own before you run a command:
 
 | Text in the lab | Replace with |
 |---|---|
@@ -342,7 +361,7 @@ For the API tools, replace `api.example.com` with your target and `<TOKEN>` with
 
 A note in *italics* means that the lab or test was not in my original notes and its steps have not been run again.
 
-## Web page version
+## Offline version
 
 `index.html` contains all notes in one searchable page. To use it:
 
