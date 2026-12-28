@@ -33,4 +33,4 @@ Remove-NetFirewallRule -DisplayName "Allow ICMPv4"
 
 ---
 
-Previous: [Information disclosure](46-information-disclosure.md) | Next: [APIs: basics and testing](../api-security/01-apis.md)
+Previous: [Information disclosure](46-information-disclosure.md) | Next: [APIs: basics and testing](../02-api-security/01-apis.md)

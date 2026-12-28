@@ -53,4 +53,4 @@ When a process opens an object, Windows compares the access token with the DACL.
 
 ---
 
-Previous: [Linux host review](../network-pentesting/23-linux-host-review.md) | Next: [Useful tools](02-useful-tools.md)
+Previous: [Biometric bypass](../04-ios-pentesting/16-biometric-bypass.md) | Next: [Useful tools](02-useful-tools.md)

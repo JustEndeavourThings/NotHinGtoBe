@@ -209,4 +209,4 @@ Content-Type: application/json
 
 ---
 
-Previous: [Tools and reminders](../web-security/47-tools-and-reminders.md) | Next: [Which tool should I use?](02-choose-a-tool.md)
+Previous: [Tools and reminders](../01-web-security/47-tools-and-reminders.md) | Next: [Which tool should I use?](02-choose-a-tool.md)

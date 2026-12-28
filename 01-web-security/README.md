@@ -107,4 +107,4 @@ Short command references.
 |---|---|
 | [Tools and reminders](./47-tools-and-reminders.md) | Short commands and reading references. |
 
-Testing an API? See the [API security folder](../api-security/README.md).
+Testing an API? See the [API security folder](../02-api-security/README.md).

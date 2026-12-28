@@ -120,7 +120,7 @@ xp_cmdshell whoami /priv
 disable_xp_cmdshell
 ```
 
-4. If the result shows `SeImpersonatePrivilege`, see [Token impersonation](../windows-privilege-escalation/README.md).
+4. If the result shows `SeImpersonatePrivilege`, see [Token impersonation](../05-windows-privilege-escalation/README.md).
 
 </details>
 

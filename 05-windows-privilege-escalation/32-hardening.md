@@ -62,4 +62,4 @@ Test updates on a few hosts first, then install them everywhere.
 
 ---
 
-Previous: [Windows desktop versions](31-windows-desktop.md) | Next: [Active Directory basics](../active-directory/01-ad-basics.md)
+Previous: [Windows desktop versions](31-windows-desktop.md) | Next: [Active Directory basics](../06-active-directory/01-ad-basics.md)

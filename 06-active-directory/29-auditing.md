@@ -89,4 +89,4 @@ PingCastle needs a license for commercial use in some cases. Check its terms fir
 
 ---
 
-Previous: [Active Directory hardening](28-hardening.md) | Next: [AWS access and credentials](../cloud-security/01-aws-access.md)
+Previous: [Active Directory hardening](28-hardening.md) | Next: [Methodology and checklist](../07-network-pentesting/01-methodology.md)

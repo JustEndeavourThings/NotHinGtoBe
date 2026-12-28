@@ -69,7 +69,7 @@ net group "Domain Admins" /domain
 
 - A new membership works only after the user logs in again.
 - `Group used for deny only` means that UAC has removed the administrator rights from this terminal.
-- A group can be inside another group. The `net` commands do not show all nested members. See [Credentialed enumeration](../active-directory/README.md).
+- A group can be inside another group. The `net` commands do not show all nested members. See [Credentialed enumeration](../06-active-directory/README.md).
 
 ## Mitigation
 

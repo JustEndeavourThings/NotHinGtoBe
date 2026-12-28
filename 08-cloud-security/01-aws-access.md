@@ -66,4 +66,4 @@ aws sts get-caller-identity --profile test
 
 ---
 
-Previous: [Active Directory auditing](../active-directory/29-auditing.md) | Next: [IAM basics](02-iam-basics.md)
+Previous: [Linux host review](../07-network-pentesting/23-linux-host-review.md) | Next: [IAM basics](02-iam-basics.md)

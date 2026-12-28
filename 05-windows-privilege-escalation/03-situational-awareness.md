@@ -67,7 +67,7 @@ route print
 ```
 
 4. Write down each network, the gateway, the DNS servers and the domain name.
-5. Check with the client that a newly found network is in the scope. To use it, see [Pivoting](../network-pentesting/22-pivoting.md).
+5. Check with the client that a newly found network is in the scope. To use it, see [Pivoting](../07-network-pentesting/22-pivoting.md).
 
 </details>
 
