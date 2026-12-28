@@ -1,4 +1,4 @@
-![NotHinGtoBe. In order to become Nothing, You should First become Everything. Web, mobile, network and cloud penetration testing notes](assets/banner.svg)
+![NotHinGtoBe. In order to become Nothing, You should First become Everything. Notes For Pentesters](assets/banner.svg)
 
 **[Contents](#contents)** · **[Getting started](#getting-started)** · **[Vulnerability index](vulnerability-index.md)** · **[About the author](#about-the-author)** · **[How to use these notes](#how-to-use-these-notes)** · **[Sources](#sources)**
 
