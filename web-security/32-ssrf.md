@@ -2,32 +2,20 @@
 
 # Server-side request forgery (SSRF)
 
-> **In plain words:** An attacker makes the server visit addresses on their behalf.
+| At a glance | |
+|---|---|
+| **What it means** | An attacker makes the server visit addresses on their behalf. |
+| **What can go wrong** | Internal admin pages, services and cloud credentials are reached. |
+| **Best fix** | Validate the input and allow only known destinations. |
+| **Practice** | 7 labs, step by step |
 
-You can't get into the staff-only room. But the waiter can, and the waiter will fetch anything you ask for. In this story, the server is the waiter.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Example: an SMS feature](#example-an-sms-feature) · [Useful tool](#useful-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Example: an SMS feature](#example-an-sms-feature) · [Useful tool](#useful-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (7)</b></summary>
-
-1. [Basic SSRF against the server itself](#lab-basic-ssrf-against-the-server-itself)
-2. [SSRF against another internal system](#lab-ssrf-against-another-internal-system)
-3. [Blacklist filter](#lab-blacklist-filter)
-4. [Whitelist filter](#lab-whitelist-filter)
-5. [Through an open redirect](#lab-through-an-open-redirect)
-6. [Out-of-band detection](#lab-out-of-band-detection)
-7. [Shellshock](#lab-shellshock)
-
-</details>
-
-## So, what is it?
+## What it is
 
 The attacker controls an address that the server connects to. The server may then reach internal systems that are not open to the internet, or send sensitive data to an outside system. It works because internal systems often trust each other.
 
-## Impact: why should you care?
-
-What could that waiter bring back?
+## Impact
 
 - Internal admin pages and services are reached.
 - Cloud credentials are read from the metadata address.
@@ -49,17 +37,18 @@ If an attacker changes `server` to their own address, the web server sends them 
 
 ## Labs
 
-Your order goes in the stock check. Let's see what comes out of the kitchen.
+Select a lab to open its steps.
 
 In labs 1 to 5, open a product, click **Check stock** and send the request to Repeater. The goal is to delete `carlos`.
 
-### Lab: Basic SSRF against the server itself
+<details>
+<summary><b>Lab 1: Basic SSRF against the server itself</b></summary>
 
-**Your goal:** Delete `carlos` through the internal admin panel.
+**Goal:** Delete `carlos` through the internal admin panel.
 
-**The method:** The server trusts requests that come from itself.
+**Method:** The server trusts requests that come from itself.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Change `stockApi` to `http://localhost/admin`. The admin page appears.
 2. Read the delete link in the HTML.
@@ -69,26 +58,32 @@ In labs 1 to 5, open a product, click **Check stock** and send the request to Re
 stockApi=http://localhost/admin/delete?username=carlos
 ```
 
-### Lab: SSRF against another internal system
+</details>
 
-**Your goal:** Delete `carlos` through the internal admin panel.
+<details>
+<summary><b>Lab 2: SSRF against another internal system</b></summary>
 
-**The method:** The admin panel is somewhere in the internal network. Let Intruder look for it.
+**Goal:** Delete `carlos` through the internal admin panel.
 
-**Let's do it, step by step**
+**Method:** The admin panel is somewhere in the internal network. Let Intruder look for it.
+
+**Steps**
 
 1. Send the request to Intruder with `stockApi=http://192.168.0.1:8080/admin`.
 2. Mark the last number of the address and test 1 to 254.
 3. One address returns 200.
 4. Send `/admin/delete?username=carlos` to that address.
 
-### Lab: Blacklist filter
+</details>
 
-**Your goal:** Delete `carlos` through the internal admin panel.
+<details>
+<summary><b>Lab 3: Blacklist filter</b></summary>
 
-**The method:** The words `localhost`, `127.0.0.1` and `admin` are blocked. Write them differently.
+**Goal:** Delete `carlos` through the internal admin panel.
 
-**Let's do it, step by step**
+**Method:** The words `localhost`, `127.0.0.1` and `admin` are blocked. Write them differently.
+
+**Steps**
 
 1. Use the short form `http://127.1/`. It works.
 2. Encode the `a` of `admin` twice:
@@ -110,15 +105,18 @@ stockApi=http://127.1/%2561dmin/delete?username=carlos
 - Use different letter case.
 - Use your own URL that redirects to the target. Try different redirect codes, or a change from `http:` to `https:`.
 
-### Lab: Whitelist filter
+</details>
 
-**Your goal:** Delete `carlos` through the internal admin panel.
+<details>
+<summary><b>Lab 4: Whitelist filter</b></summary>
 
-**The method:** Only `stock.weliketoshop.net` is allowed. The checker and the fetcher read this address differently, because of `@` and a twice-encoded `#`.
+**Goal:** Delete `carlos` through the internal admin panel.
+
+**Method:** Only `stock.weliketoshop.net` is allowed. The checker and the fetcher read this address differently, because of `@` and a twice-encoded `#`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Let's do it, step by step**
+**Steps**
 
 1. `http://username@stock.weliketoshop.net/` is accepted, so a name before `@` is allowed.
 2. Adding `#` after the name is refused. Encode it twice as `%2523`. The odd error suggests that the server tried to connect to "username".
@@ -128,13 +126,16 @@ stockApi=http://127.1/%2561dmin/delete?username=carlos
 stockApi=http://localhost:80%2523@stock.weliketoshop.net/admin/delete?username=carlos
 ```
 
-### Lab: Through an open redirect
+</details>
 
-**Your goal:** Delete `carlos` through the internal admin panel.
+<details>
+<summary><b>Lab 5: Through an open redirect</b></summary>
 
-**The method:** The filter allows only the shop's own site, but that site has a page that redirects anywhere.
+**Goal:** Delete `carlos` through the internal admin panel.
 
-**Let's do it, step by step**
+**Method:** The filter allows only the shop's own site, but that site has a page that redirects anywhere.
+
+**Steps**
 
 1. Click **Next product**. The `path` value is used for a redirect.
 2. Send:
@@ -143,31 +144,37 @@ stockApi=http://localhost:80%2523@stock.weliketoshop.net/admin/delete?username=c
 stockApi=/product/nextProduct?path=http://192.168.0.12:8080/admin/delete?username=carlos
 ```
 
+</details>
+
 ## Labs: blind SSRF
 
 The server sends the request but doesn't show you the reply.
 
-### Lab: Out-of-band detection
+<details>
+<summary><b>Lab 6: Out-of-band detection</b></summary>
 
-**Your goal:** Make the server contact you.
+**Goal:** Make the server contact you.
 
-**The method:** Analytics software visits the address in the `Referer` header.
+**Method:** Analytics software visits the address in the `Referer` header.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Send a product page request to Repeater.
 2. Put your Collaborator address in the `Referer` header and send it.
 3. Poll **Collaborator**. DNS and HTTP requests confirm it.
 
-### Lab: Shellshock
+</details>
 
-**Your goal:** Learn the name of the user on an internal server.
+<details>
+<summary><b>Lab 7: Shellshock</b></summary>
 
-**The method:** Shellshock is an old Bash bug: text that looks like a function makes Bash run what follows it. The analytics software passes your `User-Agent` to the internal server.
+**Goal:** Learn the name of the user on an internal server.
+
+**Method:** Shellshock is an old Bash bug: text that looks like a function makes Bash run what follows it. The analytics software passes your `User-Agent` to the internal server.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Let's do it, step by step**
+**Steps**
 
 1. Send a product page request to Intruder.
 2. Set the `User-Agent` to:
@@ -178,6 +185,8 @@ The server sends the request but doesn't show you the reply.
 
 3. Set the `Referer` to `http://192.168.0.1:8080`, mark the last number and test 1 to 255.
 4. Poll **Collaborator**. The user name is the first part of the domain name. Submit it.
+
+</details>
 
 ## TryHackMe lab
 
@@ -198,9 +207,7 @@ http://hrms.thm/?url=localhost/url
 http://hrms.thm/url.php?id=192.168.2.10/bigImage.jpg
 ```
 
-## Mitigation: how do we fix it?
-
-Time to give the waiter some rules:
+## Mitigation
 
 1. Validate the input and allow only known destinations.
 2. Block unnecessary outgoing connections with a firewall.
@@ -208,9 +215,5 @@ Time to give the waiter some rules:
 4. Test regularly.
 
 ---
-
-### Before you go
-
-You reached rooms that you can't even see from outside. Next, let's pack a suspicious suitcase.
 
 Previous: [Directory listing](31-directory-listing.md) | Next: [Insecure deserialization](33-insecure-deserialization.md)

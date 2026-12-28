@@ -2,13 +2,15 @@
 
 # Cryptographic failures
 
-> **In plain words:** Sensitive data is not protected properly, so someone else can read or change it.
+| At a glance | |
+|---|---|
+| **What it means** | Sensitive data is not protected properly, so someone else can read or change it. |
+| **What can go wrong** | Passwords, card numbers and personal data are exposed. |
+| **Best fix** | Encrypt sensitive data in storage and in transit. |
 
-You wrote a secret letter, then sent it on a postcard. That's a cryptographic failure: the secret was there, but the protection wasn't.
+**Go to:** [What it is](#what-it-is) · [Examples](#examples) · [Impact](#impact) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Examples](#examples) · [Impact: why should you care?](#impact-why-should-you-care) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 Cryptography protects information with mathematics. It provides:
 
@@ -35,18 +37,14 @@ A cryptographic failure happens when protection is missing, weak or used incorre
 
 A **rainbow table** is a prepared list used to turn unsalted hashes back into passwords. A unique salt for each password defeats it.
 
-## Impact: why should you care?
-
-When the envelope is see-through:
+## Impact
 
 - **Data breaches:** passwords, card numbers and personal data are exposed.
 - **Loss of trust:** users stop relying on the service.
 - **Compliance problems:** GDPR, PCI DSS and HIPAA expect strong protection.
 - **Cost:** fines, repair work and lost reputation.
 
-## Mitigation: how do we fix it?
-
-Good locks already exist. You only have to use them properly:
+## Mitigation
 
 1. **Encrypt sensitive data** in storage and in transit.
 2. **Use strong, current algorithms.**
@@ -59,9 +57,5 @@ Good locks already exist. You only have to use them properly:
 9. **Train developers.**
 
 ---
-
-### Before you go
-
-You don't need to be a mathematician to spot these. Curious how the locks work? Turn the page.
 
 Previous: [Web cache deception](38-web-cache-deception.md) | Next: [How cryptography achieves security](40-how-cryptography-works.md)

@@ -2,11 +2,13 @@
 
 # DDL hijacking
 
-> **In plain words:** Changing the database's structure instead of reading its data.
+| At a glance | |
+|---|---|
+| **What it means** | Changing the database's structure instead of reading its data. |
+| **What can go wrong** | Tables are deleted or emptied, and the service stops. |
+| **Best fix** | Don't give the application's database account the right to use `CREATE`, `ALTER` or `DROP`. |
 
-Most attackers want to read the book. This one rewrites the table of contents. Short page, big consequences.
-
-## So, what is it?
+## What it is
 
 An attacker misuses Data Definition Language (DDL) statements to change the structure or logic of a database.
 
@@ -20,17 +22,13 @@ DDL defines the structure of a database:
 | `TRUNCATE` | Empties a table |
 | `RENAME` | Changes a name |
 
-## Impact: why should you care?
-
-This isn't stealing the book. It's burning the library:
+## Impact
 
 - Tables are deleted or emptied, and the service stops.
 - Hidden changes, such as a new trigger, keep working after the attack.
 - Permissions or rules in the database are changed.
 
-## Mitigation: how do we fix it?
-
-The rule is simple. The app may read and write, but never rebuild:
+## Mitigation
 
 - Don't give the application's database account the right to use `CREATE`, `ALTER` or `DROP`.
 - Use a separate account for planned changes to the structure.
@@ -39,9 +37,5 @@ The rule is simple. The app may read and write, but never rebuild:
 - Keep tested backups.
 
 ---
-
-### Before you go
-
-That's the end of the injection family. Shall we move into the browser?
 
 Previous: [CRLF injection](17-crlf-injection.md) | Next: [Cross-site scripting (XSS)](19-cross-site-scripting.md)

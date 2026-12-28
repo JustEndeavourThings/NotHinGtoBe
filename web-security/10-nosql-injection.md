@@ -2,28 +2,20 @@
 
 # NoSQL injection
 
-> **In plain words:** SQL injection's cousin for databases such as MongoDB.
+| At a glance | |
+|---|---|
+| **What it means** | SQL injection's cousin for databases such as MongoDB. |
+| **What can go wrong** | Logins are bypassed and private data is read or changed. |
+| **Best fix** | Accept only the expected type. A password must be text, never an object. |
+| **Practice** | 3 labs, step by step |
 
-"We don't use SQL, so we're safe!" Famous last words. The database speaks a different language, but it can still be tricked. Let's talk to it.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (3)</b></summary>
-
-1. [Detecting NoSQL injection](#lab-detecting-nosql-injection)
-2. [Operator injection to bypass a login](#lab-operator-injection-to-bypass-a-login)
-3. [Extracting data](#lab-extracting-data)
-
-</details>
-
-## So, what is it?
+## What it is
 
 User input changes a query in a NoSQL database. There are two types.
 
-## Impact: why should you care?
-
-Different database, same headache:
+## Impact
 
 - Login bypass.
 - Private data read or changed.
@@ -61,15 +53,16 @@ You add a database operator to the query.
 
 ## Labs
 
-Three labs, and each one builds on the last, so go in order.
+Select a lab to open its steps.
 
-### Lab: Detecting NoSQL injection
+<details>
+<summary><b>Lab 1: Detecting NoSQL injection</b></summary>
 
-**Your goal:** Show products that are not released yet.
+**Goal:** Show products that are not released yet.
 
-**The method:** Break the query with a quote, then make its condition always true.
+**Method:** Break the query with a quote, then make its condition always true.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Click a category and send the request to Repeater.
 2. Add `'`. An error suggests that the input reaches the query.
@@ -87,13 +80,16 @@ Gifts' && 1 && 'x
 Gifts'||1||'
 ```
 
-### Lab: Operator injection to bypass a login
+</details>
 
-**Your goal:** Log in as the administrator.
+<details>
+<summary><b>Lab 2: Operator injection to bypass a login</b></summary>
 
-**The method:** Instead of a password, send a rule: "anything that isn't empty".
+**Goal:** Log in as the administrator.
 
-**Let's do it, step by step**
+**Method:** Instead of a password, send a rule: "anything that isn't empty".
+
+**Steps**
 
 1. Log in and send `POST /login` to Repeater. The body is JSON.
 2. Change the username to `{"$ne":""}`. You are still logged in, so operators work.
@@ -105,13 +101,16 @@ Gifts'||1||'
 
 4. Choose **Show response in browser**. You are the administrator.
 
-### Lab: Extracting data
+</details>
 
-**Your goal:** Find the administrator's password.
+<details>
+<summary><b>Lab 3: Extracting data</b></summary>
 
-**The method:** The user lookup runs JavaScript, so you can ask it questions about the password.
+**Goal:** Find the administrator's password.
 
-**Let's do it, step by step**
+**Method:** The user lookup runs JavaScript, so you can ask it questions about the password.
+
+**Steps**
 
 1. Log in and find `GET /user/lookup?user=wiener`. Send it to Repeater.
 2. Find the length. Change the number until the user details disappear:
@@ -129,9 +128,9 @@ administrator' && this.password[0]=='a' || 'a'=='b
 4. Use **Cluster bomb** with positions 0 to 7 and letters a to z.
 5. The longer replies show the right letters. Put them in order and log in.
 
-## Mitigation: how do we fix it?
+</details>
 
-Here's how to keep the conversation polite:
+## Mitigation
 
 - Accept only the expected type. A password must be text, never an object.
 - Use the database library's safe query functions instead of joining text.
@@ -140,9 +139,5 @@ Here's how to keep the conversation polite:
 - Give the database account the least access it needs.
 
 ---
-
-### Before you go
-
-Now you know why "we don't use SQL" isn't an answer. Ready to speak to the operating system itself?
 
 Previous: [SQLMap and SQL injection commands](09-sqlmap-and-sqli.md) | Next: [OS command injection](11-os-command-injection.md)

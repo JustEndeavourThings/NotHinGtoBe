@@ -2,22 +2,16 @@
 
 # Cross-origin resource sharing (CORS)
 
-> **In plain words:** Rules that decide which other websites may read a site's data.
+| At a glance | |
+|---|---|
+| **What it means** | Rules that decide which other websites may read a site's data. |
+| **What can go wrong** | A malicious site reads the victim's private data, such as API keys. |
+| **Best fix** | **Allow only trusted sites.** Never copy the `Origin` header without checking it. |
+| **Practice** | 3 labs, step by step |
 
-Browsers keep websites in separate rooms so they can't read each other's letters. CORS is the polite way to open a door between two rooms. Some sites open it for everybody, and that's where we walk in.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Quick test list](#quick-test-list) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Quick test list](#quick-test-list) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (3)</b></summary>
-
-1. [Basic origin reflection](#lab-basic-origin-reflection)
-2. [Trusted null origin](#lab-trusted-null-origin)
-3. [Trusted insecure protocols](#lab-trusted-insecure-protocols)
-
-</details>
-
-## So, what is it?
+## What it is
 
 - The **same-origin policy** lets a site send requests to another site but normally stops it from reading the reply.
 - **CORS** relaxes this rule in a controlled way, using response headers.
@@ -31,9 +25,7 @@ CORS does not protect against [CSRF](23-csrf.md).
 | `Access-Control-Allow-Origin` | The site allowed to read the reply |
 | `Access-Control-Allow-Credentials: true` | Cookies may be included |
 
-## Impact: why should you care?
-
-An open door between two rooms can mean:
+## Impact
 
 - A malicious site reads the victim's private data, such as API keys.
 - Stolen tokens can lead to account takeover.
@@ -50,15 +42,16 @@ Change the `Origin` header to each of these and check whether the reply allows i
 
 ## Labs
 
-Three labs, three doors that were left open.
+Select a lab to open its steps.
 
 In each lab, the goal is to get the administrator's API key.
 
-### Lab: Basic origin reflection
+<details>
+<summary><b>Lab 1: Basic origin reflection</b></summary>
 
-**Your goal:** Get the administrator's API key.
+**Goal:** Get the administrator's API key.
 
-**The method:** The server copies any `Origin` into its reply, so every site is "trusted":
+**Method:** The server copies any `Origin` into its reply, so every site is "trusted":
 
 ```http
 HTTP/1.1 200 OK
@@ -66,7 +59,7 @@ Access-Control-Allow-Origin: https://malicious-website.com
 Access-Control-Allow-Credentials: true
 ```
 
-**Let's do it, step by step**
+**Steps**
 
 1. Log in and send the `/accountDetails` request to Repeater.
 2. Add an `Origin` header with any domain. The reply allows it.
@@ -87,15 +80,18 @@ function reqListener() {
 
 4. Open the access log, copy the API key and submit it.
 
-### Lab: Trusted null origin
+</details>
 
-**Your goal:** Get the administrator's API key.
+<details>
+<summary><b>Lab 2: Trusted null origin</b></summary>
 
-**The method:** The site allows `Origin: null`. A sandboxed iframe sends exactly that value.
+**Goal:** Get the administrator's API key.
+
+**Method:** The site allows `Origin: null`. A sandboxed iframe sends exactly that value.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Let's do it, step by step**
+**Steps**
 
 1. In Repeater, add `Origin: null` to `/accountDetails`. The reply allows it.
 2. Put this on the exploit server and deliver it:
@@ -115,13 +111,16 @@ function reqListener() {
 
 3. Copy the API key from the log and submit it.
 
-### Lab: Trusted insecure protocols
+</details>
 
-**Your goal:** Get the administrator's API key.
+<details>
+<summary><b>Lab 3: Trusted insecure protocols</b></summary>
 
-**The method:** The site trusts all its subdomains, even over plain HTTP. One of them has XSS, so your script runs from a trusted place.
+**Goal:** Get the administrator's API key.
 
-**Let's do it, step by step**
+**Method:** The site trusts all its subdomains, even over plain HTTP. One of them has XSS, so your script runs from a trusted place.
+
+**Steps**
 
 1. In Repeater, test `Origin: http://stock.YOUR-LAB-ID.web-security-academy.net`. The reply allows it.
 2. Click **Check stock**. It opens that HTTP subdomain.
@@ -143,6 +142,8 @@ document.location="http://stock.YOUR-LAB-ID.web-security-academy.net/?productId=
 3. The attacker answers with a page that contains a CORS request.
 4. The browser sends it to the main site from the trusted origin, and the page reads the reply.
 
+</details>
+
 ## Internal sites without login
 
 Without `Access-Control-Allow-Credentials: true`, cookies are not sent, so an attacker usually gets only public content. Internal sites are the exception:
@@ -160,9 +161,7 @@ Access-Control-Allow-Origin: *
 
 An employee who visits a malicious site can become a bridge into the internal network.
 
-## Mitigation: how do we fix it?
-
-Decide who gets a key, and check it every time:
+## Mitigation
 
 - **Allow only trusted sites.** Never copy the `Origin` header without checking it.
 - **Do not allow `null`.**
@@ -170,9 +169,5 @@ Decide who gets a key, and check it every time:
 - **Protect the server too.** CORS only guides browsers, so keep authentication and session checks in place.
 
 ---
-
-### Before you go
-
-If someone tells you "CORS protects us from CSRF", you can now explain why it doesn't. Next, a rumour in the family.
 
 Previous: [Clickjacking](24-clickjacking.md) | Next: [Prototype pollution](26-prototype-pollution.md)

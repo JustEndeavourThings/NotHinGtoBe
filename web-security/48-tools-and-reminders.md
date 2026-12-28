@@ -2,9 +2,7 @@
 
 # Tools and reminders
 
-> **In plain words:** Small commands and things to look up later.
-
-The kitchen drawer of these notes. Bits and pieces that are too small for their own page and too useful to throw away.
+> Small commands and things to look up later.
 
 ## Gobuster
 
@@ -34,9 +32,5 @@ Remove-NetFirewallRule -DisplayName "Allow ICMPv4"
 - Research by Orange Tsai
 
 ---
-
-### Before you go
-
-That's it. You've reached the end! Thank you for reading. Pick a lab you skipped and try it today.
 
 Previous: [APIs: basics and testing](47-apis.md)

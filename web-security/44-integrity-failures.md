@@ -2,19 +2,19 @@
 
 # Software and data integrity failures
 
-> **In plain words:** The system trusts code or data without checking that nobody changed it.
+| At a glance | |
+|---|---|
+| **What it means** | The system trusts code or data without checking that nobody changed it. |
+| **What can go wrong** | Harmful code runs inside trusted software. |
+| **Best fix** | Verify digital signatures on software, updates and dependencies. |
 
-A parcel arrives with the tape already cut. Do you eat the chocolates inside? Software does it every day when it installs updates without checking the seal.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 Software or infrastructure assumes that updates, code or data are genuine without verifying them. This is A08 in the OWASP Top 10 (2021).
 
-## Impact: why should you care?
-
-One bad parcel can travel far:
+## Impact
 
 - Harmful code runs inside trusted software.
 - One tampered update can reach thousands of organizations.
@@ -37,9 +37,7 @@ One bad parcel can travel far:
 | event-stream (npm, 2018) | Malicious package | Cryptocurrency wallets targeted |
 | NotPetya (2017) | Hijacked software update | About $10 billion in damage |
 
-## Mitigation: how do we fix it?
-
-Check the seal, every time:
+## Mitigation
 
 - Verify digital signatures on software, updates and dependencies.
 - Use trusted sources and review packages before using them.
@@ -53,9 +51,5 @@ Check the seal, every time:
 - Use a WAF as extra protection while the system runs.
 
 ---
-
-### Before you go
-
-Think about it the next time something says "update now". Last thing for the defenders: the cameras.
 
 Previous: [Vulnerable and outdated components](43-outdated-components.md) | Next: [Security logging and monitoring failures](45-logging-and-monitoring.md)

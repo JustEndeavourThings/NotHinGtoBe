@@ -2,19 +2,19 @@
 
 # XPath injection
 
-> **In plain words:** Like SQL injection, but against data stored in XML.
+| At a glance | |
+|---|---|
+| **What it means** | Like SQL injection, but against data stored in XML. |
+| **What can go wrong** | Someone logs in without a valid password and reads the XML data. |
+| **Best fix** | Use parameterized XPath queries if your library supports them. |
 
-If you enjoyed SQL injection, meet its quieter cousin. Same trick, different filing cabinet. This one keeps its records in XML.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 XPath is a language for finding items in an XML document. Think of it as SQL for XML trees. If user input goes into an XPath query without checks, an attacker can change the query.
 
-## Impact: why should you care?
-
-No users, no permissions, no locked drawers:
+## Impact
 
 - Login without a valid password.
 - The whole XML document read, piece by piece.
@@ -62,9 +62,7 @@ The login query:
 '] | //user/*[contains(text(),'admin')]
 ```
 
-## Mitigation: how do we fix it?
-
-You already know most of this from SQL injection:
+## Mitigation
 
 - Use parameterized XPath queries if your library supports them.
 - Otherwise, allow only expected characters, such as letters and digits, and reject quotes.
@@ -72,9 +70,5 @@ You already know most of this from SQL injection:
 - Show users general error messages.
 
 ---
-
-### Before you go
-
-Short and sweet. Next, let's open the company's address book.
 
 Previous: [XML injection and XXE](12-xml-injection-xxe.md) | Next: [LDAP injection](14-ldap-injection.md)

@@ -2,20 +2,14 @@
 
 # APIs: basics and testing
 
-> **In plain words:** How applications talk to each other, and how to check those doors are locked.
+| At a glance | |
+|---|---|
+| **What it means** | How applications talk to each other, and how to check those doors are locked. |
+| **What can go wrong** | Other users' data is read or changed by changing an ID. |
+| **Best fix** | Check on the server, for every request, that this user may use this object and this function. |
+| **Practice** | 3 labs, step by step |
 
-Behind every app there's a kitchen, and the API is the hatch where orders go in and food comes out. The menu lists five dishes. Let's ask politely for something that isn't on the menu.
-
-**On this page:** [What is an API?](#what-is-an-api) · [Impact: why should you care?](#impact-why-should-you-care) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (3)</b></summary>
-
-1. [Use the documentation](#lab-use-the-documentation)
-2. [Find and use an unused endpoint](#lab-find-and-use-an-unused-endpoint)
-3. [Mass assignment](#lab-mass-assignment)
-
-</details>
+**Go to:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
 
 ## What is an API?
 
@@ -23,9 +17,7 @@ An application programming interface (API) lets software systems communicate and
 
 **Example:** you search a travel site for flights from India to London. The site asks many airlines, such as Air India and Qatar Airways, and shows all the answers in one place. It talks to the airlines through APIs.
 
-## Impact: why should you care?
-
-The hatch is small, but look what fits through it:
+## Impact
 
 - Other users' data is read or changed by changing an ID.
 - Normal users call admin functions.
@@ -79,28 +71,32 @@ A Java service usually works like this:
 
 ## Labs
 
-Read the menu first. The documentation is often your best friend.
+Select a lab to open its steps.
 
-### Lab: Use the documentation
+<details>
+<summary><b>Lab 1: Use the documentation</b></summary>
 
-**Your goal:** Delete `carlos`.
+**Goal:** Delete `carlos`.
 
-**The method:** The API's own manual is public.
+**Method:** The API's own manual is public.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Log in, change your email address and find `PATCH /api/user/wiener` in Burp.
 2. Shorten the path step by step: `/api/user`, then `/api`.
 3. `/api` shows the documentation.
 4. Send `DELETE /api/user/carlos`.
 
-### Lab: Find and use an unused endpoint
+</details>
 
-**Your goal:** Buy the jacket for nothing.
+<details>
+<summary><b>Lab 2: Find and use an unused endpoint</b></summary>
 
-**The method:** The page only reads the price, but the same address also accepts changes.
+**Goal:** Buy the jacket for nothing.
 
-**Let's do it, step by step**
+**Method:** The page only reads the price, but the same address also accepts changes.
+
+**Steps**
 
 1. Open the jacket and find `GET /api/products/1/price`.
 2. In Repeater, change the method to `OPTIONS`. `GET` and `PATCH` are allowed.
@@ -113,13 +109,16 @@ Read the menu first. The documentation is often your best friend.
 
 5. Reload the page, add the jacket to the cart and order it.
 
-### Lab: Mass assignment
+</details>
 
-**Your goal:** Buy the jacket with no credit.
+<details>
+<summary><b>Lab 3: Mass assignment</b></summary>
 
-**The method:** The server copies every field you send, even ones that the form never shows.
+**Goal:** Buy the jacket with no credit.
 
-**Let's do it, step by step**
+**Method:** The server copies every field you send, even ones that the form never shows.
+
+**Steps**
 
 1. Add the jacket to the cart and compare `GET /api/checkout` with `POST /api/checkout`. The `GET` reply has an extra field, `chosen_discount`.
 2. Add it to the `POST` request:
@@ -132,6 +131,8 @@ Read the menu first. The documentation is often your best friend.
 ```
 
 3. Send it. The order is free.
+
+</details>
 
 ## More to test
 
@@ -192,9 +193,7 @@ Content-Type: application/json
 2. The reply contains a path under `static/uploads/`, so the server fetched the address.
 3. Open that path. It contains demonstration secrets, including database settings and a JWT secret.
 
-## Mitigation: how do we fix it?
-
-Check every order, even the ones that look normal:
+## Mitigation
 
 - Check on the server, for every request, that this user may use this object and this function.
 - Accept only the fields you expect, and return only the fields that are needed.
@@ -205,9 +204,5 @@ Check every order, even the ones that look normal:
 - Limit which addresses the server may fetch.
 
 ---
-
-### Before you go
-
-You've seen the kitchen, and you've reached the last big topic. Only the drawer is left.
 
 Previous: [Information disclosure](46-information-disclosure.md) | Next: [Tools and reminders](48-tools-and-reminders.md)

@@ -2,19 +2,19 @@
 
 # CRLF injection
 
-> **In plain words:** Hidden line breaks add extra lines to a server's reply.
+| At a glance | |
+|---|---|
+| **What it means** | Hidden line breaks add extra lines to a server's reply. |
+| **What can go wrong** | False headers or pages are added to the reply, and caches can store them. |
+| **Best fix** | Remove or reject `\r` and `\n` in anything that goes into a header. |
 
-Press Enter in the right place and one line becomes two. Servers separate their headers with line breaks, so a hidden Enter lets you write a line of your own.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Test payloads](#test-payloads) · [To read](#to-read) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Test payloads](#test-payloads) · [To read](#to-read) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 HTTP uses a carriage return and a line feed (`%0d%0a`) to separate headers. If user input reaches a header without cleaning, an attacker can add new lines.
 
-## Impact: why should you care?
-
-One extra line, and look what follows:
+## Impact
 
 - **Response splitting and cache poisoning:** a proxy stores a harmful reply for other users.
 - **Reflected XSS:** a script is added to the body.
@@ -54,9 +54,7 @@ Add a full second response that shows an alert:
 
 - [CRLFsuite, a CRLF injection scanner](https://medium.com/@aswinchandran274/crlfsuite-crlf-injection-scanner-54a29f7ff86a)
 
-## Mitigation: how do we fix it?
-
-Two characters to watch, and then you're done:
+## Mitigation
 
 - Remove or reject `\r` and `\n` in anything that goes into a header.
 - Use the framework's own functions for headers, cookies and redirects.
@@ -64,9 +62,5 @@ Two characters to watch, and then you're done:
 - Keep servers and proxies updated.
 
 ---
-
-### Before you go
-
-You'll never look at the Enter key in the same way. Next, someone is moving the furniture in the database.
 
 Previous: [Server-side template injection (SSTI)](16-ssti.md) | Next: [DDL hijacking](18-ddl-hijacking.md)

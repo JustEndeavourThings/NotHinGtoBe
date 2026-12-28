@@ -2,13 +2,15 @@
 
 # Security logging and monitoring failures
 
-> **In plain words:** An attack happens and nobody notices.
+| At a glance | |
+|---|---|
+| **What it means** | An attack happens and nobody notices. |
+| **What can go wrong** | Attackers stay hidden and can continue for months. |
+| **Best fix** | Log all important security events. |
 
-A burglar visits your house every night for six months, and you never notice, because nobody looked at the camera. Let's look at the camera.
+**Go to:** [What it is](#what-it-is) · [Why logging matters](#why-logging-matters) · [Common causes](#common-causes) · [What to record](#what-to-record) · [Impact](#impact) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Why logging matters](#why-logging-matters) · [Common causes](#common-causes) · [What to record](#what-to-record) · [Impact: why should you care?](#impact-why-should-you-care) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 Weak logging, monitoring or response lets attackers work unseen. Many breaches are found months later.
 
@@ -34,16 +36,12 @@ Logs let you trace what an attacker did and judge the risk and impact. Without t
 - API endpoints or page locations
 - IP addresses
 
-## Impact: why should you care?
-
-If nobody is watching:
+## Impact
 
 - **Regulatory:** if personal data is taken and there is no record, users are harmed and the owner may be fined.
 - **Further attacks:** an attacker who stays hidden can steal credentials and attack more systems.
 
-## Mitigation: how do we fix it?
-
-Turn the cameras on, and give someone the job of looking:
+## Mitigation
 
 - Log all important security events.
 - Collect logs in one central place.
@@ -52,9 +50,5 @@ Turn the cameras on, and give someone the job of looking:
 - Review and test logging regularly.
 
 ---
-
-### Before you go
-
-An alarm that nobody hears is only decoration. Now, let's see what websites say when they think nobody listens.
 
 Previous: [Software and data integrity failures](44-integrity-failures.md) | Next: [Information disclosure](46-information-disclosure.md)

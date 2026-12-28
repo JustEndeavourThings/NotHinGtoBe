@@ -2,19 +2,19 @@
 
 # Vulnerable and outdated components
 
-> **In plain words:** An old library or plugin with a known hole puts the whole site at risk.
+| At a glance | |
+|---|---|
+| **What it means** | An old library or plugin with a known hole puts the whole site at risk. |
+| **What can go wrong** | Attackers can use ready-made exploits, so little skill is needed. |
+| **Best fix** | Keep software and libraries updated. |
 
-Your house is new, but the lock was recalled three years ago, and the instructions for opening it are on the internet. Check your locks.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How to check](#how-to-check) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How to check](#how-to-check) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 Applications rely on libraries, frameworks and plugins. Some are outdated, unsupported or have publicly known flaws, and attackers search for them.
 
-## Impact: why should you care?
-
-The instructions are already online, so:
+## Impact
 
 - Attackers can use ready-made exploits, so little skill is needed.
 - One weak library can expose the whole application and its data.
@@ -27,9 +27,7 @@ The instructions are already online, so:
 3. Check whether the weak feature is really used.
 4. Tools that help: OWASP Dependency-Check, `npm audit` and Retire.js.
 
-## Mitigation: how do we fix it?
-
-It's a bit like brushing your teeth. Dull, but do it:
+## Mitigation
 
 The steps are similar to those for [security misconfiguration](42-security-misconfiguration.md):
 
@@ -38,9 +36,5 @@ The steps are similar to those for [security misconfiguration](42-security-misco
 - Scan regularly for known vulnerabilities.
 
 ---
-
-### Before you go
-
-Now you know why people nag you about updates. Next, a parcel with cut tape.
 
 Previous: [Security misconfiguration](42-security-misconfiguration.md) | Next: [Software and data integrity failures](44-integrity-failures.md)

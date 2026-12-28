@@ -2,20 +2,20 @@
 
 # HTML injection
 
-> **In plain words:** An attacker adds their own content to someone else's web page.
+| At a glance | |
+|---|---|
+| **What it means** | An attacker adds their own content to someone else's web page. |
+| **What can go wrong** | Visitors see fake content, such as a login form that steals passwords. |
+| **Best fix** | Encode output before displaying it. |
 
-You leave a comment, and instead of words it becomes a login box on someone else's page. No script needed. It looks completely real, and that's the problem.
-
-## So, what is it?
+## What it is
 
 The app displays user input as HTML without cleaning it, so an attacker can add or change page elements.
 
 - **Stored:** the content is saved and shown to later visitors.
 - **Reflected:** the content comes back only in the response to a crafted link.
 
-## Impact: why should you care?
-
-Would you notice a fake login box on a site you trust? Most of us wouldn't:
+## Impact
 
 - Changed or defaced pages
 - False information shown to users
@@ -24,9 +24,7 @@ Would you notice a fake login box on a site you trust? Most of us wouldn't:
 - Loss of trust in the brand
 - A first step towards XSS, if scripts can run later
 
-## Mitigation: how do we fix it?
-
-Treat every visitor's text as text, and nothing else:
+## Mitigation
 
 - Encode output before displaying it.
 - Validate input against allowed values.
@@ -37,9 +35,5 @@ Treat every visitor's text as text, and nothing else:
 - Test regularly.
 
 ---
-
-### Before you go
-
-Keep this one in mind when we reach XSS. First, let's make a server do maths.
 
 Previous: [LDAP injection](14-ldap-injection.md) | Next: [Server-side template injection (SSTI)](16-ssti.md)

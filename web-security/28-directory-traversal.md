@@ -2,25 +2,16 @@
 
 # Directory traversal
 
-> **In plain words:** A changed file path makes the server hand over files it should keep private.
+| At a glance | |
+|---|---|
+| **What it means** | A changed file path makes the server hand over files it should keep private. |
+| **What can go wrong** | Passwords, keys and source code are read. |
+| **Best fix** | Do not build file paths from user input. |
+| **Practice** | 6 labs, step by step |
 
-"Please bring me photo 218." No problem. "Please go up three floors, into the private office, and bring me the password list." If the server says "no problem" again, you've found directory traversal.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (6)</b></summary>
-
-1. [Simple case](#lab-simple-case)
-2. [Traversal blocked, absolute path accepted](#lab-traversal-blocked-absolute-path-accepted)
-3. [Traversal removed once](#lab-traversal-removed-once)
-4. [Traversal removed before a second decode](#lab-traversal-removed-before-a-second-decode)
-5. [Start of the path is checked](#lab-start-of-the-path-is-checked)
-6. [File ending is checked](#lab-file-ending-is-checked)
-
-</details>
-
-## So, what is it?
+## What it is
 
 Directory traversal, also called path traversal, uses sequences such as `../` to leave the intended folder. It can expose:
 
@@ -28,9 +19,7 @@ Directory traversal, also called path traversal, uses sequences such as `../` to
 - Passwords for back-end systems
 - Sensitive operating system files
 
-## Impact: why should you care?
-
-It's only a file, right? It depends which one:
+## Impact
 
 - Passwords, keys and source code are read.
 - The attacker learns enough to plan the next step.
@@ -59,17 +48,18 @@ https://insecure-website.com/loadImage?filename=..\..\..\windows\win.ini
 
 ## Labs
 
-Same treasure six times, but a different lock each time. Try to guess the bypass before you read it.
+Select a lab to open its steps.
 
 In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a product, find the image request in Burp and send it to Repeater. Then change `filename`.
 
-### Lab: Simple case
+<details>
+<summary><b>Lab 1: Simple case</b></summary>
 
-**Your goal:** Read `/etc/passwd`.
+**Goal:** Read `/etc/passwd`.
 
-**The method:** Go up three folders, then down to the file.
+**Method:** Go up three folders, then down to the file.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Set the file name and send it:
 
@@ -77,13 +67,16 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 ../../../etc/passwd
 ```
 
-### Lab: Traversal blocked, absolute path accepted
+</details>
 
-**Your goal:** Read `/etc/passwd`.
+<details>
+<summary><b>Lab 2: Traversal blocked, absolute path accepted</b></summary>
 
-**The method:** `../` is blocked, so give the full address of the file.
+**Goal:** Read `/etc/passwd`.
 
-**Let's do it, step by step**
+**Method:** `../` is blocked, so give the full address of the file.
+
+**Steps**
 
 1. Try `../../../etc/passwd`. It fails.
 2. Send:
@@ -92,13 +85,16 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 /etc/passwd
 ```
 
-### Lab: Traversal removed once
+</details>
 
-**Your goal:** Read `/etc/passwd`.
+<details>
+<summary><b>Lab 3: Traversal removed once</b></summary>
 
-**The method:** The filter removes `../` one time. What remains of `....//` is `../`.
+**Goal:** Read `/etc/passwd`.
 
-**Let's do it, step by step**
+**Method:** The filter removes `../` one time. What remains of `....//` is `../`.
+
+**Steps**
 
 1. Send:
 
@@ -106,13 +102,16 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 ....//....//....//etc/passwd
 ```
 
-### Lab: Traversal removed before a second decode
+</details>
 
-**Your goal:** Read `/etc/passwd`.
+<details>
+<summary><b>Lab 4: Traversal removed before a second decode</b></summary>
 
-**The method:** The filter checks first and decodes afterwards. Encode twice, so it sees nothing suspicious.
+**Goal:** Read `/etc/passwd`.
 
-**Let's do it, step by step**
+**Method:** The filter checks first and decodes afterwards. Encode twice, so it sees nothing suspicious.
+
+**Steps**
 
 1. Try `%2e%2e%2f`. It fails.
 2. Encode the percent sign too and send:
@@ -121,13 +120,16 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 ..%252f..%252f..%252fetc/passwd
 ```
 
-### Lab: Start of the path is checked
+</details>
 
-**Your goal:** Read `/etc/passwd`.
+<details>
+<summary><b>Lab 5: Start of the path is checked</b></summary>
 
-**The method:** Begin with the folder the site expects, then walk out of it.
+**Goal:** Read `/etc/passwd`.
 
-**Let's do it, step by step**
+**Method:** Begin with the folder the site expects, then walk out of it.
+
+**Steps**
 
 1. See that the normal value starts with `/var/www/images/`.
 2. Send:
@@ -136,13 +138,16 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 /var/www/images/../../../etc/passwd
 ```
 
-### Lab: File ending is checked
+</details>
 
-**Your goal:** Read `/etc/passwd`.
+<details>
+<summary><b>Lab 6: File ending is checked</b></summary>
 
-**The method:** `%00` is a null byte. In older software it ends the text early, so `.png` satisfies the check but is ignored.
+**Goal:** Read `/etc/passwd`.
 
-**Let's do it, step by step**
+**Method:** `%00` is a null byte. In older software it ends the text early, so `.png` satisfies the check but is ignored.
+
+**Steps**
 
 1. Send:
 
@@ -150,9 +155,9 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 ../../../etc/passwd%00.png
 ```
 
-## Mitigation: how do we fix it?
+</details>
 
-So how do you keep visitors on their own floor?
+## Mitigation
 
 - Do not build file paths from user input.
 - If you must, compare the input with a list of allowed names and check that the final path stays in the intended folder.
@@ -160,9 +165,5 @@ So how do you keep visitors on their own floor?
 - Add a web application firewall (WAF) as an extra layer.
 
 ---
-
-### Before you go
-
-Six locks, six ways past them. Next, what if the server doesn't only read the file, but runs it?
 
 Previous: [WebSocket vulnerabilities](27-websockets.md) | Next: [File inclusion (LFI and RFI)](29-file-inclusion.md)

@@ -2,9 +2,7 @@
 
 # Basics and key terms
 
-> **In plain words:** The short words and ideas used across these notes.
-
-Every subject has its own secret language. Let's crack this one together before we go any further. Five minutes here will save you an hour later.
+> The short words and ideas used across these notes.
 
 ## Key terms
 
@@ -29,9 +27,5 @@ Every subject has its own secret language. Let's crack this one together before 
 - Replace `YOUR-LAB-ID`, `YOUR-EXPLOIT-SERVER` and `YOUR-COLLABORATOR` with your own lab values.
 
 ---
-
-### Before you go
-
-See? Not so scary. Now you speak enough of the language to open your first door.
 
 Previous: [OWASP Top 10 at a glance](01-owasp-top-10.md) | Next: [Broken access control](03-broken-access-control.md)

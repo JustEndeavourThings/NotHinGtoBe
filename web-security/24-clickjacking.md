@@ -2,32 +2,22 @@
 
 # Clickjacking
 
-> **In plain words:** You think you are clicking one thing, but you are clicking something hidden.
+| At a glance | |
+|---|---|
+| **What it means** | You think you are clicking one thing, but you are clicking something hidden. |
+| **What can go wrong** | Accounts deleted or settings changed by the victim's own click. |
+| **Best fix** | Send `Content-Security-Policy: frame-ancestors 'none'`. |
+| **Practice** | 5 labs, step by step |
 
-A magician's trick for the web. You think you're clicking "Win a prize", but there's an invisible page on top, and you just pressed "Delete account". Ta-da!
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs](#labs) · [Clickbandit](#clickbandit) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Labs](#labs) · [Clickbandit](#clickbandit) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (5)</b></summary>
-
-1. [Basic clickjacking with CSRF token protection](#lab-basic-clickjacking-with-csrf-token-protection)
-2. [Prefilled form](#lab-prefilled-form)
-3. [Frame busting script](#lab-frame-busting-script)
-4. [Combined with DOM XSS](#lab-combined-with-dom-xss)
-5. [Several clicks](#lab-several-clicks)
-
-</details>
-
-## So, what is it?
+## What it is
 
 The attacker loads a real site in an invisible frame and places it over a decoy page. The victim clicks "Win a prize" but really presses a button on the hidden site.
 
 **Difference from CSRF:** clickjacking needs the victim to click. CSRF sends a complete request without that click.
 
-## Impact: why should you care?
-
-It's a trick for the eyes, but the damage is real:
+## Impact
 
 - Accounts deleted or settings changed by the victim's own click.
 - Unwanted purchases, likes, follows or permissions.
@@ -36,15 +26,16 @@ It's a trick for the eyes, but the damage is real:
 
 ## Labs
 
-You'll spend most of your time moving a button by a few pixels. That's normal.
+Select a lab to open its steps.
 
-### Lab: Basic clickjacking with CSRF token protection
+<details>
+<summary><b>Lab 1: Basic clickjacking with CSRF token protection</b></summary>
 
-**Your goal:** Make the victim delete their account.
+**Goal:** Make the victim delete their account.
 
-**The method:** Place the real page, almost invisible, over a decoy.
+**Method:** Place the real page, almost invisible, over a decoy.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Log in and find the **Delete account** button.
 2. Put this on the exploit server:
@@ -61,13 +52,16 @@ div { position:absolute; top:535px; left:220px; z-index:1; }
 3. Adjust `top` and `left` until "CLICK ME" sits under the button.
 4. Lower the opacity to hide the frame, then deliver it.
 
-### Lab: Prefilled form
+</details>
 
-**Your goal:** Change the victim's email address with one click.
+<details>
+<summary><b>Lab 2: Prefilled form</b></summary>
 
-**The method:** The form accepts a value from the URL, so you fill it in and the victim only clicks **Update email**.
+**Goal:** Change the victim's email address with one click.
 
-**Let's do it, step by step**
+**Method:** The form accepts a value from the URL, so you fill it in and the victim only clicks **Update email**.
+
+**Steps**
 
 1. Use the basic template with `top:490px`.
 2. Change the frame to:
@@ -78,13 +72,16 @@ div { position:absolute; top:535px; left:220px; z-index:1; }
 
 3. Align the button and deliver it.
 
-### Lab: Frame busting script
+</details>
 
-**Your goal:** Do the same although the page refuses to be framed.
+<details>
+<summary><b>Lab 3: Frame busting script</b></summary>
 
-**The method:** The page's script tries to break out of the frame. The `sandbox` attribute stops the script but still allows the form.
+**Goal:** Do the same although the page refuses to be framed.
 
-**Let's do it, step by step**
+**Method:** The page's script tries to break out of the frame. The `sandbox` attribute stops the script but still allows the form.
+
+**Steps**
 
 1. Try the previous lab's page. The site breaks out of the frame.
 2. Add `sandbox="allow-forms"`. Without `allow-top-navigation`, it can't escape:
@@ -97,13 +94,16 @@ div { position:absolute; top:535px; left:220px; z-index:1; }
 
 These scripts may check that the page is the top window, make frames visible, block clicks on invisible frames or warn the user.
 
-### Lab: Combined with DOM XSS
+</details>
 
-**Your goal:** Call `print()` with the victim's click.
+<details>
+<summary><b>Lab 4: Combined with DOM XSS</b></summary>
 
-**The method:** The feedback form has a DOM XSS flaw in the name, and the click submits it.
+**Goal:** Call `print()` with the victim's click.
 
-**Let's do it, step by step**
+**Method:** The feedback form has a DOM XSS flaw in the name, and the click submits it.
+
+**Steps**
 
 1. Use the template with `top:815px; left:40px`.
 2. Change the frame to:
@@ -114,13 +114,16 @@ These scripts may check that the page is the top window, make frames visible, bl
 
 3. Align the button with **Submit feedback** and deliver it.
 
-### Lab: Several clicks
+</details>
 
-**Your goal:** Delete an account that asks "Are you sure?"
+<details>
+<summary><b>Lab 5: Several clicks</b></summary>
 
-**The method:** Two decoys, one for each click.
+**Goal:** Delete an account that asks "Are you sure?"
 
-**Let's do it, step by step**
+**Method:** Two decoys, one for each click.
+
+**Steps**
 
 1. Put this on the exploit server:
 
@@ -138,13 +141,13 @@ iframe { position:relative; width:1000px; height:900px; opacity:0.1; z-index:2; 
 2. Align the first with **Delete account** and the second with **Yes**.
 3. Deliver it.
 
+</details>
+
 ## Clickbandit
 
 Burp's [Clickbandit](https://portswigger.net/burp/documentation/desktop/tools/clickbandit) records your clicks and builds the proof of concept for you.
 
-## Mitigation: how do we fix it?
-
-One header ends the magic show:
+## Mitigation
 
 Frame busting scripts are not enough. Use response headers.
 
@@ -168,9 +171,5 @@ Content-Security-Policy: frame-ancestors normal-website.com;
 Choose one. `'none'` works like `deny`, and `'self'` is similar to `sameorigin`. Test the policy and use it as one of several layers.
 
 ---
-
-### Before you go
-
-Now you know how the trick works, so you can't be fooled. Next, who may read whose letters?
 
 Previous: [Cross-site request forgery (CSRF)](23-csrf.md) | Next: [Cross-origin resource sharing (CORS)](25-cors.md)

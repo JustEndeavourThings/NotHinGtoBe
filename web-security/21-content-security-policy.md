@@ -2,20 +2,16 @@
 
 # Content Security Policy (CSP)
 
-> **In plain words:** A browser rule list that limits what a page may load.
+| At a glance | |
+|---|---|
+| **What it means** | A browser rule list that limits what a page may load. |
+| **What can go wrong** | Without a good policy, XSS runs without any obstacle. |
+| **Best fix** | Start with a strict policy, using a new nonce for every page load. |
+| **Practice** | 1 lab, step by step |
 
-CSP is the bouncer at the door of your web page: "You're not on the list, you're not loading." It's a good bouncer. But what if a guest can write their own name on the list?
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Limiting scripts](#limiting-scripts) · [Labs](#labs) · [Stopping clickjacking](#stopping-clickjacking) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Limiting scripts](#limiting-scripts) · [Labs](#labs) · [Stopping clickjacking](#stopping-clickjacking) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (1)</b></summary>
-
-1. [Reflected XSS with CSP bypass](#lab-reflected-xss-with-csp-bypass)
-
-</details>
-
-## So, what is it?
+## What it is
 
 CSP is a response header that tells the browser which scripts, images and other resources a page may load, and who may put the page in a frame. It reduces the damage from XSS and other attacks.
 
@@ -25,9 +21,7 @@ Content-Security-Policy: script-src 'self'; frame-ancestors 'none'
 
 A policy has one or more directives, separated by semicolons.
 
-## Impact: why should you care?
-
-What happens when there's no bouncer at the door?
+## Impact
 
 A missing or weak policy is not usually an attack by itself, but it removes a safety net:
 
@@ -52,15 +46,16 @@ Many policies still allow images, so an `img` tag may be able to send data out. 
 
 ## Labs
 
-Let's see if we can write our own name on the guest list.
+Select a lab to open its steps.
 
-### Lab: Reflected XSS with CSP bypass
+<details>
+<summary><b>Lab 1: Reflected XSS with CSP bypass</b></summary>
 
-**Your goal:** Show an alert although CSP blocks scripts.
+**Goal:** Show an alert although CSP blocks scripts.
 
-**The method:** The site copies a `token` value into its own policy. A semicolon lets you add a rule. `script-src-elem` takes priority over `script-src` for script tags.
+**Method:** The site copies a `token` value into its own policy. A semicolon lets you add a rule. `script-src-elem` takes priority over `script-src` for script tags.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Search for `<img src=1 onerror=alert(1)>`. CSP blocks it.
 2. In the response, find `report-uri` in the policy. It contains `token`.
@@ -71,6 +66,8 @@ https://YOUR-LAB-ID.web-security-academy.net/?search=<script>alert(1)</script>&t
 ```
 
 For a policy too strict for this trick, see [Dangling markup](22-dangling-markup.md).
+
+</details>
 
 ## Stopping clickjacking
 
@@ -84,9 +81,7 @@ For a policy too strict for this trick, see [Dangling markup](22-dangling-markup
 - It checks every parent frame.
 - Use both headers if you need to support old browsers.
 
-## Mitigation: how do we fix it?
-
-Here's how to hire a good one:
+## Mitigation
 
 - Start with a strict policy, using a new nonce for every page load.
 - Avoid `'unsafe-inline'`, `'unsafe-eval'` and wide wildcards.
@@ -96,9 +91,5 @@ Here's how to hire a good one:
 - Treat CSP as a second layer. Still fix the XSS itself.
 
 ---
-
-### Before you go
-
-A policy is a safety net, not a floor. What can you do when it's really strict? Keep reading.
 
 Previous: [DOM-based XSS](20-dom-based-xss.md) | Next: [Dangling markup injection](22-dangling-markup.md)

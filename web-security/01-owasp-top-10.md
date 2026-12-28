@@ -2,9 +2,7 @@
 
 # OWASP Top 10 at a glance
 
-> **In plain words:** The ten most important web risks in one table.
-
-New here? Perfect, start with this page. These are the ten problems that hurt websites most. Don't try to memorise them. Just get a feel for each one, then follow the links when something makes you curious.
+> The ten most important web risks in one table.
 
 ## The list
 
@@ -30,9 +28,5 @@ This is the 2025 edition. Older pages in these notes may use the 2021 numbering.
 - **Tester:** use it as a reminder of what to cover, then open the matching page for the labs.
 
 ---
-
-### Before you go
-
-That's the whole map. Don't worry if half of it sounded strange. Next we'll make the strange words friendly.
 
 Next: [Basics and key terms](02-basics.md)

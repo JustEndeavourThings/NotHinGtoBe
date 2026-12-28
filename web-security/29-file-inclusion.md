@@ -2,22 +2,22 @@
 
 # File inclusion (LFI and RFI)
 
-> **In plain words:** The site loads a file chosen by the attacker.
+| At a glance | |
+|---|---|
+| **What it means** | The site loads a file chosen by the attacker. |
+| **What can go wrong** | Source code, settings and passwords are read. |
+| **Best fix** | Don't pass file names from users to `include()`. Use a fixed list, such as `home` for `home.php`. |
 
-Some sites build a page from smaller files and let the URL choose which one. That's a bit like letting a stranger pick what goes into your sandwich.
+**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Practice: step by step](#practice-step-by-step) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Practice: step by step](#practice-step-by-step) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 - **Local file inclusion (LFI):** the app includes a file that is already on the server.
 - **Remote file inclusion (RFI):** the app includes a file from another server.
 
 It can expose private data or run code.
 
-## Impact: why should you care?
-
-Reading is bad. Running is worse:
+## Impact
 
 - Source code, settings and passwords are read.
 - With LFI, code can run if the attacker can place it in a file, such as a log.
@@ -25,11 +25,11 @@ Reading is bad. Running is worse:
 
 ## Practice: step by step
 
-**Your goal:** Find out how far a `page=` or `file=` parameter can take you.
+**Goal:** Find out how far a `page=` or `file=` parameter can take you.
 
-**The method:** Start with a file that is safe to read, then try more useful ones.
+**Method:** Start with a file that is safe to read, then try more useful ones.
 
-**Let's do it, step by step**
+**Steps**
 
 1. **System file:** try `/etc/passwd`, then `../../../../etc/passwd`.
 2. **Application files:**
@@ -85,9 +85,7 @@ allow_url_include = On
 
 Without `allow_url_include`, it is not possible.
 
-## Mitigation: how do we fix it?
-
-Don't let strangers choose the ingredients:
+## Mitigation
 
 - Don't pass file names from users to `include()`. Use a fixed list, such as `home` for `home.php`.
 - Keep `allow_url_include` off, and `allow_url_fopen` too if you don't need it.
@@ -96,9 +94,5 @@ Don't let strangers choose the ingredients:
 - Store logs and uploads where they can't be included.
 
 ---
-
-### Before you go
-
-You now know the difference between reading a file and running it. Let's bring our own file next time.
 
 Previous: [Directory traversal](28-directory-traversal.md) | Next: [File upload vulnerabilities](30-file-upload.md)

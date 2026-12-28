@@ -2,13 +2,15 @@
 
 # Buffer overflow
 
-> **In plain words:** A program receives more data than it has room for.
+| At a glance | |
+|---|---|
+| **What it means** | A program receives more data than it has room for. |
+| **What can go wrong** | The program crashes or runs the attacker's code. |
+| **Best fix** | Use languages with built-in protection where possible. |
 
-Pour a litre of water into a small cup and the table gets wet. In a computer, the "table" is memory, and what gets wet might be the instruction for what to do next.
+**Go to:** [What it is](#what-it-is) · [How attackers use it](#how-attackers-use-it) · [Types](#types) · [Impact](#impact) · [Which languages are affected?](#which-languages-are-affected) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [How attackers use it](#how-attackers-use-it) · [Types](#types) · [Impact: why should you care?](#impact-why-should-you-care) · [Which languages are affected?](#which-languages-are-affected) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-## So, what is it?
+## What it is
 
 A buffer is a fixed area of memory that holds data for a short time. If a program writes more than fits, the extra data spills into nearby memory. This can crash the program, corrupt data or let an attacker run code.
 
@@ -35,9 +37,7 @@ Web servers, application servers, libraries (such as graphics libraries) and cus
 | Heap-based | Overflows memory reserved while the program runs. Harder to exploit |
 | Format string | Input is treated as a format command. A related memory flaw that can read data, crash the program or run code |
 
-## Impact: why should you care?
-
-A spill can do more than make a mess:
+## Impact
 
 1. **Crashes** and loss of service
 2. **Loss of access control** when the attacker runs their own code
@@ -48,9 +48,7 @@ A spill can do more than make a mess:
 - **More at risk:** C and C++, which do not check memory limits automatically. Windows, macOS and Linux all contain such code.
 - **Less at risk:** Java, JavaScript, C# and Perl, which have built-in protection.
 
-## Mitigation: how do we fix it?
-
-Bigger cups help. Checking before you pour helps more:
+## Mitigation
 
 - Use languages with built-in protection where possible.
 - Avoid unsafe functions such as `gets`, `scanf` without limits and `strcpy`.
@@ -67,9 +65,5 @@ Operating systems add these protections:
 | SEHOP | Protects the Windows error-handling chain from being overwritten |
 
 ---
-
-### Before you go
-
-Now you know what's behind so many security updates. Back to the web: what's your name again?
 
 Previous: [Insecure deserialization](33-insecure-deserialization.md) | Next: [Host header injection](35-host-header.md)

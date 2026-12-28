@@ -2,22 +2,16 @@
 
 # Web cache poisoning
 
-> **In plain words:** A harmful page is saved and then served to everyone.
+| At a glance | |
+|---|---|
+| **What it means** | A harmful page is saved and then served to everyone. |
+| **What can go wrong** | One harmful response reaches everyone who opens the page. |
+| **Best fix** | Cache only files that never change, and be strict about what counts as one. |
+| **Practice** | 3 labs, step by step |
 
-A cache is a lazy but helpful shopkeeper: answer once, then give everybody the same answer. So if the first answer is poisoned, the shopkeeper hands it to every customer with a smile.
+**Go to:** [What it is](#what-it-is) · [How caches work](#how-caches-work) · [Example](#example) · [Impact depends on](#impact-depends-on) · [Method](#method) · [Labs](#labs) · [Why it happens](#why-it-happens) · [Mitigation](#mitigation)
 
-**On this page:** [So, what is it?](#so-what-is-it) · [How caches work](#how-caches-work) · [Example](#example) · [Impact depends on](#impact-depends-on) · [Method](#method) · [Labs](#labs) · [Why it happens](#why-it-happens) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
-
-<details>
-<summary><b>Jump to a lab (3)</b></summary>
-
-1. [Unkeyed header](#lab-unkeyed-header)
-2. [Unkeyed cookie](#lab-unkeyed-cookie)
-3. [Several headers](#lab-several-headers)
-
-</details>
-
-## So, what is it?
+## What it is
 
 A cache stores copies of responses to reduce the load on the server. In cache poisoning, an attacker gets a harmful response stored, and other users receive it.
 
@@ -60,17 +54,18 @@ The cache ignores `X-Forwarded-Host`, but the page uses it. Everyone who opens `
 
 ## Labs
 
-Add your `?cb=` first. You don't want to surprise other customers.
+Select a lab to open its steps.
 
 In each lab, the goal is to show an alert to everyone who opens the home page.
 
-### Lab: Unkeyed header
+<details>
+<summary><b>Lab 1: Unkeyed header</b></summary>
 
-**Your goal:** Show an alert to everyone who opens the home page.
+**Goal:** Show an alert to everyone who opens the home page.
 
-**The method:** The page builds a script address from `X-Forwarded-Host`, and the cache ignores that header.
+**Method:** The page builds a script address from `X-Forwarded-Host`, and the cache ignores that header.
 
-**Let's do it, step by step**
+**Steps**
 
 1. Send the home page request to Repeater with `/?cb=123`.
 2. Add `X-Forwarded-Host: example.com`. The name appears in the address of `/resources/js/tracking.js`.
@@ -79,13 +74,16 @@ In each lab, the goal is to show an alert to everyone who opens the home page.
 5. Remove `cb` and send it until the reply shows your address and `X-Cache: hit`.
 6. Repeat now and then, because the cache expires.
 
-### Lab: Unkeyed cookie
+</details>
 
-**Your goal:** Show an alert to everyone who opens the home page.
+<details>
+<summary><b>Lab 2: Unkeyed cookie</b></summary>
 
-**The method:** The `fehost` cookie is written inside a script on the page, but it isn't part of the key.
+**Goal:** Show an alert to everyone who opens the home page.
 
-**Let's do it, step by step**
+**Method:** The `fehost` cookie is written inside a script on the page, but it isn't part of the key.
+
+**Steps**
 
 1. Find the `fehost` value in the page source.
 2. Change the cookie to break out of the string:
@@ -96,13 +94,16 @@ fehost=someString"-alert(1)-"someString
 
 3. Send it until the reply shows `X-Cache: hit`.
 
-### Lab: Several headers
+</details>
 
-**Your goal:** Show an alert to everyone who opens the home page.
+<details>
+<summary><b>Lab 3: Several headers</b></summary>
 
-**The method:** One header causes a redirect and another says where it goes. Neither is enough alone.
+**Goal:** Show an alert to everyone who opens the home page.
 
-**Let's do it, step by step**
+**Method:** One header causes a redirect and another says where it goes. Neither is enough alone.
+
+**Steps**
 
 1. Send `GET /resources/js/tracking.js` to Repeater with a cache buster.
 2. Add `X-Forwarded-Scheme: http`. The reply is a redirect to HTTPS.
@@ -110,14 +111,14 @@ fehost=someString"-alert(1)-"someString
 4. On the exploit server, create `/resources/js/tracking.js` with `alert(document.cookie)`.
 5. Remove the cache buster and send it until it is cached.
 
+</details>
+
 ## Why it happens
 
 - General weaknesses in the design of the cache
 - Unexpected behaviour in how one site uses it
 
-## Mitigation: how do we fix it?
-
-Here's how to teach the shopkeeper to look twice:
+## Mitigation
 
 - Cache only files that never change, and be strict about what counts as one.
 - Don't use headers such as `X-Forwarded-Host` in pages. Turn them off if you don't need them.
@@ -125,9 +126,5 @@ Here's how to teach the shopkeeper to look twice:
 - Fix "harmless" flaws such as XSS in headers. A cache can make them serious.
 
 ---
-
-### Before you go
-
-One request from you, and one surprise for everybody. Now let's turn the trick around.
 
 Previous: [HTTP request smuggling](36-request-smuggling.md) | Next: [Web cache deception](38-web-cache-deception.md)
