@@ -72,7 +72,7 @@ python3 jwt_tool.py <TOKEN> -I -pc sub -pv administrator -S hs256 -p "<SECRET>"
 ## Tips
 
 - By default it sends requests through a proxy on your computer, such as Burp. Add `-np` if none is running.
-- The attacks are explained in [JWT attacks](../01-web-security/05-jwt.md).
+- The attacks are explained in [JWT attacks](../1.%20Web%20Security/05-jwt.md).
 
 ---
 

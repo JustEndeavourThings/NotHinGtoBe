@@ -53,4 +53,4 @@ When a process opens an object, Windows compares the access token with the DACL.
 
 ---
 
-Previous: [Biometric bypass](../04-ios-pentesting/16-biometric-bypass.md) | Next: [Useful tools](02-useful-tools.md)
+Previous: [Biometric bypass](../4.%20iOS%20Pentesting/16-biometric-bypass.md) | Next: [Useful tools](02-useful-tools.md)

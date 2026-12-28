@@ -26,15 +26,15 @@ A report is easier to understand when it shows a path and not only a list. This 
 ## Step by step
 
 1. **Web server.** Find a weakness in the application and confirm it with `id`.
-2. **Local review.** Check history files, browser data, `sudo -l` and scheduled jobs. See [Linux host review](../07-network-pentesting/23-linux-host-review.md).
-3. **Pivot.** Send traffic through the host, for example with `ssh -D`. See [Pivoting and port forwarding](../07-network-pentesting/22-pivoting.md).
+2. **Local review.** Check history files, browser data, `sudo -l` and scheduled jobs. See [Linux host review](../7.%20Network%20Pentesting/23-linux-host-review.md).
+3. **Pivot.** Send traffic through the host, for example with `ssh -D`. See [Pivoting and port forwarding](../7.%20Network%20Pentesting/22-pivoting.md).
 4. **Check credentials.** Test one login on agreed hosts:
 
 ```bash
 proxychains -q nxc smb HOST_IP -u USER -p 'PASSWORD'
 ```
 
-5. **Workstation.** With administrator rights, review saved credentials. See [Windows privilege escalation](../05-windows-privilege-escalation/README.md).
+5. **Workstation.** With administrator rights, review saved credentials. See [Windows privilege escalation](../5.%20Windows%20Privilege%20Escalation/README.md).
 6. **Domain controller.** Use the hash or password that you found. See [Ticket and hash attacks](15-ticket-attacks.md).
 7. **Child domain.** Read one key with [DCSync](18-dcsync.md).
 8. **Parent domain.** Prove access as described in [Child to parent domain](26-child-to-parent.md).
