@@ -183,4 +183,4 @@ A backup system holds copies of many hosts, and its service account can usually 
 
 ---
 
-Previous: [Saved credentials](21-saved-credentials.md) | Next: [Restricted desktop breakout](23-restricted-desktop.md)
+Previous: [Further credential theft](24-further-credential-theft.md) | Next: [Citrix breakout](26-citrix-breakout.md)

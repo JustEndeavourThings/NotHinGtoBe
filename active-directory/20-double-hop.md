@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Lateral movement
 
-# Kerberos double hop
+# Kerberos double hop problem
 
 > Why a WinRM session cannot reach a second host, and safe ways to work with it.
 
@@ -110,4 +110,4 @@ Unregister-PSSessionConfiguration -Name TestSession
 
 ---
 
-Previous: [Privileged access (RDP, WinRM, SQL)](19-privileged-access.md) | Next: [Example attack path](21-attack-path.md)
+Previous: [Privileged access: RDP, WinRM and SQL Server](19-privileged-access.md) | Next: [Example attack path](21-attack-path.md)

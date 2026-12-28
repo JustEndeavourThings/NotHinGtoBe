@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Lateral movement
 
-# Privileged access (RDP, WinRM, SQL)
+# Privileged access: RDP, WinRM and SQL Server
 
 | Reference | Details |
 |---|---|
@@ -190,4 +190,4 @@ Get-WmiObject Win32_OperatingSystem -ComputerName HOST01 | Select CSName,Version
 
 ---
 
-Previous: [DCSync](18-dcsync.md) | Next: [Kerberos double hop](20-double-hop.md)
+Previous: [DCSync](18-dcsync.md) | Next: [Kerberos double hop problem](20-double-hop.md)

@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Credentials
 
-# Saved credentials
+# Further credential theft
 
 | Reference | Details |
 |---|---|
@@ -180,4 +180,4 @@ Defenders can watch for event 4688 (new process), 16385 (DPAPI use) and 4663 (ac
 
 ---
 
-Previous: [Credential hunting](20-credential-hunting.md) | Next: [Pillaging](22-pillaging.md)
+Previous: [Other files](23-other-files.md) | Next: [Pillaging](25-pillaging.md)

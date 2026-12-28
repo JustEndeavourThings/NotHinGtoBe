@@ -10,7 +10,7 @@
 | **CWE** | [CWE-312](https://cwe.mitre.org/data/definitions/312.html), [CWE-522](https://cwe.mitre.org/data/definitions/522.html) |
 | **Tools** | findstr, Get-ChildItem, Snaffler |
 | **Remediation** | Store secrets in a password manager or vault and scan for exposed files. |
-| **Practice** | 5 step-by-step tests |
+| **Practice** | 4 step-by-step tests |
 
 **On this page:** [Common places](#common-places) · [Why it works](#why-it-works) · [Commands explained](#commands-explained) · [What each place contains](#what-each-place-contains) · [Tests](#tests) · [Reading the results](#reading-the-results) · [Mitigation](#mitigation)
 
@@ -107,32 +107,7 @@ Get-ChildItem C:\Users\*\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine
 </details>
 
 <details>
-<summary><b>Test 3: Read Sticky Notes</b></summary>
-
-**Goal:** Find passwords that users saved as notes.
-
-**Method:** Query the database of the app.
-
-**Steps**
-
-1. Copy the three `plum.sqlite*` files from this folder:
-
-```
-%LOCALAPPDATA%\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\
-```
-
-2. Open them with DB Browser for SQLite and run:
-
-```sql
-SELECT Text FROM Note;
-```
-
-3. Without the program, use `strings plum.sqlite-wal`.
-
-</details>
-
-<details>
-<summary><b>Test 4: Read a stored PowerShell credential</b></summary>
+<summary><b>Test 3: Read a stored PowerShell credential</b></summary>
 
 **Goal:** Show that a script file gives access to a password.
 
@@ -154,7 +129,7 @@ $credential.GetNetworkCredential().Password
 </details>
 
 <details>
-<summary><b>Test 5: Check the browser dictionary and web.config files</b></summary>
+<summary><b>Test 4: Check the browser dictionary and web.config files</b></summary>
 
 **Goal:** Find two often forgotten password locations.
 
@@ -190,4 +165,4 @@ Get-ChildItem C:\ -Include web.config,app.config -Recurse -Force -ErrorAction Si
 
 ---
 
-Previous: [DLL injection and hijacking](19-dll-injection.md) | Next: [Saved credentials](21-saved-credentials.md)
+Previous: [DLL injection and hijacking](21-dll-injection.md) | Next: [Other files](23-other-files.md)

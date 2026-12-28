@@ -113,4 +113,4 @@ The original project is no longer updated. SharpView offers similar functions as
 
 ---
 
-Previous: [Enumeration with an account](09-credentialed-enumeration.md) | Next: [Built-in tools and LDAP filters](11-built-in-tools.md)
+Previous: [Credentialed enumeration](09-credentialed-enumeration.md) | Next: [Living off the land: built-in tools and LDAP filters](11-built-in-tools.md)

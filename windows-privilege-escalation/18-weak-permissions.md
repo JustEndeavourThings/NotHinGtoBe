@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: System weaknesses
 
-# Weak service and file permissions
+# Weak permissions
 
 | Reference | Details |
 |---|---|
@@ -123,7 +123,7 @@ Get-CimInstance Win32_Service | Where-Object { $_.PathName -notmatch '^"' -and $
 **Steps**
 
 1. Save the original file or path.
-2. Set a harmless command, as shown in [Server Operators](13-server-operators.md).
+2. Set a harmless command, as shown in [Server Operators](16-server-operators.md).
 3. Restart the service, record the result and restore everything.
 
 </details>
@@ -196,4 +196,4 @@ A weak service still needs a restart. Check whether the user may start and stop 
 
 ---
 
-Previous: [User Account Control (UAC)](14-user-account-control.md) | Next: [Kernel exploits and old systems](16-kernel-exploits.md)
+Previous: [User Account Control (UAC)](17-user-account-control.md) | Next: [Kernel exploits](19-kernel-exploits.md)

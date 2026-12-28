@@ -71,4 +71,4 @@ These terms are often confused. An **access token** describes the user: SID, gro
 
 ---
 
-Previous: [Windows hardening](../windows-privilege-escalation/26-hardening.md) | Next: [Tools](02-tools.md)
+Previous: [Windows hardening](../windows-privilege-escalation/32-hardening.md) | Next: [Tools](02-tools.md)

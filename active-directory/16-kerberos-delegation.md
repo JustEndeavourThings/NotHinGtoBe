@@ -81,4 +81,4 @@ Get-DomainComputer -TrustedToAuth | Select dnshostname,msds-allowedtodelegateto
 
 ---
 
-Previous: [Ticket and hash attacks](15-ticket-attacks.md) | Next: [Weak object permissions (ACL)](17-acl-abuse.md)
+Previous: [Ticket and hash attacks](15-ticket-attacks.md) | Next: [ACL abuse: weak object permissions](17-acl-abuse.md)

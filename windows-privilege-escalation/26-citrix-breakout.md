@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Other techniques
 
-# Restricted desktop breakout
+# Citrix breakout
 
 | Reference | Details |
 |---|---|
@@ -64,7 +64,7 @@ Select a test to open its steps.
 5. Check whether a shortcut or script file (`.lnk`, `.bat`) can start a program.
 6. Record each dialog and program that worked.
 
-After a breakout, continue with the [Enumeration checklist](03-enumeration-checklist.md).
+After a breakout, continue with the [Enumeration checklist](04-initial-enumeration.md).
 
 </details>
 
@@ -92,8 +92,8 @@ cmd
 ## Reading the results
 
 - An opened folder shows a weak path restriction. An opened terminal shows missing application control. Report them separately.
-- After a breakout, `AlwaysInstallElevated` and weak services are common next findings. See [Other techniques](25-misc-techniques.md).
-- A new administrator account still works with a limited token until UAC is approved. See [User Account Control](14-user-account-control.md).
+- After a breakout, `AlwaysInstallElevated` and weak services are common next findings. See [Other techniques](28-miscellaneous-techniques.md).
+- A new administrator account still works with a limited token until UAC is approved. See [User Account Control](17-user-account-control.md).
 
 ## Mitigation
 
@@ -103,4 +103,4 @@ cmd
 
 ---
 
-Previous: [Pillaging](22-pillaging.md) | Next: [Attacks that need a user](24-user-interaction.md)
+Previous: [Pillaging](25-pillaging.md) | Next: [Interacting with users](27-interacting-with-users.md)

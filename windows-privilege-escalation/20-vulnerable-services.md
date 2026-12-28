@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: System weaknesses
 
-# Vulnerable third-party services
+# Vulnerable services
 
 | Reference | Details |
 |---|---|
@@ -10,7 +10,7 @@
 | **CWE** | [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html), [CWE-78](https://cwe.mitre.org/data/definitions/78.html) |
 | **Tools** | Get-Package, netstat, searchsploit |
 | **Remediation** | Keep an inventory of software and update or remove old programs. |
-| **Practice** | 1 step-by-step test |
+| **Practice** | 2 step-by-step tests |
 
 **On this page:** [What it is](#what-it-is) · [Why it works](#why-it-works) · [Tests](#tests) · [Reading the results](#reading-the-results) · [Mitigation](#mitigation)
 
@@ -68,6 +68,50 @@ searchsploit PRODUCT VERSION
 | Does the version match the advisory? | Similar version numbers are a common mistake |
 | Can users write to its folders? | A file could be replaced without any known vulnerability |
 
+<details>
+<summary><b>Test 2: Example: Druva inSync 6.6.3</b></summary>
+
+**Goal:** See how one old program leads to `SYSTEM` (CVE-2020-5752).
+
+**Method:** The client service runs as `SYSTEM` and listens on local port 6064. It should start only programs from its own folder, but `..\` in the path leads out of that folder to `cmd.exe`. Use a lab host.
+
+**Steps**
+
+1. Confirm the program, port and service:
+
+```powershell
+netstat -ano | findstr 6064
+Get-Process -Id PID
+Get-Service | Where-Object DisplayName -like 'Druva*'
+```
+
+2. Compare the results:
+
+| Item | Expected value |
+|---|---|
+| Version | 6.6.3 |
+| Service | `inSyncCPHService` |
+| Process | `inSyncCPHwnet64` |
+| Address | `127.0.0.1:6064`, so only local users can reach it |
+
+3. Find the public proof of concept and read it:
+
+```bash
+searchsploit druva insync
+```
+
+4. Understand the four parts that it sends: a fixed header, the request type, the length of the command and the command itself. The variable `$cmd` holds the command.
+5. Change `$cmd` so that it only writes the account name to a file. Do not create users:
+
+```powershell
+$cmd = 'whoami > C:\Users\Public\proof.txt'
+```
+
+6. Run the script and read `proof.txt`. It should contain `nt authority\system`. The numbers on the screen are only the sizes of the sent parts.
+7. Delete the script and the file.
+
+</details>
+
 ## Mitigation
 
 - Keep a software inventory with an owner for each program.
@@ -76,4 +120,4 @@ searchsploit PRODUCT VERSION
 
 ---
 
-Previous: [Legacy Windows systems](17-legacy-systems.md) | Next: [DLL injection and hijacking](19-dll-injection.md)
+Previous: [Kernel exploits](19-kernel-exploits.md) | Next: [DLL injection and hijacking](21-dll-injection.md)

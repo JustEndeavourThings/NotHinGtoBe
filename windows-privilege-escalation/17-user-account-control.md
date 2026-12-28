@@ -93,4 +93,4 @@ reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System /v Cons
 
 ---
 
-Previous: [Server Operators](13-server-operators.md) | Next: [Weak service and file permissions](15-weak-permissions.md)
+Previous: [Server Operators](16-server-operators.md) | Next: [Weak permissions](18-weak-permissions.md)

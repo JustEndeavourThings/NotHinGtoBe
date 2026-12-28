@@ -142,4 +142,4 @@ This method is called **DLL proxying**. The program keeps working, because calls
 
 ---
 
-Previous: [Vulnerable third-party services](18-vulnerable-services.md) | Next: [Credential hunting](20-credential-hunting.md)
+Previous: [Vulnerable services](20-vulnerable-services.md) | Next: [Credential hunting](22-credential-hunting.md)

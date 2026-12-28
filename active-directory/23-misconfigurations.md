@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Vulnerabilities and misconfigurations
 
-# Other misconfigurations
+# Miscellaneous misconfigurations
 
 | Reference | Details |
 |---|---|
@@ -172,4 +172,4 @@ sudo nc -lvnp 389
 
 ---
 
-Previous: [noPac, PrintNightmare and PetitPotam](22-recent-vulnerabilities.md) | Next: [Group Policy abuse](24-gpo-abuse.md)
+Previous: [Bleeding edge vulnerabilities: noPac, PrintNightmare and PetitPotam](22-recent-vulnerabilities.md) | Next: [Group Policy abuse](24-gpo-abuse.md)

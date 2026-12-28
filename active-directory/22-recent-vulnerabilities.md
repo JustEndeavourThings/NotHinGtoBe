@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Vulnerabilities and misconfigurations
 
-# noPac, PrintNightmare and PetitPotam
+# Bleeding edge vulnerabilities: noPac, PrintNightmare and PetitPotam
 
 | Reference | Details |
 |---|---|
@@ -139,4 +139,4 @@ The update for PetitPotam closed one function only. The settings on the certific
 
 ---
 
-Previous: [Example attack path](21-attack-path.md) | Next: [Other misconfigurations](23-misconfigurations.md)
+Previous: [Example attack path](21-attack-path.md) | Next: [Miscellaneous misconfigurations](23-misconfigurations.md)

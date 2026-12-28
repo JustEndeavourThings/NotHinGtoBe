@@ -152,4 +152,4 @@ Windows clients can search for a host named `wpad` to find a proxy. The DNS bloc
 
 ---
 
-Previous: [Event Log Readers](09-event-log-readers.md) | Next: [Hyper-V Administrators](11-hyper-v-administrators.md)
+Previous: [Event Log Readers](12-event-log-readers.md) | Next: [Hyper-V Administrators](14-hyper-v-administrators.md)

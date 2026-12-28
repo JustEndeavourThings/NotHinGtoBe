@@ -78,4 +78,4 @@ A change affects every linked computer at once, so test it only on a policy crea
 
 ---
 
-Previous: [Other misconfigurations](23-misconfigurations.md) | Next: [Domain trusts](25-trusts.md)
+Previous: [Miscellaneous misconfigurations](23-misconfigurations.md) | Next: [Domain trusts](25-trusts.md)

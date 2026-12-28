@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Start here
 
-# Processes, tokens and named pipes
+# Communication with processes
 
 > How programs communicate, and where weak permissions appear.
 
@@ -32,7 +32,7 @@ In `netstat -ano`, compare the local address:
 
 A named pipe is a shared memory area with a name. One program creates the pipe as the **server** and another connects as the **client**. Communication is one-way or two-way. Pipes have a DACL like files, so a wrong entry lets any user talk to a privileged service.
 
-A server can also act as the client that connects to it. This is the idea behind [Token impersonation](05-seimpersonate.md).
+A server can also act as the client that connects to it. This is the idea behind [Token impersonation](07-seimpersonate.md).
 
 ## Tests
 
@@ -59,7 +59,7 @@ netstat -ano | findstr LISTENING
 tasklist /svc /FI "PID eq 1234"
 ```
 
-3. Look up the product and version, then check it as described in [Vulnerable services](18-vulnerable-services.md).
+3. Look up the product and version, then check it as described in [Vulnerable services](20-vulnerable-services.md).
 
 </details>
 
@@ -113,4 +113,4 @@ A weak pipe alone does not prove escalation. The impact depends on what the serv
 
 ---
 
-Previous: [Enumeration checklist](03-enumeration-checklist.md) | Next: [Token impersonation (SeImpersonate)](05-seimpersonate.md)
+Previous: [Initial enumeration](04-initial-enumeration.md) | Next: [Windows privileges overview](06-privileges-overview.md)

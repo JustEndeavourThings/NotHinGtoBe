@@ -84,4 +84,4 @@ Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\CI\Config" -Name Vulner
 
 ---
 
-Previous: [Hyper-V Administrators](11-hyper-v-administrators.md) | Next: [Server Operators](13-server-operators.md)
+Previous: [Hyper-V Administrators](14-hyper-v-administrators.md) | Next: [Server Operators](16-server-operators.md)

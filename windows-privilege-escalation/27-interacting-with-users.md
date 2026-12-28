@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Other techniques
 
-# Attacks that need a user
+# Interacting with users
 
 | Reference | Details |
 |---|---|
@@ -114,4 +114,4 @@ while($true){ $a=Get-CimInstance Win32_Process | Select -Expand CommandLine; Sta
 
 ---
 
-Previous: [Restricted desktop breakout](23-restricted-desktop.md) | Next: [Other techniques](25-misc-techniques.md)
+Previous: [Citrix breakout](26-citrix-breakout.md) | Next: [Miscellaneous techniques](28-miscellaneous-techniques.md)

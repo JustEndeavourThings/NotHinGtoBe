@@ -117,4 +117,4 @@ Get-DomainUser -Identity * | Where-Object { $_.useraccountcontrol -like '*ENCRYP
 
 ---
 
-Previous: [Weak object permissions (ACL)](17-acl-abuse.md) | Next: [Privileged access (RDP, WinRM, SQL)](19-privileged-access.md)
+Previous: [ACL abuse: weak object permissions](17-acl-abuse.md) | Next: [Privileged access: RDP, WinRM and SQL Server](19-privileged-access.md)

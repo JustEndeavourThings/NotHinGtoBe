@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Permissions
 
-# Weak object permissions (ACL)
+# ACL abuse: weak object permissions
 
 | Reference | Details |
 |---|---|

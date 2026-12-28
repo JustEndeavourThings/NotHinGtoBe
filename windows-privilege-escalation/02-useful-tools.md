@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Start here
 
-# Tools
+# Useful tools
 
 > Tools for enumeration and credential review on Windows.
 
@@ -42,4 +42,4 @@ Automatic tools save time, but they do not replace manual checks. They print a l
 
 ---
 
-Previous: [Windows authorization basics](01-windows-basics.md) | Next: [Enumeration checklist](03-enumeration-checklist.md)
+Previous: [Introduction to Windows privilege escalation](01-introduction.md) | Next: [Situational awareness](03-situational-awareness.md)

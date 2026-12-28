@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Enumeration
 
-# Built-in tools and LDAP filters
+# Living off the land: built-in tools and LDAP filters
 
 > Domain queries with commands that are part of Windows.
 

@@ -48,4 +48,4 @@ proxychains -q nxc smb HOST_IP -u USER -p 'PASSWORD'
 
 ---
 
-Previous: [Kerberos double hop](20-double-hop.md) | Next: [noPac, PrintNightmare and PetitPotam](22-recent-vulnerabilities.md)
+Previous: [Kerberos double hop problem](20-double-hop.md) | Next: [Bleeding edge vulnerabilities: noPac, PrintNightmare and PetitPotam](22-recent-vulnerabilities.md)

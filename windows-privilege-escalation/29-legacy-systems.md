@@ -1,22 +1,22 @@
-[Home](../README.md) / [Windows privilege escalation](README.md) / Windows: System weaknesses
+[Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Legacy systems
 
-# Legacy Windows systems
+# Legacy operating systems
 
 | Reference | Details |
 |---|---|
-| **Summary** | Unsupported Windows versions and how to test and report them. |
+| **Summary** | Unsupported Windows versions, their risk and how to report them. |
 | **Impact** | Known vulnerabilities stay open, so attackers gain an easy foothold. |
 | **Typical severity** | High to Critical |
 | **CWE** | [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html) |
-| **Tools** | systeminfo, Sherlock, Windows Exploit Suggester |
+| **Tools** | systeminfo, wmic |
 | **Remediation** | Replace the system, or isolate it until it can be replaced. |
 | **Practice** | 1 step-by-step test |
 
-**On this page:** [What it is](#what-it-is) · [Missing protections](#missing-protections) · [Impact](#impact) · [Tests](#tests) · [How to write the recommendation](#how-to-write-the-recommendation) · [Mitigation](#mitigation)
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Tests](#tests) · [How to write the recommendation](#how-to-write-the-recommendation) · [Mitigation](#mitigation)
 
 ## What it is
 
-A system is **end of life** when Microsoft stops normal security updates. Some companies buy extended updates, so ask before you report that no updates exist.
+A system is **end of life** (EOL) when Microsoft stops normal security updates. Some companies buy extended updates, so ask before you report that no updates exist.
 
 | System | End of normal support |
 |---|---|
@@ -29,17 +29,6 @@ A system is **end of life** when Microsoft stops normal security updates. Some c
 | Windows 10 | 14 October 2025 |
 
 Old systems are common in hospitals, universities, factories and government. They remain because of cost, special hardware or software that runs nowhere else.
-
-## Missing protections
-
-| Protection | Windows 7 and Server 2008 R2 | Windows 10 and Server 2016 |
-|---|---|---|
-| Credential Guard | No | Yes |
-| Remote Credential Guard | No | Yes |
-| Device Guard (code integrity) | No | Yes |
-| Control Flow Guard | No | Yes |
-| AppLocker | Partial | Yes |
-| Built-in Defender antivirus | Partial | Yes |
 
 ## Impact
 
@@ -68,14 +57,8 @@ systeminfo
 wmic qfe list brief
 ```
 
-3. Save the output and compare it on your own machine:
-
-```bash
-python2 windows-exploit-suggester.py --update
-python2 windows-exploit-suggester.py --database DATABASE.xls --systeminfo systeminfo.txt
-```
-
-4. Check how the host is separated from the network.
+3. Check how the host is separated from the network.
+4. For detailed checks, continue with [Windows Server](30-windows-server.md) or [Windows desktop versions](31-windows-desktop.md).
 5. Report the version, end date, main vulnerabilities and network exposure.
 
 </details>
@@ -97,4 +80,4 @@ python2 windows-exploit-suggester.py --database DATABASE.xls --systeminfo system
 
 ---
 
-Previous: [Kernel exploits and old systems](16-kernel-exploits.md) | Next: [Vulnerable third-party services](18-vulnerable-services.md)
+Previous: [Miscellaneous techniques](28-miscellaneous-techniques.md) | Next: [Windows Server](30-windows-server.md)

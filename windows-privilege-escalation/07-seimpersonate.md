@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: User privileges
 
-# Token impersonation (SeImpersonate)
+# SeImpersonate and SeAssignPrimaryToken
 
 | Reference | Details |
 |---|---|
@@ -103,4 +103,4 @@ PrintSpoofer64.exe -i -c "cmd /c whoami"
 
 ---
 
-Previous: [Processes, tokens and named pipes](04-processes-pipes.md) | Next: [SeDebugPrivilege](06-sedebug.md)
+Previous: [Windows privileges overview](06-privileges-overview.md) | Next: [SeDebugPrivilege](08-sedebug.md)

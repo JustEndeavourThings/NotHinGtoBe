@@ -12,8 +12,8 @@ A structured reference for penetration testing of web applications, APIs, mobile
 | **[API security](api-security/README.md)** | API basics, labs and guides for testing tools | 14 | 3 labs, 12 tools |
 | **[Android pentesting](android-pentesting/README.md)** | Static and dynamic testing of Android apps | 25 | 76 tests |
 | **[iOS pentesting](ios-pentesting/README.md)** | Static and dynamic testing of iPhone and iPad apps | 16 | 40 tests |
-| **[Network pentesting](network-pentesting/README.md)** | Scanning, service footprinting, file transfers, Metasploit and pivoting | 23 | 60 tests |
-| **[Windows privilege escalation](windows-privilege-escalation/README.md)** | Checks that show whether a normal user can gain full control of a Windows host | 26 | 58 tests |
+| **[Network pentesting](network-pentesting/README.md)** | Scanning, service footprinting, file transfers, Metasploit and pivoting | 23 | 71 tests |
+| **[Windows privilege escalation](windows-privilege-escalation/README.md)** | Checks that show whether a normal user can gain full control of a Windows host | 32 | 71 tests |
 | **[Active Directory](active-directory/README.md)** | Enumeration, attacks and defense of Windows domains | 29 | 67 tests |
 | **[Cloud security](cloud-security/README.md)** | AWS identity and access management (IAM): access, enumeration, privilege escalation and hardening | 5 | 5 tests |
 
@@ -92,13 +92,14 @@ Select an area to see its topics:
 
 | Group | Topics |
 |---|---|
-| **Start here** | [Windows authorization basics](windows-privilege-escalation/01-windows-basics.md) · [Tools](windows-privilege-escalation/02-tools.md) · [Enumeration checklist](windows-privilege-escalation/03-enumeration-checklist.md) · [Processes, tokens and named pipes](windows-privilege-escalation/04-processes-pipes.md) |
-| **User privileges** | [Token impersonation (SeImpersonate)](windows-privilege-escalation/05-seimpersonate.md) · [SeDebugPrivilege](windows-privilege-escalation/06-sedebug.md) · [SeTakeOwnershipPrivilege](windows-privilege-escalation/07-setakeownership.md) |
-| **Privileged groups** | [Backup Operators](windows-privilege-escalation/08-backup-operators.md) · [Event Log Readers](windows-privilege-escalation/09-event-log-readers.md) · [DnsAdmins](windows-privilege-escalation/10-dnsadmins.md) · [Hyper-V Administrators](windows-privilege-escalation/11-hyper-v-administrators.md) · [Print Operators](windows-privilege-escalation/12-print-operators.md) · [Server Operators](windows-privilege-escalation/13-server-operators.md) |
-| **System weaknesses** | [User Account Control (UAC)](windows-privilege-escalation/14-user-account-control.md) · [Weak service and file permissions](windows-privilege-escalation/15-weak-permissions.md) · [Kernel exploits and old systems](windows-privilege-escalation/16-kernel-exploits.md) · [Legacy Windows systems](windows-privilege-escalation/17-legacy-systems.md) · [Vulnerable third-party services](windows-privilege-escalation/18-vulnerable-services.md) · [DLL injection and hijacking](windows-privilege-escalation/19-dll-injection.md) |
-| **Credentials** | [Credential hunting](windows-privilege-escalation/20-credential-hunting.md) · [Saved credentials](windows-privilege-escalation/21-saved-credentials.md) · [Pillaging](windows-privilege-escalation/22-pillaging.md) |
-| **Other techniques** | [Restricted desktop breakout](windows-privilege-escalation/23-restricted-desktop.md) · [Attacks that need a user](windows-privilege-escalation/24-user-interaction.md) · [Other techniques](windows-privilege-escalation/25-misc-techniques.md) |
-| **Defense** | [Windows hardening](windows-privilege-escalation/26-hardening.md) |
+| **Start here** | [Introduction to Windows privilege escalation](windows-privilege-escalation/01-introduction.md) · [Useful tools](windows-privilege-escalation/02-useful-tools.md) · [Situational awareness](windows-privilege-escalation/03-situational-awareness.md) · [Initial enumeration](windows-privilege-escalation/04-initial-enumeration.md) · [Communication with processes](windows-privilege-escalation/05-communication-with-processes.md) |
+| **User privileges** | [Windows privileges overview](windows-privilege-escalation/06-privileges-overview.md) · [SeImpersonate and SeAssignPrimaryToken](windows-privilege-escalation/07-seimpersonate.md) · [SeDebugPrivilege](windows-privilege-escalation/08-sedebug.md) · [SeTakeOwnershipPrivilege](windows-privilege-escalation/09-setakeownership.md) |
+| **Privileged groups** | [Windows built-in groups](windows-privilege-escalation/10-built-in-groups.md) · [Backup Operators](windows-privilege-escalation/11-backup-operators.md) · [Event Log Readers](windows-privilege-escalation/12-event-log-readers.md) · [DnsAdmins](windows-privilege-escalation/13-dnsadmins.md) · [Hyper-V Administrators](windows-privilege-escalation/14-hyper-v-administrators.md) · [Print Operators](windows-privilege-escalation/15-print-operators.md) · [Server Operators](windows-privilege-escalation/16-server-operators.md) |
+| **System weaknesses** | [User Account Control (UAC)](windows-privilege-escalation/17-user-account-control.md) · [Weak permissions](windows-privilege-escalation/18-weak-permissions.md) · [Kernel exploits](windows-privilege-escalation/19-kernel-exploits.md) · [Vulnerable services](windows-privilege-escalation/20-vulnerable-services.md) · [DLL injection and hijacking](windows-privilege-escalation/21-dll-injection.md) |
+| **Credentials** | [Credential hunting](windows-privilege-escalation/22-credential-hunting.md) · [Other files](windows-privilege-escalation/23-other-files.md) · [Further credential theft](windows-privilege-escalation/24-further-credential-theft.md) · [Pillaging](windows-privilege-escalation/25-pillaging.md) |
+| **Other techniques** | [Citrix breakout](windows-privilege-escalation/26-citrix-breakout.md) · [Interacting with users](windows-privilege-escalation/27-interacting-with-users.md) · [Miscellaneous techniques](windows-privilege-escalation/28-miscellaneous-techniques.md) |
+| **Legacy systems** | [Legacy operating systems](windows-privilege-escalation/29-legacy-systems.md) · [Windows Server](windows-privilege-escalation/30-windows-server.md) · [Windows desktop versions](windows-privilege-escalation/31-windows-desktop.md) |
+| **Defense** | [Windows hardening](windows-privilege-escalation/32-hardening.md) |
 
 </details>
 
@@ -109,11 +110,11 @@ Select an area to see its topics:
 |---|---|
 | **Start here** | [Active Directory basics](active-directory/01-ad-basics.md) · [Tools](active-directory/02-tools.md) · [Red team basics](active-directory/03-red-team-basics.md) · [External reconnaissance](active-directory/04-external-reconnaissance.md) · [Initial enumeration](active-directory/05-initial-enumeration.md) |
 | **First access** | [LLMNR and NBT-NS poisoning](active-directory/06-llmnr-poisoning.md) · [Password spraying](active-directory/07-password-spraying.md) |
-| **Enumeration** | [Security controls](active-directory/08-security-controls.md) · [Enumeration with an account](active-directory/09-credentialed-enumeration.md) · [PowerView reference](active-directory/10-powerview-reference.md) · [Built-in tools and LDAP filters](active-directory/11-built-in-tools.md) |
+| **Enumeration** | [Security controls](active-directory/08-security-controls.md) · [Credentialed enumeration](active-directory/09-credentialed-enumeration.md) · [PowerView reference](active-directory/10-powerview-reference.md) · [Living off the land: built-in tools and LDAP filters](active-directory/11-built-in-tools.md) |
 | **Kerberos** | [How Kerberos works](active-directory/12-kerberos-explained.md) · [Kerberoasting](active-directory/13-kerberoasting.md) · [AS-REP roasting](active-directory/14-as-rep-roasting.md) · [Ticket and hash attacks](active-directory/15-ticket-attacks.md) · [Kerberos delegation](active-directory/16-kerberos-delegation.md) |
-| **Permissions** | [Weak object permissions (ACL)](active-directory/17-acl-abuse.md) · [DCSync](active-directory/18-dcsync.md) |
-| **Lateral movement** | [Privileged access (RDP, WinRM, SQL)](active-directory/19-privileged-access.md) · [Kerberos double hop](active-directory/20-double-hop.md) · [Example attack path](active-directory/21-attack-path.md) |
-| **Vulnerabilities and misconfigurations** | [noPac, PrintNightmare and PetitPotam](active-directory/22-recent-vulnerabilities.md) · [Other misconfigurations](active-directory/23-misconfigurations.md) · [Group Policy abuse](active-directory/24-gpo-abuse.md) |
+| **Permissions** | [ACL abuse: weak object permissions](active-directory/17-acl-abuse.md) · [DCSync](active-directory/18-dcsync.md) |
+| **Lateral movement** | [Privileged access: RDP, WinRM and SQL Server](active-directory/19-privileged-access.md) · [Kerberos double hop problem](active-directory/20-double-hop.md) · [Example attack path](active-directory/21-attack-path.md) |
+| **Vulnerabilities and misconfigurations** | [Bleeding edge vulnerabilities: noPac, PrintNightmare and PetitPotam](active-directory/22-recent-vulnerabilities.md) · [Miscellaneous misconfigurations](active-directory/23-misconfigurations.md) · [Group Policy abuse](active-directory/24-gpo-abuse.md) |
 | **Domain trusts** | [Domain trusts](active-directory/25-trusts.md) · [Child to parent domain](active-directory/26-child-to-parent.md) · [Cross-forest attacks](active-directory/27-cross-forest.md) |
 | **Defense** | [Active Directory hardening](active-directory/28-hardening.md) · [Active Directory auditing](active-directory/29-auditing.md) |
 
@@ -145,7 +146,7 @@ Select an area to see its topics:
 | Test an Android app | [Android test checklist](android-pentesting/04-test-checklist.md) |
 | Test an iOS app | [iOS test checklist](ios-pentesting/04-test-checklist.md) |
 | Test a network | [Methodology and checklist](network-pentesting/01-methodology.md) |
-| Check a Windows host | [Enumeration checklist](windows-privilege-escalation/03-enumeration-checklist.md) |
+| Check a Windows host | [Situational awareness](windows-privilege-escalation/03-situational-awareness.md) |
 | Test Active Directory | [Active Directory basics](active-directory/01-ad-basics.md) |
 | Review AWS permissions | [IAM enumeration](cloud-security/03-iam-enumeration.md) |
 | Find a command | [SQLMap and SQL injection commands](web-security/09-sqlmap-and-sqli.md) |

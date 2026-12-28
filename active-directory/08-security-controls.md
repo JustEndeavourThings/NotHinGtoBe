@@ -81,4 +81,4 @@ Get-LAPSComputers
 
 ---
 
-Previous: [Password spraying](07-password-spraying.md) | Next: [Enumeration with an account](09-credentialed-enumeration.md)
+Previous: [Password spraying](07-password-spraying.md) | Next: [Credentialed enumeration](09-credentialed-enumeration.md)

@@ -39,9 +39,9 @@ Users, rights, controls and attack paths.
 | Topic | Summary | Tests |
 |---|---|---|
 | [Security controls](./08-security-controls.md) | Review of the protections in a domain before further tests. | 2 |
-| [Enumeration with an account](./09-credentialed-enumeration.md) | Collection of users, groups, shares, sessions and attack paths. | 5 |
+| [Credentialed enumeration](./09-credentialed-enumeration.md) | Collection of users, groups, shares, sessions and attack paths. | 5 |
 | [PowerView reference](./10-powerview-reference.md) | PowerView functions grouped by task. | – |
-| [Built-in tools and LDAP filters](./11-built-in-tools.md) | Domain queries with commands that are part of Windows. | 2 |
+| [Living off the land: built-in tools and LDAP filters](./11-built-in-tools.md) | Domain queries with commands that are part of Windows. | 2 |
 
 ### Active Directory: Kerberos
 
@@ -61,7 +61,7 @@ Weak rights on directory objects.
 
 | Topic | Summary | Typical severity | Tests |
 |---|---|---|---|
-| [Weak object permissions (ACL)](./17-acl-abuse.md) | A user holds rights over other accounts, groups or computers. | High to Critical | 5 |
+| [ACL abuse: weak object permissions](./17-acl-abuse.md) | A user holds rights over other accounts, groups or computers. | High to Critical | 5 |
 | [DCSync](./18-dcsync.md) | An account with replication rights can request password hashes from a domain controller. | Critical | 3 |
 
 ### Active Directory: Lateral movement
@@ -70,8 +70,8 @@ Remote access between hosts.
 
 | Topic | Summary | Typical severity | Tests |
 |---|---|---|---|
-| [Privileged access (RDP, WinRM, SQL)](./19-privileged-access.md) | Normal users have remote access rights to servers and workstations. | Medium to High | 5 |
-| [Kerberos double hop](./20-double-hop.md) | Why a WinRM session cannot reach a second host, and safe ways to work with it. | – | 3 |
+| [Privileged access: RDP, WinRM and SQL Server](./19-privileged-access.md) | Normal users have remote access rights to servers and workstations. | Medium to High | 5 |
+| [Kerberos double hop problem](./20-double-hop.md) | Why a WinRM session cannot reach a second host, and safe ways to work with it. | – | 3 |
 | [Example attack path](./21-attack-path.md) | How single weaknesses combine into control of a forest. | – | – |
 
 ### Active Directory: Vulnerabilities and misconfigurations
@@ -80,8 +80,8 @@ Known vulnerabilities and weak settings.
 
 | Topic | Summary | Typical severity | Tests |
 |---|---|---|---|
-| [noPac, PrintNightmare and PetitPotam](./22-recent-vulnerabilities.md) | Known vulnerabilities that lead from a normal user to domain control. | Critical | 3 |
-| [Other misconfigurations](./23-misconfigurations.md) | Exchange rights, passwords in the directory, SYSVOL scripts and DNS records. | Medium to High | 6 |
+| [Bleeding edge vulnerabilities: noPac, PrintNightmare and PetitPotam](./22-recent-vulnerabilities.md) | Known vulnerabilities that lead from a normal user to domain control. | Critical | 3 |
+| [Miscellaneous misconfigurations](./23-misconfigurations.md) | Exchange rights, passwords in the directory, SYSVOL scripts and DNS records. | Medium to High | 6 |
 | [Group Policy abuse](./24-gpo-abuse.md) | A normal user can change a policy that applies to other users or computers. | High to Critical | 1 |
 
 ### Active Directory: Domain trusts

@@ -1,6 +1,6 @@
 [Home](../README.md) / [Active Directory](README.md) / Active Directory: Enumeration
 
-# Enumeration with an account
+# Credentialed enumeration
 
 > Collection of users, groups, shares, sessions and attack paths.
 

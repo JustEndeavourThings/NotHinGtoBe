@@ -94,4 +94,4 @@ icacls C:\Test /restore acl-backup.txt
 
 ---
 
-Previous: [SeDebugPrivilege](06-sedebug.md) | Next: [Backup Operators](08-backup-operators.md)
+Previous: [SeDebugPrivilege](08-sedebug.md) | Next: [Windows built-in groups](10-built-in-groups.md)

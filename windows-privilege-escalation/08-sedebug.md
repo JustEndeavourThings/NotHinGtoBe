@@ -91,4 +91,4 @@ The privilege also allows a new process to be started as the child of a `SYSTEM`
 
 ---
 
-Previous: [Token impersonation (SeImpersonate)](05-seimpersonate.md) | Next: [SeTakeOwnershipPrivilege](07-setakeownership.md)
+Previous: [SeImpersonate and SeAssignPrimaryToken](07-seimpersonate.md) | Next: [SeTakeOwnershipPrivilege](09-setakeownership.md)

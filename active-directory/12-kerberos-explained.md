@@ -50,4 +50,4 @@ In step 4, the KDC does **not** check whether the user may use the service. The 
 
 ---
 
-Previous: [Built-in tools and LDAP filters](11-built-in-tools.md) | Next: [Kerberoasting](13-kerberoasting.md)
+Previous: [Living off the land: built-in tools and LDAP filters](11-built-in-tools.md) | Next: [Kerberoasting](13-kerberoasting.md)

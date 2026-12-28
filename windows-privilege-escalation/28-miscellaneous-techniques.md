@@ -1,6 +1,6 @@
 [Home](../README.md) / [Windows privilege escalation](README.md) / Windows: Other techniques
 
-# Other techniques
+# Miscellaneous techniques
 
 | Reference | Details |
 |---|---|
@@ -197,4 +197,4 @@ To mount one partition of a virtual disk on Linux, use `guestmount --add disk.vh
 
 ---
 
-Previous: [Attacks that need a user](24-user-interaction.md) | Next: [Windows hardening](26-hardening.md)
+Previous: [Interacting with users](27-interacting-with-users.md) | Next: [Legacy operating systems](29-legacy-systems.md)
