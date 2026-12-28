@@ -81,4 +81,4 @@ Then load `schema.json` into InQL.
 
 ---
 
-Previous: [Nuclei](13-nuclei.md)
+Previous: [Nuclei](13-nuclei.md) | Next: [OWASP Mobile Top 10](../android-pentesting/01-owasp-mobile-top-10.md)

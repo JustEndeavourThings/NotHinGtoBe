@@ -1,6 +1,13 @@
 # NotHinGtoBe
 
-Web and API security notes in simple English: **47 web topics**, **12 API testing tools** and **214 step-by-step labs**.
+Web, API and mobile security notes in simple English.
+
+| Area | Pages | Practice |
+|---|---|---|
+| [Web security](web-security/README.md) | 47 | 211 labs |
+| [API security](api-security/README.md) | 14 | 3 labs, 12 tools |
+| [Android pentesting](android-pentesting/README.md) | 25 | 76 tests |
+| [iOS pentesting](ios-pentesting/README.md) | 16 | 40 tests |
 
 > For learning and authorized testing only. Test systems you own or have written permission to test.
 
@@ -12,14 +19,9 @@ Web and API security notes in simple English: **47 web topics**, **12 API testin
 | Do your first lab | [Broken access control](web-security/03-broken-access-control.md) |
 | Fix a weakness | Its topic below, then the **Mitigation** section |
 | Test an API | [Which tool should I use?](api-security/02-choose-a-tool.md) |
+| Test an Android app | [Android test checklist](android-pentesting/04-test-checklist.md) |
+| Test an iOS app | [iOS test checklist](ios-pentesting/04-test-checklist.md) |
 | Find a command | [SQLMap and SQL injection commands](web-security/09-sqlmap-and-sqli.md) |
-
-## Folders
-
-| Folder | What is inside |
-|---|---|
-| [web-security](web-security/README.md) | Web weaknesses, their impact, labs and fixes |
-| [api-security](api-security/README.md) | API basics, API labs and a page for each testing tool |
 
 ## Web security
 
@@ -163,6 +165,128 @@ Check logins, permissions and known problems.
 | [Nuclei](api-security/13-nuclei.md) | Checks a target against thousands of ready-made tests, called templates. |
 | [GraphQL tools](api-security/14-graphql-tools.md) | Three tools for reading a GraphQL schema and finding common problems. |
 
+## Android pentesting
+
+### Android: start here
+
+Learn how Android works and prepare your lab.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [OWASP Mobile Top 10](android-pentesting/01-owasp-mobile-top-10.md) | The ten most important mobile app risks in one table. | – |
+| [Android basics](android-pentesting/02-android-basics.md) | How Android and its apps are built, in simple words. | – |
+| [Lab setup](android-pentesting/03-lab-setup.md) | Prepare a test phone or emulator, a proxy and the main tools. | – |
+| [Test checklist](android-pentesting/04-test-checklist.md) | Every check for an Android app, in a sensible order. | – |
+
+### Android: analyze an app
+
+Read, watch and change an app.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Static analysis](android-pentesting/05-static-analysis.md) | Read the app's code and settings without running it. | 5 |
+| [Frida and objection](android-pentesting/06-frida-and-objection.md) | Watch and change an app while it is running. | 3 |
+| [Change and rebuild an app](android-pentesting/07-change-and-rebuild.md) | Edit an app, sign it again and install it. | 2 |
+
+### Android: data on the device
+
+What the app saves, leaks or hides badly.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Insecure data storage](android-pentesting/08-insecure-data-storage.md) | The app saves private data where others can read it. | 4 |
+| [Data leaks](android-pentesting/09-data-leaks.md) | Private data escapes through logs, screenshots, the keyboard, the clipboard or memory. | 5 |
+| [Unsafe manifest settings](android-pentesting/10-unsafe-manifest-settings.md) | Settings that allow backups, debugging, plain HTTP or too many permissions. | 4 |
+| [Hardcoded secrets and Firebase](android-pentesting/11-hardcoded-secrets-and-firebase.md) | Keys are left inside the app, or its cloud database is open to everyone. | 3 |
+| [Weak cryptography](android-pentesting/12-weak-cryptography.md) | Old encryption, fixed keys or predictable random numbers. | 4 |
+
+### Android: app components
+
+Parts of the app that other apps can reach.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Exported activities](android-pentesting/13-exported-activities.md) | A private screen can be opened by any app, without logging in. | 2 |
+| [Intent weaknesses](android-pentesting/14-intents.md) | Messages between app parts are faked, redirected or read by another app. | 4 |
+| [Broadcast receivers](android-pentesting/15-broadcast-receivers.md) | Any app can send a fake event that triggers an action. | 2 |
+| [Content providers](android-pentesting/16-content-providers.md) | An app's data can be read or changed by any other app. | 4 |
+| [FileProvider exposure](android-pentesting/17-fileprovider.md) | File sharing is set too wide, so private files can be reached. | 1 |
+| [WebView weaknesses](android-pentesting/18-webview.md) | The browser inside an app opens harmful pages or gives them too much power. | 5 |
+| [Deep links](android-pentesting/19-deep-links.md) | A link opens a screen inside the app without the right checks. | 3 |
+
+### Android: app protections
+
+Checks that try to stop you, and how strong they are.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [SSL pinning bypass](android-pentesting/20-ssl-pinning-bypass.md) | Read an app's encrypted traffic in your lab when it refuses your proxy. | 9 |
+| [Root and emulator detection](android-pentesting/21-root-and-emulator-detection.md) | Find and switch off checks for rooted phones, emulators and developer mode. | 5 |
+| [Biometric bypass](android-pentesting/22-biometric-bypass.md) | The fingerprint or screen lock check is skipped. | 3 |
+| [App integrity](android-pentesting/23-app-integrity.md) | The app does not notice that it was changed, or is easy to read and copy. | 4 |
+
+### Android: more topics
+
+Automatic tools and harmful apps.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Test automation](android-pentesting/24-automation.md) | Tools that repeat the common Android checks for you. | 2 |
+| [Malware analysis](android-pentesting/25-malware-analysis.md) | Find out whether an Android app is harmful, and what it does. | 2 |
+
+## iOS pentesting
+
+### iOS: start here
+
+Learn how iOS works and prepare your lab.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [iOS basics](ios-pentesting/01-ios-basics.md) | How iOS protects apps, and what is inside an app file. | – |
+| [Jailbreaking](ios-pentesting/02-jailbreaking.md) | Remove Apple's limits on a test phone so that you can look inside apps. | – |
+| [Lab setup](ios-pentesting/03-lab-setup.md) | Prepare a test iPhone, a proxy and the main tools. | – |
+| [Test checklist](ios-pentesting/04-test-checklist.md) | Every check for an iOS app, in a sensible order. | – |
+
+### iOS: analyze an app
+
+Read, watch and change an app.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Static analysis](ios-pentesting/05-static-analysis.md) | Read the app's settings and code without running it. | 6 |
+| [Frida and objection](ios-pentesting/06-frida-and-objection.md) | Watch and change an iOS app while it is running. | 2 |
+
+### iOS: data on the device
+
+What the app saves, leaks or hides badly.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Insecure data storage](ios-pentesting/07-insecure-data-storage.md) | The app saves private data where others can read it. | 4 |
+| [Data leaks](ios-pentesting/08-data-leaks.md) | Private data escapes through logs, screenshots, the keyboard, the clipboard or memory. | 5 |
+| [Weak cryptography](ios-pentesting/09-weak-cryptography.md) | Old encryption, fixed keys or weak hashes. | 2 |
+
+### iOS: network and links
+
+How the app sends data and opens links.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Insecure communication](ios-pentesting/10-insecure-communication.md) | Data travels without encryption, or false certificates are accepted. | 3 |
+| [SSL pinning bypass](ios-pentesting/11-ssl-pinning-bypass.md) | Read an app's encrypted traffic in your lab when it refuses your proxy. | 5 |
+| [URL schemes and universal links](ios-pentesting/12-url-schemes.md) | A link from another app or website opens a screen without the right checks. | 2 |
+| [WebView weaknesses](ios-pentesting/13-webview.md) | The browser inside an app opens harmful pages or gives them too much power. | 2 |
+
+### iOS: app protections
+
+Checks that try to stop you, and how strong they are.
+
+| Topic | What it means | Tests |
+|---|---|---|
+| [Binary protections](ios-pentesting/14-binary-protections.md) | Check that the app file uses the built-in defenses against memory attacks. | 5 |
+| [Jailbreak detection bypass](ios-pentesting/15-jailbreak-detection-bypass.md) | Find and switch off the check for jailbroken phones. | 2 |
+| [Biometric bypass](ios-pentesting/16-biometric-bypass.md) | The Face ID or Touch ID check is skipped. | 2 |
+
 ## How to read a page
 
 | Section | What you get |
@@ -170,7 +294,7 @@ Check logins, permissions and known problems.
 | **At a glance** | The whole topic in four lines |
 | **What it is** | A simple explanation |
 | **Impact** | What can go wrong |
-| **Labs** | Goal, method and numbered steps. Select a lab to open it |
+| **Labs** or **Tests** | Goal, method and numbered steps. Select one to open it |
 | **Mitigation** | How to fix it |
 
 ## Before you do a lab
@@ -183,9 +307,9 @@ Replace these words with your own values:
 | `YOUR-EXPLOIT-SERVER` | The address of your exploit server |
 | `YOUR-COLLABORATOR` | Your Burp Collaborator address (Burp Professional) |
 
-For the API tools, replace `api.example.com` with your target and `<TOKEN>` with your test token.
+For the API tools, replace `api.example.com` with your target and `<TOKEN>` with your test token. For the mobile pages, replace `com.example.app` with your app's name and `192.168.1.10` with your computer's IP address.
 
-A note in *italics* means that the lab was not in my original notes and its steps have not been run again.
+A note in *italics* means that the lab or test was not in my original notes and its steps have not been run again.
 
 ## Web page version
 
@@ -196,4 +320,4 @@ A note in *italics* means that the lab was not in my original notes and its step
 
 ## Sources
 
-[PortSwigger Web Security Academy](https://portswigger.net/web-security) (most labs), [OWASP](https://owasp.org) and [TryHackMe](https://tryhackme.com). The API tool pages use each tool's official documentation.
+[PortSwigger Web Security Academy](https://portswigger.net/web-security) (most labs), [OWASP](https://owasp.org) and [TryHackMe](https://tryhackme.com). The API and mobile pages also use the tools' official documentation and [OWASP MAS](https://mas.owasp.org).
