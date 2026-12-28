@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # DOM-based XSS
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The page's own JavaScript handles input unsafely. |
-| **What can go wrong** | The same as for other XSS: stolen data, actions as the victim and account takeover. |
-| **Best fix** | Avoid unsafe functions such as `innerHTML` and `eval`, and check the sender of web messages. |
-| **Practice** | 11 labs, step by step |
+| **Summary** | Client-side JavaScript passes untrusted input to an unsafe function. |
+| **Impact** | Session theft, data disclosure and actions performed as the victim. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-79](https://cwe.mitre.org/data/definitions/79.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | `location`, `postMessage`, `document.write`, `innerHTML`, `eval`, jQuery selectors |
+| **Tools** | DOM Invader, browser developer tools |
+| **Remediation** | Avoid unsafe sinks such as `innerHTML` and `eval`, and validate the origin of web messages. |
+| **Practice** | 11 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How to test](#how-to-test) · [Labs: common sinks](#labs-common-sinks) · [Labs: third-party libraries](#labs-third-party-libraries) · [Labs: reflected and stored DOM XSS](#labs-reflected-and-stored-dom-xss) · [Labs: web messages](#labs-web-messages) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How to test](#how-to-test) · [Labs: common sinks](#labs-common-sinks) · [Labs: third-party libraries](#labs-third-party-libraries) · [Labs: reflected and stored DOM XSS](#labs-reflected-and-stored-dom-xss) · [Labs: web messages](#labs-web-messages) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 The DOM is the browser's live model of a page, which JavaScript can read and change.
 
@@ -22,7 +27,7 @@ DOM XSS happens when input travels from a source to a sink without being made sa
 
 ## Impact
 
-- The same as for other XSS: stolen data, actions as the victim and account takeover.
+- Data theft, actions performed as the victim and account takeover, as with other XSS types.
 - The payload may never reach the server, for example after `#` in a URL, so logs and firewalls can miss it.
 
 ## How to test
@@ -57,7 +62,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert.
 
-**Method:** Your search word is written inside an image tag. Close the tag and add your own.
+**Method:** The search term is written inside an image tag, so the payload closes the tag first.
 
 **Steps**
 
@@ -75,7 +80,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert from the stock checker.
 
-**Method:** The page reads `storeId` from the URL and writes it into a drop-down list. Close the list first.
+**Method:** `storeId` is read from the URL and written into a select element, so the payload closes that element first.
 
 **Steps**
 
@@ -93,7 +98,7 @@ product?productId=1&storeId=abcd</select><img src=1 onerror=alert(1)>
 
 **Goal:** Show an alert.
 
-**Method:** `innerHTML` does not run `script` tags or `svg onload`, but a broken image still works.
+**Method:** `innerHTML` does not run `script` elements, but event handlers on an image do run.
 
 **Steps**
 
@@ -114,7 +119,7 @@ product?productId=1&storeId=abcd</select><img src=1 onerror=alert(1)>
 
 **Goal:** Make the **Back** link show the page's cookie.
 
-**Method:** The page takes the link address from the URL:
+**Method:** The link address is taken from the URL:
 
 ```javascript
 $('#backLink').attr("href", (new URLSearchParams(window.location.search)).get('returnPath'));
@@ -133,7 +138,7 @@ $('#backLink').attr("href", (new URLSearchParams(window.location.search)).get('r
 
 **Goal:** Call `print()` in the victim's browser.
 
-**Method:** The page looks for a blog post named after `#`. Old jQuery versions create HTML from that text.
+**Method:** The fragment is passed to a jQuery selector, and vulnerable versions create HTML from it.
 
 ```javascript
 $(window).on('hashchange', function(){
@@ -160,7 +165,7 @@ $(window).on('hashchange', function(){
 
 **Goal:** Show an alert although angle brackets are encoded.
 
-**Method:** When a page uses `ng-app`, AngularJS runs code inside `{{ }}`.
+**Method:** Pages with `ng-app` evaluate expressions inside `{{ }}`.
 
 **Steps**
 
@@ -180,7 +185,7 @@ $(window).on('hashchange', function(){
 
 **Goal:** Show an alert.
 
-**Method:** The server returns your word in JSON, and the page passes it to `eval()`. Quotes are escaped, but backslashes are not.
+**Method:** The search term is returned in JSON and passed to `eval()`. Quotes are escaped, but backslashes are not.
 
 **Steps**
 
@@ -207,7 +212,7 @@ Your backslash cancels the site's one, so the quote closes the string. `}` ends 
 
 **Goal:** Show an alert from a comment.
 
-**Method:** The site encodes angle brackets with `replace()`, which changes only the first match. Give it a spare pair to use up.
+**Method:** Angle brackets are encoded with `replace()`, which changes only the first match.
 
 **Steps**
 
@@ -223,14 +228,14 @@ Your backslash cancels the site's one, so the quote closes the string. `}` ends 
 
 ## Labs: web messages
 
-Pages can talk to each other with `postMessage`. Trouble starts when a page believes a message from anybody.
+Pages can talk to each other with `postMessage`. A vulnerability exists when a page does not validate the sender.
 
 <details>
 <summary><b>Lab 9: Message placed into the page</b></summary>
 
 **Goal:** Call `print()`.
 
-**Method:** The page inserts the message as HTML and never checks who sent it.
+**Method:** The message is inserted as HTML without validating its origin.
 
 **Steps**
 
@@ -248,7 +253,7 @@ Pages can talk to each other with `postMessage`. Trouble starts when a page beli
 
 **Goal:** Call `print()`.
 
-**Method:** The page opens the address in the message if `http:` appears **anywhere** in it. We hide it in a comment at the end.
+**Method:** The message is accepted as a URL if it contains `http:` at any position, so the value can be placed in a trailing comment.
 
 ```javascript
 window.addEventListener('message', function(e) {
@@ -274,7 +279,7 @@ window.addEventListener('message', function(e) {
 
 **Goal:** Call `print()`.
 
-**Method:** The page reads JSON. For the type `load-channel` it uses your address in an iframe:
+**Method:** The page parses JSON messages. For the type `load-channel`, it loads the supplied URL in an iframe:
 
 ```javascript
 case "load-channel":

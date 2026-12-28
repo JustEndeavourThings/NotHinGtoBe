@@ -1,6 +1,6 @@
 ![NotHinGtoBe: web, API and mobile penetration testing notes](assets/banner.svg)
 
-**[Contents](#contents)** · **[Getting started](#getting-started)** · **[About the author](#about-the-author)** · **[How to use these notes](#how-to-use-these-notes)** · **[Sources](#sources)**
+**[Contents](#contents)** · **[Getting started](#getting-started)** · **[Vulnerability index](vulnerability-index.md)** · **[About the author](#about-the-author)** · **[How to use these notes](#how-to-use-these-notes)** · **[Sources](#sources)**
 
 A structured reference for web, API and mobile application penetration testing. Each topic explains the vulnerability, its impact, how to test for it and how to fix it, in clear and simple English.
 
@@ -78,7 +78,8 @@ Select an area to see its topics:
 |---|---|
 | Learn the basics | [OWASP Top 10 at a glance](web-security/01-owasp-top-10.md), then [Basics and key terms](web-security/02-basics.md) |
 | Do your first lab | [Broken access control](web-security/03-broken-access-control.md) |
-| Fix a weakness | Its topic page, then the **Mitigation** section |
+| Find a topic by severity, CWE or OWASP category | [Vulnerability index](vulnerability-index.md) |
+| Prepare remediation advice | The topic page, then the **Mitigation** section |
 | Test an API | [Which tool should I use?](api-security/02-choose-a-tool.md) |
 | Test an Android app | [Android test checklist](android-pentesting/04-test-checklist.md) |
 | Test an iOS app | [iOS test checklist](ios-pentesting/04-test-checklist.md) |
@@ -118,7 +119,7 @@ I assess the security of web, API, mobile and desktop applications. My work cove
 
 ## How to use these notes
 
-Most vulnerability pages follow the same order: **At a glance**, **What it is**, **Impact**, **Labs** or **Tests**, and **Mitigation**. Select a lab or test to open its goal, method and numbered steps.
+Each vulnerability page starts with a reference table: summary, impact, typical severity, CWE, OWASP category, where to test, tools and remediation. The description, labs or tests, and mitigation follow. Select a lab or test to open its goal, method and numbered steps.
 
 <details>
 <summary><b>Values to replace before you run a command</b></summary>

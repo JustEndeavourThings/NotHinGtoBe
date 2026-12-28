@@ -2,13 +2,13 @@
 
 # mitmproxy2swagger
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Turns recorded traffic into API documentation (OpenAPI). |
-| **Use it when** | There is no documentation |
-| **You need** | Python 3 and mitmproxy |
+| **Purpose** | Turns recorded traffic into API documentation (OpenAPI). |
+| **When to use** | There is no documentation |
+| **Requirements** | Python 3 and mitmproxy |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Tips](#tips)
 
 ## Install
 
@@ -16,7 +16,7 @@
 pip install mitmproxy mitmproxy2swagger
 ```
 
-## Step by step
+## Procedure
 
 1. **Start the recorder:**
 

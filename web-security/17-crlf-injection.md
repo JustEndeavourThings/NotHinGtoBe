@@ -1,22 +1,27 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # CRLF injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Hidden line breaks add extra lines to a server's reply. |
-| **What can go wrong** | False headers or pages are added to the reply, and caches can store them. |
-| **Best fix** | Remove or reject `\r` and `\n` in anything that goes into a header. |
+| **Summary** | Line break characters in user input add headers or content to an HTTP response. |
+| **Impact** | Response header injection, content spoofing and cache poisoning. |
+| **Typical severity** | Medium |
+| **CWE** | [CWE-93](https://cwe.mitre.org/data/definitions/93.html), [CWE-113](https://cwe.mitre.org/data/definitions/113.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Redirect URLs, cookie values, any input reflected in a response header |
+| **Tools** | Burp Suite |
+| **Remediation** | Reject or remove `\r` and `\n` in values used in headers. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Test payloads](#test-payloads) · [To read](#to-read) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Test payloads](#test-payloads) · [Further reading](#further-reading) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 HTTP uses a carriage return and a line feed (`%0d%0a`) to separate headers. If user input reaches a header without cleaning, an attacker can add new lines.
 
 ## Impact
 
-- **Response splitting and cache poisoning:** a proxy stores a harmful reply for other users.
+- **Response splitting and cache poisoning:** a proxy stores a malicious response for other users.
 - **Reflected XSS:** a script is added to the body.
 - **Session fixation:** a `Set-Cookie` header is added.
 - **Log forging:** false entries are written to the logs.
@@ -50,7 +55,7 @@ Add a full second response that shows an alert:
 %0d%0aContent-Length:%200%0d%0a%0d%0aHTTP/1.1%20200%20OK%0d%0aContent-Type:%20text/html%0d%0aContent-Length:%2025%0d%0a%0d%0a%3Cscript%3Ealert(1)%3C/script%3E
 ```
 
-## To read
+## Further reading
 
 - [CRLFsuite, a CRLF injection scanner](https://medium.com/@aswinchandran274/crlfsuite-crlf-injection-scanner-54a29f7ff86a)
 

@@ -1,16 +1,21 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # LDAP injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Input changes a search in the company's user directory. |
-| **What can go wrong** | Someone opens other users' accounts and reads directory data. |
-| **Best fix** | Escape special characters in user input. |
+| **Summary** | User input alters an LDAP search filter. |
+| **Impact** | Authentication bypass and disclosure of directory data. |
+| **Typical severity** | High |
+| **CWE** | [CWE-90](https://cwe.mitre.org/data/definitions/90.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Corporate login, directory search, group membership checks |
+| **Tools** | Burp Suite |
+| **Remediation** | Escape LDAP special characters in all user input. |
 
-**Go to:** [What it is](#what-it-is) · [How it works](#how-it-works) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [How it works](#how-it-works) · [Impact](#impact) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 LDAP directories store users, roles, printers and servers. Many websites use them for login. LDAP injection happens when user input is placed in an LDAP search without cleaning.
 

@@ -1,8 +1,8 @@
-[Home](../README.md) / [All topics](README.md) / Start here
+[Home](../README.md) / [Web security](README.md) / Start here
 
 # Basics and key terms
 
-> The short words and ideas used across these notes.
+> Core security terms and concepts used throughout these notes.
 
 ## Key terms
 
@@ -14,7 +14,7 @@
 | SameSite | A cookie setting that tells the browser whether to send the cookie when a request comes from another site |
 | Session fixation | The app keeps the same session ID after login, so an attacker who set that ID earlier can use the logged-in session |
 
-## Three ideas behind every login
+## Core authentication concepts
 
 1. **Authentication** confirms who the user is.
 2. **Session management** links each later request to that same user.

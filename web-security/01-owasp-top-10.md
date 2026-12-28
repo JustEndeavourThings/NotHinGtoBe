@@ -1,8 +1,8 @@
-[Home](../README.md) / [All topics](README.md) / Start here
+[Home](../README.md) / [Web security](README.md) / Start here
 
 # OWASP Top 10 at a glance
 
-> The ten most important web risks in one table.
+> The ten most critical web application security risks, with their meaning.
 
 ## The list
 

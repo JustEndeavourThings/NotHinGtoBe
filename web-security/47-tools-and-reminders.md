@@ -1,8 +1,8 @@
-[Home](../README.md) / [All topics](README.md) / Reminders
+[Home](../README.md) / [Web security](README.md) / Reminders
 
 # Tools and reminders
 
-> Small commands and things to look up later.
+> Short commands and reading references.
 
 ## Gobuster
 
@@ -26,7 +26,7 @@ To remove the rule afterwards:
 Remove-NetFirewallRule -DisplayName "Allow ICMPv4"
 ```
 
-## To read
+## Further reading
 
 - HackerOne reports
 - Research by Orange Tsai

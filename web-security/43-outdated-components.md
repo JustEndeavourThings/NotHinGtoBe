@@ -1,24 +1,29 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Vulnerable and outdated components
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | An old library or plugin with a known hole puts the whole site at risk. |
-| **What can go wrong** | Attackers can use ready-made exploits, so little skill is needed. |
-| **Best fix** | Keep software and libraries updated. |
+| **Summary** | Third-party components with known vulnerabilities or without vendor support. |
+| **Impact** | Exploitation through publicly available exploits. |
+| **Typical severity** | Low to Critical |
+| **CWE** | [CWE-1395](https://cwe.mitre.org/data/definitions/1395.html), [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html) |
+| **OWASP Top 10 (2025)** | A03 Software Supply Chain Failures |
+| **Where to test** | JavaScript libraries, server banners, plugins, dependency files |
+| **Tools** | Retire.js, OWASP Dependency-Check, Nuclei |
+| **Remediation** | Maintain a component inventory and install security updates promptly. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How to check](#how-to-check) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How to check](#how-to-check) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Applications rely on libraries, frameworks and plugins. Some are outdated, unsupported or have publicly known flaws, and attackers search for them.
 
 ## Impact
 
-- Attackers can use ready-made exploits, so little skill is needed.
-- One weak library can expose the whole application and its data.
-- Results range from small leaks to full control of the server. Log4Shell is a famous example.
+- Exploitation with publicly available exploits, which requires little skill.
+- Exposure of the complete application through a single vulnerable library.
+- Impact ranges from minor disclosure to full server compromise. Log4Shell is a well-known example.
 
 ## How to check
 

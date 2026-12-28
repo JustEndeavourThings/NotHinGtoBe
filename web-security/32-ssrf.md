@@ -1,27 +1,32 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # Server-side request forgery (SSRF)
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | An attacker makes the server visit addresses on their behalf. |
-| **What can go wrong** | Internal admin pages, services and cloud credentials are reached. |
-| **Best fix** | Validate the input and allow only known destinations. |
-| **Practice** | 7 labs, step by step |
+| **Summary** | The server is made to send requests to destinations chosen by the attacker. |
+| **Impact** | Access to internal services, administrative interfaces and cloud credentials. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-918](https://cwe.mitre.org/data/definitions/918.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | URL parameters, webhooks, image import, PDF generation, `Referer` header |
+| **Tools** | Burp Suite, Collaborator |
+| **Remediation** | Allow only known destinations and block access to internal addresses. |
+| **Practice** | 7 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Example: an SMS feature](#example-an-sms-feature) · [Useful tool](#useful-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Example: an SMS feature](#example-an-sms-feature) · [Supporting tool](#supporting-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 The attacker controls an address that the server connects to. The server may then reach internal systems that are not open to the internet, or send sensitive data to an outside system. It works because internal systems often trust each other.
 
 ## Impact
 
-- Internal admin pages and services are reached.
-- Cloud credentials are read from the metadata address.
-- Secret keys are sent to the attacker.
-- Internal networks are mapped.
-- Sometimes it leads to running commands.
+- Access to internal administration pages and services.
+- Disclosure of cloud credentials from the metadata service.
+- Disclosure of secret keys to an external server.
+- Mapping of internal networks.
+- Command execution in some cases.
 
 ## Example: an SMS feature
 
@@ -31,7 +36,7 @@ The attacker controls an address that the server connects to. The server may the
 
 If an attacker changes `server` to their own address, the web server sends them the secret key.
 
-## Useful tool
+## Supporting tool
 
 [webhook.site](https://webhook.site) shows incoming requests. Do not send client data to it.
 
@@ -46,7 +51,7 @@ In labs 1 to 5, open a product, click **Check stock** and send the request to Re
 
 **Goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The server trusts requests that come from itself.
+**Method:** The server trusts requests that originate from itself.
 
 **Steps**
 
@@ -65,7 +70,7 @@ stockApi=http://localhost/admin/delete?username=carlos
 
 **Goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The admin panel is somewhere in the internal network. Let Intruder look for it.
+**Method:** The administration panel is on the internal network, and Intruder identifies its address.
 
 **Steps**
 
@@ -81,7 +86,7 @@ stockApi=http://localhost/admin/delete?username=carlos
 
 **Goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The words `localhost`, `127.0.0.1` and `admin` are blocked. Write them differently.
+**Method:** The filter blocks `localhost`, `127.0.0.1` and `admin`, but alternative representations are accepted.
 
 **Steps**
 
@@ -98,7 +103,7 @@ http://127.1/%2561dmin
 stockApi=http://127.1/%2561dmin/delete?username=carlos
 ```
 
-**Other tricks**
+**Other techniques**
 
 - `127.0.0.1` can also be written `2130706433` or `017700000001`.
 - Use your own domain name that points to `127.0.0.1`.
@@ -112,7 +117,7 @@ stockApi=http://127.1/%2561dmin/delete?username=carlos
 
 **Goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** Only `stock.weliketoshop.net` is allowed. The checker and the fetcher read this address differently, because of `@` and a twice-encoded `#`.
+**Method:** Only `stock.weliketoshop.net` is allowed. The validator and the HTTP client interpret `@` and a double-encoded `#` differently.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -133,7 +138,7 @@ stockApi=http://localhost:80%2523@stock.weliketoshop.net/admin/delete?username=c
 
 **Goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The filter allows only the shop's own site, but that site has a page that redirects anywhere.
+**Method:** The filter allows only the application's own domain, which contains an open redirect.
 
 **Steps**
 
@@ -155,7 +160,7 @@ The server sends the request but doesn't show you the reply.
 
 **Goal:** Make the server contact you.
 
-**Method:** Analytics software visits the address in the `Referer` header.
+**Method:** Analytics software requests the URL in the `Referer` header.
 
 **Steps**
 
@@ -170,7 +175,7 @@ The server sends the request but doesn't show you the reply.
 
 **Goal:** Learn the name of the user on an internal server.
 
-**Method:** Shellshock is an old Bash bug: text that looks like a function makes Bash run what follows it. The analytics software passes your `User-Agent` to the internal server.
+**Method:** Analytics software passes the `User-Agent` header to an internal server that is vulnerable to Shellshock, a Bash flaw that executes code after a function definition.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

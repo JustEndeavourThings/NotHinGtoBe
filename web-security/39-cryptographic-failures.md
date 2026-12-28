@@ -1,16 +1,21 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Cryptographic failures
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Sensitive data is not protected properly, so someone else can read or change it. |
-| **What can go wrong** | Passwords, card numbers and personal data are exposed. |
-| **Best fix** | Encrypt sensitive data in storage and in transit. |
+| **Summary** | Sensitive data is exposed because encryption is missing, weak or used incorrectly. |
+| **Impact** | Disclosure of credentials, payment data and personal information. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-327](https://cwe.mitre.org/data/definitions/327.html), [CWE-319](https://cwe.mitre.org/data/definitions/319.html), [CWE-326](https://cwe.mitre.org/data/definitions/326.html) |
+| **OWASP Top 10 (2025)** | A04 Cryptographic Failures |
+| **Where to test** | TLS configuration, password storage, tokens, keys in source code |
+| **Tools** | testssl.sh, hashcat |
+| **Remediation** | Encrypt sensitive data in storage and in transit with current algorithms. |
 
-**Go to:** [What it is](#what-it-is) · [Examples](#examples) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Examples](#examples) · [Impact](#impact) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Cryptography protects information with mathematics. It provides:
 

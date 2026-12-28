@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Access and login
+[Home](../README.md) / [Web security](README.md) / Access and login
 
 # Authentication vulnerabilities
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Weak spots in passwords, two-factor codes, password resets and social login. |
-| **What can go wrong** | An attacker gets into someone's account and everything in it. |
-| **Best fix** | Use multi-factor authentication and limit login attempts. |
-| **Practice** | 19 labs, step by step |
+| **Summary** | Weaknesses in login, multi-factor authentication, password reset or OAuth allow account compromise. |
+| **Impact** | Account compromise and access to all data and functions of the affected account. |
+| **Typical severity** | Medium to Critical |
+| **CWE** | [CWE-287](https://cwe.mitre.org/data/definitions/287.html), [CWE-307](https://cwe.mitre.org/data/definitions/307.html), [CWE-640](https://cwe.mitre.org/data/definitions/640.html), [CWE-204](https://cwe.mitre.org/data/definitions/204.html) |
+| **OWASP Top 10 (2025)** | A07 Authentication Failures |
+| **Where to test** | Login, password reset, multi-factor codes, "remember me" cookies, OAuth flows |
+| **Tools** | Burp Suite (Intruder) |
+| **Remediation** | Require multi-factor authentication, limit login attempts and use generic error messages. |
+| **Practice** | 19 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Common causes](#common-causes) · [Example: registering a name that looks the same](#example-registering-a-name-that-looks-the-same) · [Impact](#impact) · [Types of authentication](#types-of-authentication) · [Labs: password login](#labs-password-login) · [Labs: two-factor codes](#labs-two-factor-codes) · [Labs: other login features](#labs-other-login-features) · [Labs: OAuth](#labs-oauth) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Common causes](#common-causes) · [Example: registering a name that looks the same](#example-registering-a-name-that-looks-the-same) · [Impact](#impact) · [Types of authentication](#types-of-authentication) · [Labs: password login](#labs-password-login) · [Labs: two-factor codes](#labs-two-factor-codes) · [Labs: other login features](#labs-other-login-features) · [Labs: OAuth](#labs-oauth) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Weak login and session handling lets attackers steal passwords, keys or session tokens and act as other users. It was previously called "Broken Authentication".
 
@@ -35,10 +40,10 @@ Weak login and session handling lets attackers steal passwords, keys or session 
 
 ## Impact
 
-- An attacker gets into someone's account and everything in it.
-- If that account belongs to an admin, the whole site may be lost.
-- One reused password can open accounts on other sites too.
-- Even a weak account can reveal internal pages with more to attack.
+- Compromise of an account and all its data.
+- Full application compromise if the account has administrative rights.
+- Access to accounts on other sites where the password is reused.
+- Access to internal pages that increase the attack surface, even from a low-privilege account.
 
 ## Types of authentication
 
@@ -62,7 +67,7 @@ Select a lab to open its steps.
 
 **Goal:** Find a valid username and its password.
 
-**Method:** The site says one thing for an unknown user and another for a wrong password.
+**Method:** Different error messages for unknown users and wrong passwords allow username enumeration.
 
 **Steps**
 
@@ -79,7 +84,7 @@ Select a lab to open its steps.
 
 **Goal:** Find a valid username when the messages look the same.
 
-**Method:** A tiny typing difference, such as a missing full stop, gives it away.
+**Method:** A minor difference in the error message, such as a missing full stop, allows username enumeration.
 
 **Steps**
 
@@ -96,7 +101,7 @@ Select a lab to open its steps.
 
 **Goal:** Find a valid username by listening to the clock.
 
-**Method:** The site checks the password only if the user exists. A very long password makes that check noticeably slower.
+**Method:** The password is checked only for existing users. A very long password makes the timing difference measurable.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -119,7 +124,7 @@ Reference: [walkthrough by dollarboysushil](https://infosecwriteups.com/authenti
 
 **Goal:** Guess the password for `carlos` without being blocked.
 
-**Method:** The failure counter goes back to zero when you log in correctly.
+**Method:** The failed login counter resets after a successful login.
 
 **Steps**
 
@@ -136,7 +141,7 @@ Reference: [walkthrough by dollarboysushil](https://infosecwriteups.com/authenti
 
 **Goal:** Find a valid username and password.
 
-**Method:** Only real accounts can be locked, so the lock message is the clue.
+**Method:** Only existing accounts can be locked, so the lockout message confirms a valid username.
 
 **Steps**
 
@@ -153,7 +158,7 @@ Reference: [walkthrough by dollarboysushil](https://infosecwriteups.com/authenti
 
 **Goal:** Avoid the login limit.
 
-**Method:** The login uses JSON and accepts a list of passwords, so 100 guesses count as one.
+**Method:** The JSON login accepts an array of passwords, so many guesses count as a single attempt.
 
 **Steps**
 
@@ -172,7 +177,7 @@ Reference: [walkthrough by dollarboysushil](https://infosecwriteups.com/authenti
 
 </details>
 
-### Good to know: HTTP Basic authentication
+### HTTP Basic authentication
 
 The browser sends the username and password with every request, only encoded, not encrypted:
 
@@ -187,7 +192,7 @@ Authorization: Basic base64(username:password)
 
 **Goal:** Log in as `carlos` without the code.
 
-**Method:** The site logs you in after the password and only *asks* for the code afterwards.
+**Method:** The session is authenticated after the password step, and the second factor is not enforced.
 
 **Steps**
 
@@ -203,7 +208,7 @@ Authorization: Basic base64(username:password)
 
 **Goal:** Log in as `carlos` knowing only his username.
 
-**Method:** A `verify` value decides whose code is checked, and you can change it.
+**Method:** The `verify` parameter selects the account being checked and can be modified.
 
 **Steps**
 
@@ -220,7 +225,7 @@ Authorization: Basic base64(username:password)
 
 **Goal:** Guess the code although two wrong tries log you out.
 
-**Method:** A Burp macro logs in again before each guess.
+**Method:** A Burp session handling macro logs in again before each attempt.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -243,7 +248,7 @@ Authorization: Basic base64(username:password)
 
 **Goal:** Open the account of `carlos` by building his cookie.
 
-**Method:** The cookie is only the username and an MD5 hash of the password, so it can be recreated:
+**Method:** The cookie contains only the username and an MD5 hash of the password, so it can be reproduced:
 
 ```text
 base64(username + ':' + md5(password))
@@ -264,7 +269,7 @@ base64(username + ':' + md5(password))
 
 **Goal:** Steal the cookie, then recover the password at home.
 
-**Method:** Stored XSS sends you the cookie, and its MD5 hash can be looked up.
+**Method:** Stored XSS captures the cookie, and its MD5 hash can be recovered offline.
 
 **Steps**
 
@@ -286,7 +291,7 @@ base64(username + ':' + md5(password))
 
 **Goal:** Set a new password for `carlos`.
 
-**Method:** The link contains a token, but the server never checks it when you submit the form.
+**Method:** The reset token is not validated when the form is submitted.
 
 **Steps**
 
@@ -303,7 +308,7 @@ base64(username + ':' + md5(password))
 
 **Goal:** Make the site send the victim's reset token to you.
 
-**Method:** The site builds the link in the email from a header you control.
+**Method:** The reset link is built from a header that the attacker controls.
 
 **Steps**
 
@@ -325,7 +330,7 @@ X-Forwarded-Host: YOUR-EXPLOIT-SERVER.exploit-server.net
 
 **Goal:** Find the password for `carlos`.
 
-**Method:** With two different new passwords, the error message tells you whether the current one was right, and the account is never locked.
+**Method:** When two different new passwords are supplied, the error message reveals whether the current password is correct, and the account is never locked.
 
 **Steps**
 
@@ -363,7 +368,7 @@ OAuth is the "Log in with..." button. It lets a site ask another service for lim
 
 **Goal:** Log in as `carlos`.
 
-**Method:** The site trusts the email address sent with the token and never checks that they belong together.
+**Method:** The application does not verify that the supplied email address belongs to the access token.
 
 **Steps**
 
@@ -379,7 +384,7 @@ OAuth is the "Log in with..." button. It lets a site ask another service for lim
 
 **Goal:** Reach the admin panel.
 
-**Method:** The linking request has no `state` value, so it works for whoever opens it. That is CSRF.
+**Method:** The account linking request has no `state` parameter, so it is vulnerable to CSRF.
 
 **Steps**
 
@@ -401,7 +406,7 @@ OAuth is the "Log in with..." button. It lets a site ask another service for lim
 
 **Goal:** Steal the admin's login code.
 
-**Method:** The OAuth server sends the code to any address in `redirect_uri`.
+**Method:** The OAuth server does not validate `redirect_uri` and sends the authorization code to any address.
 
 **Steps**
 
@@ -431,7 +436,7 @@ localhost.evil-user.net
 
 **Goal:** Get the admin's API key.
 
-**Method:** `redirect_uri` must stay on the site, but `/../` lets you move to a page that redirects elsewhere.
+**Method:** `redirect_uri` is limited to the site, but path traversal (`/../`) reaches a page with an open redirect.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -467,7 +472,7 @@ if (!document.location.hash) {
 
 **Goal:** Get the admin's API key when there is no open redirect.
 
-**Method:** The comment form sends its own address to its parent page with `postMessage`, and it doesn't care who the parent is.
+**Method:** The comment form sends its URL to the parent window through `postMessage` without restricting the target origin.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

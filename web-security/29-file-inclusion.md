@@ -1,16 +1,21 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # File inclusion (LFI and RFI)
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The site loads a file chosen by the attacker. |
-| **What can go wrong** | Source code, settings and passwords are read. |
-| **Best fix** | Don't pass file names from users to `include()`. Use a fixed list, such as `home` for `home.php`. |
+| **Summary** | The application includes a local or remote file chosen by the attacker. |
+| **Impact** | Disclosure of source code and credentials, and possible code execution. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-98](https://cwe.mitre.org/data/definitions/98.html), [CWE-73](https://cwe.mitre.org/data/definitions/73.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | `page`, `file`, `lang` and `template` parameters in PHP applications |
+| **Tools** | Burp Suite, ffuf |
+| **Remediation** | Map user input to a fixed list of files. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Practice: step by step](#practice-step-by-step) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Test procedure](#test-procedure) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 - **Local file inclusion (LFI):** the app includes a file that is already on the server.
 - **Remote file inclusion (RFI):** the app includes a file from another server.
@@ -19,15 +24,15 @@ It can expose private data or run code.
 
 ## Impact
 
-- Source code, settings and passwords are read.
+- Disclosure of source code, settings and passwords.
 - With LFI, code can run if the attacker can place it in a file, such as a log.
 - With RFI, the attacker's own code runs on the server.
 
-## Practice: step by step
+## Test procedure
 
 **Goal:** Find out how far a `page=` or `file=` parameter can take you.
 
-**Method:** Start with a file that is safe to read, then try more useful ones.
+**Method:** Inclusion is confirmed with a harmless file before sensitive files are requested.
 
 **Steps**
 

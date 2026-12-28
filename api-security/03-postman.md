@@ -2,19 +2,19 @@
 
 # Postman
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | An app for sending API requests and saving them in collections. |
-| **Use it when** | You have the documentation, or want to test by hand |
-| **You need** | The Postman app |
+| **Purpose** | An app for sending API requests and saving them in collections. |
+| **When to use** | You have the documentation, or want to test by hand |
+| **Requirements** | The Postman app |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Send Postman traffic through Burp](#send-postman-traffic-through-burp) · [Run a collection from the terminal](#run-a-collection-from-the-terminal) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Send Postman traffic through Burp](#send-postman-traffic-through-burp) · [Run a collection from the terminal](#run-a-collection-from-the-terminal) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
 Download it from [postman.com](https://www.postman.com/downloads/).
 
-## Step by step
+## Procedure
 
 1. **Import the API.** Choose **Import** and select the OpenAPI file or paste its URL. Postman creates a collection with every request.
 2. **Create an environment.** Add these variables:
@@ -43,7 +43,7 @@ npm install -g newman
 newman run collection.json -e environment.json -r cli,json
 ```
 
-## What to look for
+## Interpreting the results
 
 - User B can read or change user A's data: **BOLA**.
 - A request works without a token: **broken authentication**.

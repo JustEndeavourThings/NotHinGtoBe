@@ -2,9 +2,9 @@
 
 # Which tool should I use?
 
-> A quick guide to the tools in this folder and the order to use them.
+> Tool selection guide and recommended testing order.
 
-**Go to:** [Pick a tool by task](#pick-a-tool-by-task) · [A simple order to follow](#a-simple-order-to-follow) · [Match the tools to the OWASP API Top 10](#match-the-tools-to-the-owasp-api-top-10) · [Safe testing rules](#safe-testing-rules)
+**On this page:** [Pick a tool by task](#pick-a-tool-by-task) · [A simple order to follow](#a-simple-order-to-follow) · [Match the tools to the OWASP API Top 10](#match-the-tools-to-the-owasp-api-top-10) · [Safe testing rules](#safe-testing-rules)
 
 ## Pick a tool by task
 

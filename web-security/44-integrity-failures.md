@@ -1,32 +1,37 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Software and data integrity failures
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The system trusts code or data without checking that nobody changed it. |
-| **What can go wrong** | Harmful code runs inside trusted software. |
-| **Best fix** | Verify digital signatures on software, updates and dependencies. |
+| **Summary** | Code, updates or data are trusted without verifying their integrity. |
+| **Impact** | Execution of malicious code within trusted software. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-345](https://cwe.mitre.org/data/definitions/345.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html), [CWE-829](https://cwe.mitre.org/data/definitions/829.html) |
+| **OWASP Top 10 (2025)** | A08 Software or Data Integrity Failures |
+| **Where to test** | Update mechanisms, CI/CD pipelines, external scripts, serialized data |
+| **Tools** | Manual review |
+| **Remediation** | Verify digital signatures on software, updates and dependencies. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Software or infrastructure assumes that updates, code or data are genuine without verifying them. This is A08 in the OWASP Top 10 (2021).
 
 ## Impact
 
-- Harmful code runs inside trusted software.
-- One tampered update can reach thousands of organizations.
-- Data is changed without anyone noticing.
+- Execution of malicious code within trusted software.
+- Compromise of many organizations through a single tampered update.
+- Undetected modification of data.
 
 ## Key categories
 
-1. **Insecure deserialization:** untrusted data is turned back into objects, which may run harmful code.
+1. **Insecure deserialization:** untrusted data is turned back into objects, which may execute malicious code.
 2. **Compromised updates:** updates are installed without checking a signature.
 3. **CI/CD pipeline tampering:** attackers change the build process and add code.
 4. **Malicious or vulnerable dependencies:** third-party packages are used without checks.
-5. **Data integrity failures:** important data is changed and nobody notices.
+5. **Data integrity failures:** critical data is modified without detection.
 
 ## Real-world examples
 

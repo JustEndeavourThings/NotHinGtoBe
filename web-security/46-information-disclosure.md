@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Information disclosure
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The site gives away details it should keep private. |
-| **What can go wrong** | Passwords, keys or details that help the next attack are exposed. |
-| **Best fix** | Show users general errors and keep the details in private logs. |
-| **Practice** | 5 labs, step by step |
+| **Summary** | The application reveals technical or sensitive information unintentionally. |
+| **Impact** | Disclosure of credentials or technical details that support further attacks. |
+| **Typical severity** | Low to High |
+| **CWE** | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-209](https://cwe.mitre.org/data/definitions/209.html), [CWE-540](https://cwe.mitre.org/data/definitions/540.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | Error messages, comments, `robots.txt`, backup files, `.git`, debug pages |
+| **Tools** | Burp Suite, ffuf |
+| **Remediation** | Return generic error messages and remove debug content from production. |
+| **Practice** | 5 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Causes](#causes) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Causes](#causes) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A website unintentionally reveals sensitive information.
 
@@ -36,7 +41,7 @@ Select a lab to open its steps.
 
 **Goal:** Find the version of the framework.
 
-**Method:** Send something unexpected and read the complaint.
+**Method:** Unexpected input triggers a detailed error message.
 
 **Steps**
 
@@ -51,7 +56,7 @@ Select a lab to open its steps.
 
 **Goal:** Find the secret key.
 
-**Method:** A comment in the HTML points to a forgotten debug page.
+**Method:** An HTML comment discloses the address of a debug page.
 
 **Steps**
 
@@ -66,7 +71,7 @@ Select a lab to open its steps.
 
 **Goal:** Find the database password.
 
-**Method:** `robots.txt` tells search engines to stay away from a folder, so we go straight there.
+**Method:** `robots.txt` discloses a folder that contains backup files.
 
 **Steps**
 
@@ -81,7 +86,7 @@ Select a lab to open its steps.
 
 **Goal:** Open the admin panel and delete `carlos`.
 
-**Method:** `TRACE` makes the server repeat your request, including a header that the front end added.
+**Method:** The `TRACE` method returns the request, including a header added by the front end.
 
 **Steps**
 
@@ -102,7 +107,7 @@ X-Custom-IP-Authorization: 127.0.0.1
 
 **Goal:** Find the administrator's password and delete `carlos`.
 
-**Method:** The `.git` folder contains every old version, including the one with the password.
+**Method:** The `.git` folder contains earlier versions, including one with the password.
 
 **Steps**
 

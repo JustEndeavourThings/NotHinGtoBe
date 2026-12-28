@@ -2,13 +2,13 @@
 
 # ffuf
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Tries a long list of words in any part of a request, very quickly. |
-| **Use it when** | Finding hidden paths, versions, parameters or IDs |
-| **You need** | ffuf and a wordlist, such as SecLists |
+| **Purpose** | Tries a long list of words in any part of a request, very quickly. |
+| **When to use** | Finding hidden paths, versions, parameters or IDs |
+| **Requirements** | ffuf and a wordlist, such as SecLists |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
@@ -18,7 +18,7 @@ go install github.com/ffuf/ffuf/v2@latest
 
 Ready-made copies are on the [releases page](https://github.com/ffuf/ffuf/releases). Wordlists are in [SecLists](https://github.com/danielmiessler/SecLists).
 
-## Step by step
+## Procedure
 
 `FUZZ` marks the place where each word goes.
 
@@ -64,7 +64,7 @@ ffuf -request request.txt -request-proto https -w words.txt
 | `-H` | Add a header |
 | `-x` | Send through a proxy, such as Burp |
 
-## What to look for
+## Interpreting the results
 
 - A reply with a different size or status from the others.
 - `200` for an ID that belongs to another user.

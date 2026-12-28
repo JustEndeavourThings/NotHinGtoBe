@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # Server-side template injection (SSTI)
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Input becomes part of the page's blueprint and runs on the server. |
-| **What can go wrong** | Code runs on the server. |
-| **Best fix** | Never place user input inside a template. |
-| **Practice** | 7 labs, step by step |
+| **Summary** | User input is embedded in a server-side template and evaluated by the template engine. |
+| **Impact** | Disclosure of server data and remote code execution. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-1336](https://cwe.mitre.org/data/definitions/1336.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Email templates, custom pages, preview functions, reflected parameters |
+| **Tools** | Burp Suite, Tplmap |
+| **Remediation** | Pass user input to templates as data and never as part of the template. |
+| **Practice** | 7 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Method](#method) · [Labs](#labs) · [List environment variables (Java)](#list-environment-variables-java) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Method](#method) · [Labs](#labs) · [List environment variables (Java)](#list-environment-variables-java) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Templates fill pages with data. For example, one template shows "Hello Zeeshan" to one user and "Hello Ali" to another.
 
@@ -20,9 +25,9 @@ Templates fill pages with data. For example, one template shows "Hello Zeeshan" 
 
 ## Impact
 
-- Code runs on the server in many template engines.
-- Files, passwords and secret keys are read.
-- The attacker may take over the server and reach internal systems.
+- Remote code execution in many template engines.
+- Disclosure of files, passwords and secret keys.
+- Possible server compromise and access to internal systems.
 
 ## Method
 
@@ -49,7 +54,7 @@ In most labs the goal is to delete `/home/carlos/morale.txt`.
 
 **Goal:** Delete the file.
 
-**Method:** The `message` in the URL is placed inside the template.
+**Method:** The `message` parameter is embedded in the template.
 
 **Steps**
 
@@ -74,7 +79,7 @@ In most labs the goal is to delete `/home/carlos/morale.txt`.
 
 **Goal:** Delete the file.
 
-**Method:** Your input is already inside `{{ }}`, so close it first and then add your own code.
+**Method:** The input is already inside a template expression, so the payload closes it before adding new code.
 
 **Steps**
 
@@ -100,7 +105,7 @@ user.name}}{% import os %}{{os.system('rm /home/carlos/morale.txt')
 
 **Goal:** Delete the file.
 
-**Method:** Find the engine from an error, then look for a dangerous feature in its manual.
+**Method:** The error message identifies the template engine, and its documentation shows which functions execute code.
 
 **Steps**
 
@@ -119,7 +124,7 @@ user.name}}{% import os %}{{os.system('rm /home/carlos/morale.txt')
 
 **Goal:** Delete the file.
 
-**Method:** Identify the engine and use a published payload.
+**Method:** The template engine is identified by its error message, and a published payload applies.
 
 **Steps**
 
@@ -156,7 +161,7 @@ wrtz{{#with "s" as |string|}}
 
 **Goal:** Read the framework's secret key.
 
-**Method:** The template can see the `settings` object.
+**Method:** The `settings` object is accessible from the template.
 
 **Steps**
 
@@ -175,7 +180,7 @@ wrtz{{#with "s" as |string|}}
 
 **Goal:** Read `my_password.txt` in the home folder of `carlos`.
 
-**Method:** `Execute` is blocked, but the `product` object still leads to Java's file functions.
+**Method:** `Execute` is blocked, but the `product` object provides access to Java file functions.
 
 **Steps**
 
@@ -196,7 +201,7 @@ ${product.getClass().getProtectionDomain().getCodeSource().getLocation().toURI()
 
 **Goal:** Delete `/home/carlos/.ssh/id_rsa`.
 
-**Method:** The app's own functions can be called from the template. One reads a file, and another deletes it.
+**Method:** Application methods are callable from the template. One reads files and another deletes them.
 
 **Steps**
 

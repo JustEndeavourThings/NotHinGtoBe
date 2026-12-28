@@ -2,14 +2,14 @@
 
 # APIs: basics and testing
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | How applications talk to each other, and how to check those doors are locked. |
-| **What can go wrong** | Other users' data is read or changed by changing an ID. |
-| **Best fix** | Check on the server, for every request, that this user may use this object and this function. |
-| **Practice** | 3 labs, step by step |
+| **Summary** | API concepts, common risks and test procedures. |
+| **Impact** | Unauthorized access to other users' data and functions. |
+| **Remediation** | Check authorization on the server for every object and function in each request. |
+| **Practice** | 3 step-by-step labs |
 
-**Go to:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Tools](#tools) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
+**On this page:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Tools](#tools) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
 
 ## What is an API?
 
@@ -19,14 +19,14 @@ An application programming interface (API) lets software systems communicate and
 
 ## Impact
 
-- Other users' data is read or changed by changing an ID.
-- Normal users call admin functions.
-- Hidden fields, such as a price or role, are changed.
-- Data is collected in bulk, because APIs are made for machines.
+- Access to other users' data through a modified object identifier.
+- Access to administrative functions by standard users.
+- Modification of hidden fields, such as a price or role.
+- Automated, large-scale data collection.
 
 ## SOAP, REST and RPC
 
-| Type | How it works | Think of it as |
+| Type | How it works | Comparison |
 |---|---|---|
 | SOAP | Sends XML with an envelope, header and body over HTTP, SMTP or other protocols. Heavier | A letter in an envelope |
 | REST | A design style that uses HTTP methods such as `GET`, `POST`, `PATCH` and `DELETE`. Lighter | A postcard |
@@ -82,7 +82,7 @@ Select a lab to open its steps.
 
 **Goal:** Delete `carlos`.
 
-**Method:** The API's own manual is public.
+**Method:** The API documentation is publicly accessible.
 
 **Steps**
 
@@ -98,7 +98,7 @@ Select a lab to open its steps.
 
 **Goal:** Buy the jacket for nothing.
 
-**Method:** The page only reads the price, but the same address also accepts changes.
+**Method:** The endpoint exposes the price for reading but also accepts updates.
 
 **Steps**
 
@@ -120,7 +120,7 @@ Select a lab to open its steps.
 
 **Goal:** Buy the jacket with no credit.
 
-**Method:** The server copies every field you send, even ones that the form never shows.
+**Method:** The server binds all supplied fields, including those that the form does not display (mass assignment).
 
 **Steps**
 

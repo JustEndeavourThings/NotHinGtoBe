@@ -1,24 +1,29 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Insecure design
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The weakness is in the plan itself, not in a coding mistake. |
-| **What can go wrong** | Whole features can be abused, even though the code has no bugs. |
-| **Best fix** | Do threat modeling before you build. |
+| **Summary** | Missing or ineffective security controls in the design of a system. |
+| **Impact** | Abuse of complete features, even where the code is correct. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-657](https://cwe.mitre.org/data/definitions/657.html), [CWE-799](https://cwe.mitre.org/data/definitions/799.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Recovery flows, missing limits, trust boundaries, high-value workflows |
+| **Tools** | Threat modeling, manual review |
+| **Remediation** | Perform threat modeling and define security requirements before development. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Examples](#examples) · [Common causes](#common-causes) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Examples](#examples) · [Common causes](#common-causes) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-Insecure design means a flaw in the architecture, design or logic of a system. Perfect code cannot fix a missing security control.
+Insecure design means a flaw in the architecture, design or logic of a system. Correct code cannot compensate for a missing security control.
 
 ## Impact
 
-- Whole features can be abused, even though the code has no bugs.
-- Fraud, free goods and account takeover.
-- Repairs are expensive, because the design has to change.
+- Abuse of complete features, even where the code is correct.
+- Fraud, financial loss and account takeover.
+- High remediation cost, because the design has to change.
 
 ## Examples
 

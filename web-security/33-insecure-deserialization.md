@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # Insecure deserialization
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Rebuilding an object from untrusted data can run hidden code. |
-| **What can go wrong** | The attacker runs code on the server or gets admin rights. |
-| **Best fix** | Do not deserialize data that users can change. |
-| **Practice** | 6 labs, step by step |
+| **Summary** | Untrusted data is converted into objects, which can change application logic or execute code. |
+| **Impact** | Remote code execution or privilege escalation. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-502](https://cwe.mitre.org/data/definitions/502.html) |
+| **OWASP Top 10 (2025)** | A08 Software or Data Integrity Failures |
+| **Where to test** | Cookies, hidden fields and API bodies with PHP, Java, .NET or Python objects |
+| **Tools** | ysoserial, phpggc, Burp Suite |
+| **Remediation** | Do not deserialize data that users can modify. |
+| **Practice** | 6 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Recognize it](#recognize-it) · [Key terms](#key-terms) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Identification](#identification) · [Key terms](#key-terms) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 - **Serialization** turns an object into text or bytes, so it can be stored or sent.
 - **Deserialization** turns it back into an object.
@@ -25,7 +30,7 @@ It becomes insecure when the app does this with data a user can change. The atta
 - Access to files
 - Denial of service
 
-## Recognize it
+## Identification
 
 ### PHP
 
@@ -63,7 +68,7 @@ Select a lab to open its steps.
 
 **Goal:** Become an admin and delete `carlos`.
 
-**Method:** The session cookie is a PHP object with an `admin` value.
+**Method:** The session cookie is a serialized PHP object with an `admin` attribute.
 
 **Steps**
 
@@ -79,7 +84,7 @@ Select a lab to open its steps.
 
 **Goal:** Become the administrator.
 
-**Method:** In PHP 7 and earlier, `0 == "Example string"` is true. So the number zero "matches" the secret token.
+**Method:** In PHP 7 and earlier, `0 == "Example string"` is true, so an integer zero matches the access token (type juggling).
 
 **Steps**
 
@@ -100,7 +105,7 @@ s:12:"access_token";i:0;
 
 **Goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** Deleting an account also deletes the avatar file named in the cookie. You choose the file.
+**Method:** Account deletion also deletes the avatar path stored in the cookie, which the user controls.
 
 **Steps**
 
@@ -115,7 +120,7 @@ s:12:"access_token";i:0;
 
 **Goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** A class in the source code deletes a file when its object is destroyed. Send such an object.
+**Method:** A class in the source code deletes a file when its object is destroyed, so the payload supplies such an object.
 
 **Steps**
 
@@ -136,7 +141,7 @@ O:14:"CustomTemplate":1:{s:14:"lock_file_path";s:23:"/home/carlos/morale.txt";}
 
 **Goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** The library already contains a chain of code that runs commands. **ysoserial** builds the object for you.
+**Method:** A library on the server contains a known gadget chain. **ysoserial** generates the payload.
 
 **Steps**
 
@@ -168,7 +173,7 @@ java -jar ysoserial.jar CommonsCollections4 "rm /home/carlos/morale.txt" | base6
 
 **Goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** The cookie is signed, but the key leaks. **phpggc** builds the object and you sign it.
+**Method:** The cookie is signed, but the key is disclosed. **phpggc** generates the payload, which is then signed.
 
 **Steps**
 

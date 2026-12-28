@@ -2,7 +2,7 @@
 
 # API security
 
-How to test APIs, and a step-by-step page for each tool.
+API test procedures and a practical guide for each tool.
 
 > For learning and authorized testing only. Test systems you own or have written permission to test.
 
@@ -10,18 +10,18 @@ How to test APIs, and a step-by-step page for each tool.
 
 ### API security: start here
 
-Learn how APIs work, then choose a tool.
+API concepts and tool selection.
 
-| Topic | What it means | Labs |
+| Topic | Summary | Labs |
 |---|---|---|
-| [APIs: basics and testing](./01-apis.md) | How applications talk to each other, and how to check those doors are locked. | 3 |
-| [Which tool should I use?](./02-choose-a-tool.md) | A quick guide to the tools in this folder and the order to use them. | – |
+| [APIs: basics and testing](./01-apis.md) | API concepts, common risks and test procedures. | 3 |
+| [Which tool should I use?](./02-choose-a-tool.md) | Tool selection guide and recommended testing order. | – |
 
 ### API tools: find and send
 
-See, send and discover API requests.
+API discovery and manual requests.
 
-| Tool | What it does |
+| Tool | Summary |
 |---|---|
 | [Postman](./03-postman.md) | An app for sending API requests and saving them in collections. |
 | [Burp Suite for APIs](./04-burp-suite.md) | Catches the requests between an app and its API, so you can read and change them. |
@@ -33,9 +33,9 @@ See, send and discover API requests.
 
 ### API tools: test
 
-Check logins, permissions and known problems.
+Automated and specialized API testing.
 
-| Tool | What it does |
+| Tool | Summary |
 |---|---|
 | [sj (Swagger Jacker)](./10-sj.md) | Reads an API's documentation and checks which endpoints work without a login. |
 | [jwt_tool](./11-jwt-tool.md) | Reads, checks and changes JSON Web Tokens (JWT). |

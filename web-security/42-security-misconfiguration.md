@@ -1,25 +1,30 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Security misconfiguration
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The software is fine, but it was set up in an unsafe way. |
-| **What can go wrong** | Admin access through default passwords. |
-| **Best fix** | Change default passwords and turn off what you do not use. |
+| **Summary** | Insecure settings in applications, servers, frameworks or cloud services. |
+| **Impact** | Unauthorized access through default accounts and exposed services. |
+| **Typical severity** | Low to High |
+| **CWE** | [CWE-1188](https://cwe.mitre.org/data/definitions/1188.html), [CWE-489](https://cwe.mitre.org/data/definitions/489.html) |
+| **OWASP Top 10 (2025)** | A02 Security Misconfiguration |
+| **Where to test** | Default accounts, error pages, headers, open ports, cloud storage |
+| **Tools** | Nmap, Nikto, Nuclei |
+| **Remediation** | Change default credentials, disable unused features and apply a hardening standard. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Examples](#examples) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Examples](#examples) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 An application, server or cloud service is configured insecurely, through default settings, unfinished setup or human error.
 
 ## Impact
 
-- Admin access through default passwords.
+- Administrative access through default passwords.
 - Private data exposed, for example in open cloud storage.
-- Detailed errors that help an attacker plan.
-- Full control of the server in serious cases.
+- Detailed error messages that support further attacks.
+- Server compromise in severe cases.
 
 ## Examples
 

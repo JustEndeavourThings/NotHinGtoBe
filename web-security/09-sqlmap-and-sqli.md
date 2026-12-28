@@ -1,20 +1,25 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # SQLMap and SQL injection commands
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A command and payload reference for SQL injection. |
-| **What can go wrong** | The database is read or changed. The tool can also overload a live site. |
-| **Best fix** | Use prepared statements. |
+| **Summary** | Command and payload reference for detecting and exploiting SQL injection. |
+| **Impact** | Disclosure or modification of the database. Automated testing can also overload a live system. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-89](https://cwe.mitre.org/data/definitions/89.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Parameters that have shown signs of SQL injection |
+| **Tools** | SQLMap |
+| **Remediation** | Use parameterized queries (prepared statements). |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [SQLMap commands](#sqlmap-commands) · [Basic SQL](#basic-sql) · [UNION-based](#union-based) · [Login and test payloads](#login-and-test-payloads) · [Current user and privileges (MySQL)](#current-user-and-privileges-mysql) · [Read and write files (MySQL)](#read-and-write-files-mysql) · [Blind SQLi](#blind-sqli) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [SQLMap commands](#sqlmap-commands) · [Basic SQL](#basic-sql) · [UNION-based](#union-based) · [Login and test payloads](#login-and-test-payloads) · [Current user and privileges (MySQL)](#current-user-and-privileges-mysql) · [Read and write files (MySQL)](#read-and-write-files-mysql) · [Blind SQLi](#blind-sqli) · [Mitigation](#mitigation)
 
 For the explanation, start with [SQL injection](08-sql-injection.md).
 
 > Use these only with permission. High `--level` and `--risk` values and `OR` payloads can change data or slow down a live system.
 
-## What it is
+## Description
 
 SQLMap is a free tool that finds SQL injection and reads the database for you. This page also lists manual payloads, for when you want to do it by hand.
 

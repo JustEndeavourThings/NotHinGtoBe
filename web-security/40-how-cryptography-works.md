@@ -1,12 +1,12 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # How cryptography achieves security
 
-> A beginner's guide to keys, hashes and digital signatures.
+> Background on encryption, hashing and digital signatures.
 
-**Go to:** [What it is](#what-it-is) · [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
+**On this page:** [Description](#description) · [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
 
-## What it is
+## Description
 
 Cryptography is the science of keeping information private, unchanged and provably from the right person. This page explains how it works. For what goes wrong, see [Cryptographic failures](39-cryptographic-failures.md).
 

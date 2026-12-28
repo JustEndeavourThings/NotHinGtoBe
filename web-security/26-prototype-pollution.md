@@ -1,25 +1,30 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # Prototype pollution
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | One changed template affects every object in a JavaScript program. |
-| **What can go wrong** | XSS in the browser, or admin rights and code execution on the server. |
-| **Best fix** | Block the keys `__proto__`, `constructor` and `prototype` when merging objects. A list of allowed keys is even better. |
-| **Practice** | 9 labs, step by step |
+| **Summary** | Attacker-controlled properties added to a JavaScript prototype affect other objects. |
+| **Impact** | DOM XSS in the browser. Privilege escalation or code execution on the server. |
+| **Typical severity** | Medium to Critical |
+| **CWE** | [CWE-1321](https://cwe.mitre.org/data/definitions/1321.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | URL query and fragment parsing, JSON merge functions, Node.js APIs |
+| **Tools** | DOM Invader, Burp Suite |
+| **Remediation** | Block `__proto__`, `constructor` and `prototype` keys, or allow only known keys. |
+| **Practice** | 9 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Key terms](#key-terms) · [Pollution sources](#pollution-sources) · [Pollution sinks](#pollution-sinks) · [Pollution gadgets](#pollution-gadgets) · [Labs: in the browser](#labs-in-the-browser) · [Labs: on the server](#labs-on-the-server) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Key terms](#key-terms) · [Pollution sources](#pollution-sources) · [Pollution sinks](#pollution-sinks) · [Pollution gadgets](#pollution-gadgets) · [Labs: in the browser](#labs-in-the-browser) · [Labs: on the server](#labs-on-the-server) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 JavaScript objects inherit properties from a shared prototype. If an attacker can add a property to it, other objects receive that property too.
 
 ## Impact
 
-- **In the browser:** usually DOM XSS, with everything that follows from it.
+- **In the browser:** usually DOM XSS and its consequences.
 - **On the server:** admin rights, changed behaviour, denial of service or code execution.
-- One change affects every object, so it can also break the site for everybody. Test carefully.
+- One change affects every object, so testing can disrupt the application for all users. Test with care.
 
 ## Key terms
 
@@ -69,7 +74,7 @@ A sink is a JavaScript function or page element that runs scripts or system comm
 
 ## Pollution gadgets
 
-A gadget is existing code that reads a property nobody set. If you set it on the prototype, that code uses your value. The labs below show several.
+A gadget is existing code that reads an undefined property. If you set it on the prototype, that code uses your value. The labs below show several.
 
 ## Labs: in the browser
 
@@ -82,7 +87,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert.
 
-**Method:** A script loads a file from `config.transport_url`, which is never set. We set it on the prototype.
+**Method:** A script is loaded from `config.transport_url`, which is undefined and can be set on the prototype.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -103,7 +108,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert.
 
-**Method:** The brackets don't work here, but a dot does. The gadget is `sequence`, which goes into `eval()`.
+**Method:** Bracket notation is not processed, but dot notation is. The `sequence` property reaches `eval()`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -124,7 +129,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert.
 
-**Method:** The site removes `__proto__`, but only once. Hide one inside another.
+**Method:** The filter removes `__proto__` only once, so a nested value remains after filtering.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -144,7 +149,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert.
 
-**Method:** The developer protected `transport_url` with `Object.defineProperty()` but forgot its `value`. The browser looks for it on the prototype.
+**Method:** `transport_url` is protected with `Object.defineProperty()`, but no `value` is defined, so it is inherited from the prototype.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -164,7 +169,7 @@ Select a lab to open its steps.
 
 **Goal:** Show the victim's cookie.
 
-**Method:** The gadget is hidden in a library, so let DOM Invader find it. It is `hitCallback`.
+**Method:** The gadget, `hitCallback`, is in a third-party library and can be identified with DOM Invader.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -191,7 +196,7 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 **Goal:** Become an admin and delete `carlos`.
 
-**Method:** The reply shows `isAdmin: false`. Set it for everybody through the prototype.
+**Method:** The response contains `isAdmin: false`. Setting the property on the prototype applies it to the user object.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -216,7 +221,7 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 **Goal:** Prove the pollution without damaging the site.
 
-**Method:** Change something harmless, such as the status code used for errors.
+**Method:** A harmless property, such as the error status code, confirms the pollution without affecting users.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -240,7 +245,7 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 **Goal:** Become an admin and delete `carlos`.
 
-**Method:** `__proto__` is filtered, but `constructor.prototype` leads to the same place.
+**Method:** `__proto__` is filtered, but `constructor.prototype` reaches the same object.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -266,7 +271,7 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 **Goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** The admin's maintenance jobs start new Node processes. `execArgv` adds options to them, including code to run.
+**Method:** Maintenance jobs start new Node.js processes. A polluted `execArgv` property adds arguments that execute code.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

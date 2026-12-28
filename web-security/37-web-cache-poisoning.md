@@ -1,19 +1,24 @@
-[Home](../README.md) / [All topics](README.md) / HTTP and caching
+[Home](../README.md) / [Web security](README.md) / HTTP and caching
 
 # Web cache poisoning
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A harmful page is saved and then served to everyone. |
-| **What can go wrong** | One harmful response reaches everyone who opens the page. |
-| **Best fix** | Cache only files that never change, and be strict about what counts as one. |
-| **Practice** | 3 labs, step by step |
+| **Summary** | A harmful response is stored in a cache and served to other users. |
+| **Impact** | Delivery of malicious content to every user who receives the cached response. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-349](https://cwe.mitre.org/data/definitions/349.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Unkeyed headers and cookies, `X-Cache`, `Age` and `Vary` headers |
+| **Tools** | Param Miner, Burp Suite |
+| **Remediation** | Cache only static content and include all relevant inputs in the cache key. |
+| **Practice** | 3 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [How caches work](#how-caches-work) · [Example](#example) · [Impact depends on](#impact-depends-on) · [Method](#method) · [Labs](#labs) · [Why it happens](#why-it-happens) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [How caches work](#how-caches-work) · [Example](#example) · [Impact depends on](#impact-depends-on) · [Method](#method) · [Labs](#labs) · [Why it happens](#why-it-happens) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-A cache stores copies of responses to reduce the load on the server. In cache poisoning, an attacker gets a harmful response stored, and other users receive it.
+A cache stores copies of responses to reduce the load on the server. In cache poisoning, an attacker causes a malicious response to be stored, and other users receive it.
 
 ## How caches work
 
@@ -63,7 +68,7 @@ In each lab, the goal is to show an alert to everyone who opens the home page.
 
 **Goal:** Show an alert to everyone who opens the home page.
 
-**Method:** The page builds a script address from `X-Forwarded-Host`, and the cache ignores that header.
+**Method:** A script URL is built from `X-Forwarded-Host`, which is not part of the cache key.
 
 **Steps**
 
@@ -81,7 +86,7 @@ In each lab, the goal is to show an alert to everyone who opens the home page.
 
 **Goal:** Show an alert to everyone who opens the home page.
 
-**Method:** The `fehost` cookie is written inside a script on the page, but it isn't part of the key.
+**Method:** The `fehost` cookie is reflected in a script and is not part of the cache key.
 
 **Steps**
 
@@ -101,7 +106,7 @@ fehost=someString"-alert(1)-"someString
 
 **Goal:** Show an alert to everyone who opens the home page.
 
-**Method:** One header causes a redirect and another says where it goes. Neither is enough alone.
+**Method:** One header triggers a redirect and another sets its destination, so both are required.
 
 **Steps**
 

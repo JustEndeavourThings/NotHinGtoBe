@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # File upload vulnerabilities
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A harmful file is accepted as if it were a normal one. |
-| **What can go wrong** | The attacker can run code and take control of the server. |
-| **Best fix** | Allow only a fixed list of file extensions. |
-| **Practice** | 7 labs, step by step |
+| **Summary** | Insufficient validation allows dangerous files to be uploaded. |
+| **Impact** | Remote code execution and full server compromise. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-434](https://cwe.mitre.org/data/definitions/434.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Avatars, documents, import functions, file name, type and content checks |
+| **Tools** | Burp Suite, ExifTool |
+| **Remediation** | Allow only required file types, rename files and store them outside the web root. |
+| **Practice** | 7 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How uploads are sent](#how-uploads-are-sent) · [Labs](#labs) · [Other risks](#other-risks) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How uploads are sent](#how-uploads-are-sent) · [Labs](#labs) · [Other risks](#other-risks) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A site lets users upload files without checking them properly.
 
@@ -46,7 +51,7 @@ The goal in every lab is to read `/home/carlos/secret`. Save this as `exploit.ph
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** Nothing is checked, so upload the program and open it.
+**Method:** The file type is not validated, so a server-side script can be uploaded and executed.
 
 **Steps**
 
@@ -61,7 +66,7 @@ The goal in every lab is to read `/home/carlos/secret`. Save this as `exploit.ph
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** The site believes the type written in the request, and you can change it.
+**Method:** The application relies on the `Content-Type` header, which the client controls.
 
 **Steps**
 
@@ -76,7 +81,7 @@ The goal in every lab is to read `/home/carlos/secret`. Save this as `exploit.ph
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** The avatar folder shows PHP as text. Place the file one level higher, where it runs.
+**Method:** Scripts do not run in the upload folder. Path traversal in the file name places the file in a folder where they do.
 
 **Steps**
 
@@ -97,7 +102,7 @@ Content-Disposition: form-data; name="avatar"; filename="..%2fexploit.php"
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** `.php` is blocked, but you may upload an Apache settings file that turns a new ending into PHP.
+**Method:** `.php` is blocked, but an uploaded Apache configuration file maps a new extension to PHP.
 
 **Steps**
 
@@ -117,7 +122,7 @@ AddType application/x-httpd-php .l33t
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** The check sees `.jpg` at the end, but the null byte cuts the name short when the file is saved.
+**Method:** The check accepts the final `.jpg` extension, but a null byte truncates the name when the file is saved.
 
 **Steps**
 
@@ -143,7 +148,7 @@ exploit.p.phphp
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** The site checks that the content really is an image. A polyglot is both: a real picture with PHP hidden in its comment.
+**Method:** The application validates the image content. A polyglot file is a valid image that contains PHP code in its metadata.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -166,7 +171,7 @@ exiftool -Comment="<?php echo 'START ' . file_get_contents('/home/carlos/secret'
 
 **Goal:** Read the secret that belongs to `carlos`.
 
-**Method:** The file is saved first and checked a moment later. Open it in that moment.
+**Method:** The file is saved before it is validated, so it can be requested during that interval.
 
 **Steps**
 

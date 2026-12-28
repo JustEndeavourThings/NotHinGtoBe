@@ -1,20 +1,25 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # Buffer overflow
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A program receives more data than it has room for. |
-| **What can go wrong** | The program crashes or runs the attacker's code. |
-| **Best fix** | Use languages with built-in protection where possible. |
+| **Summary** | A program writes more data to a buffer than it can hold and overwrites adjacent memory. |
+| **Impact** | Application crash or execution of attacker-supplied code. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-120](https://cwe.mitre.org/data/definitions/120.html), [CWE-121](https://cwe.mitre.org/data/definitions/121.html), [CWE-122](https://cwe.mitre.org/data/definitions/122.html) |
+| **OWASP Top 10 (2025)** | Outside the Top 10 (memory safety) |
+| **Where to test** | Native services, file parsers and libraries written in C or C++ |
+| **Tools** | Debugger, fuzzer |
+| **Remediation** | Use memory-safe languages, bounds checking and compiler protections. |
 
-**Go to:** [What it is](#what-it-is) · [How attackers use it](#how-attackers-use-it) · [Types](#types) · [Impact](#impact) · [Which languages are affected?](#which-languages-are-affected) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Exploitation](#exploitation) · [Types](#types) · [Impact](#impact) · [Which languages are affected?](#which-languages-are-affected) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A buffer is a fixed area of memory that holds data for a short time. If a program writes more than fits, the extra data spills into nearby memory. This can crash the program, corrupt data or let an attacker run code.
 
-## How attackers use it
+## Exploitation
 
 1. The attacker learns how the program uses memory.
 2. They send input that is too long for the buffer.

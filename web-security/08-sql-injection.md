@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # SQL injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Text typed into a page changes the question the site asks its database. |
-| **What can go wrong** | Passwords, card numbers and personal data are read, changed or deleted. |
-| **Best fix** | Use prepared statements (parameterized queries). |
-| **Practice** | 13 labs, step by step |
+| **Summary** | User input alters the SQL queries that an application sends to its database. |
+| **Impact** | Disclosure, modification or deletion of database content, and in some cases code execution. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-89](https://cwe.mitre.org/data/definitions/89.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | URL parameters, forms, cookies, headers, JSON and XML bodies, sort fields |
+| **Tools** | Burp Suite, SQLMap |
+| **Remediation** | Use parameterized queries (prepared statements). |
+| **Practice** | 13 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [A first example](#a-first-example) · [Types at a glance](#types-at-a-glance) · [Labs: in-band SQL injection](#labs-in-band-sql-injection) · [Labs: blind SQL injection](#labs-blind-sql-injection) · [Labs: out-of-band SQL injection](#labs-out-of-band-sql-injection) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [A first example](#a-first-example) · [Types at a glance](#types-at-a-glance) · [Labs: in-band SQL injection](#labs-in-band-sql-injection) · [Labs: blind SQL injection](#labs-blind-sql-injection) · [Labs: out-of-band SQL injection](#labs-out-of-band-sql-injection) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 SQL injection (SQLi) lets an attacker change the queries an application sends to its database. It can expose:
 
@@ -21,11 +26,11 @@ SQL injection (SQLi) lets an attacker change the queries an application sends to
 
 ## Impact
 
-- Private data is read: passwords, cards, personal details.
-- Data is changed or deleted.
-- Logins are bypassed.
-- In the worst case, the attacker controls the server.
-- The company faces fines and loses trust.
+- Disclosure of passwords, payment data and personal information.
+- Modification or deletion of data.
+- Authentication bypass.
+- Server compromise in severe cases.
+- Regulatory penalties and reputational damage.
 
 ## A first example
 
@@ -66,7 +71,7 @@ The answer appears directly on the page.
 
 **Goal:** Show products that are not released yet.
 
-**Method:** `OR 1=1` is always true, and `--` cuts off the rest of the query.
+**Method:** `OR 1=1` makes the condition always true, and `--` comments out the rest of the query.
 
 **Steps**
 
@@ -86,7 +91,7 @@ The answer appears directly on the page.
 
 **Goal:** Log in as `administrator` without a password.
 
-**Method:** The comment marker removes the password check from the query.
+**Method:** The comment sequence removes the password check from the query.
 
 **Steps**
 
@@ -106,7 +111,7 @@ administrator'--
 
 **Goal:** Learn how many columns the original query returns.
 
-**Method:** `UNION` only works when both queries have the same number of columns.
+**Method:** `UNION` requires both queries to return the same number of columns.
 
 **Steps**
 
@@ -133,7 +138,7 @@ administrator'--
 
 **Goal:** Find where your text can appear.
 
-**Method:** Text in a number column causes an error, so test one position at a time.
+**Method:** A string in an incompatible column causes an error, so each position is tested separately.
 
 **Steps**
 
@@ -154,7 +159,7 @@ administrator'--
 
 **Goal:** Get the administrator's password.
 
-**Method:** Ask for the `users` table in the second half of the `UNION`.
+**Method:** The second half of the `UNION` query selects data from the `users` table.
 
 **Steps**
 
@@ -174,7 +179,7 @@ administrator'--
 
 **Goal:** Read usernames and passwords with only one text column.
 
-**Method:** Join both values with a separator.
+**Method:** Both values are concatenated with a separator and returned in one column.
 
 **Steps**
 
@@ -200,7 +205,7 @@ administrator'--
 
 **Goal:** Make an error message tell you the password.
 
-**Method:** Ask the database to turn text into a number. It refuses and quotes the text in the error.
+**Method:** A failed type conversion returns the selected value in the error message.
 
 **Steps**
 
@@ -242,7 +247,7 @@ The page won't show you the answer, but it can still nod or shake its head. You 
 
 **Goal:** Find the administrator's password, one letter at a time.
 
-**Method:** "Welcome back" appears only when your condition is true.
+**Method:** The "Welcome back" message appears only when the injected condition is true.
 
 **Steps**
 
@@ -282,7 +287,7 @@ TrackingId=xyz' AND (SELECT SUBSTRING(password,1,1) FROM users WHERE username='a
 
 **Goal:** Do the same when the page never changes.
 
-**Method:** Cause a division by zero only when your guess is right. An error means "yes". This lab uses Oracle.
+**Method:** A conditional division by zero causes an error only when the guess is correct. This lab uses Oracle.
 
 **Steps**
 
@@ -293,7 +298,7 @@ TrackingId=xyz' AND (SELECT SUBSTRING(password,1,1) FROM users WHERE username='a
 TrackingId=xyz'||(SELECT '' FROM dual)||'
 ```
 
-3. Test the trick. The first causes an error, the second doesn't:
+3. Verify the condition. The first causes an error, the second doesn't:
 
 ```sql
 TrackingId=xyz'||(SELECT CASE WHEN (1=1) THEN TO_CHAR(1/0) ELSE '' END FROM dual)||'
@@ -315,7 +320,7 @@ TrackingId=xyz'||(SELECT CASE WHEN SUBSTR(password,1,1)='a' THEN TO_CHAR(1/0) EL
 
 **Goal:** Make the database wait 10 seconds.
 
-**Method:** If you can make it sleep, your code is running.
+**Method:** A time delay confirms that the injected SQL is executed.
 
 **Steps**
 
@@ -339,7 +344,7 @@ For MySQL, use `' AND SLEEP(10)-- -`.
 
 **Goal:** Read the password with a stopwatch.
 
-**Method:** Wait only when the guess is right. A slow reply means "yes".
+**Method:** A conditional time delay confirms each correct guess.
 
 **Steps**
 
@@ -370,7 +375,7 @@ Here the database phones you with the answer. You need Burp Collaborator. Both l
 
 **Goal:** Make the database contact your server.
 
-**Method:** An XML feature in Oracle looks up an external address.
+**Method:** An Oracle XML function resolves an external entity and causes a DNS lookup.
 
 **Steps**
 
@@ -390,7 +395,7 @@ TrackingId=x'+UNION+SELECT+EXTRACTVALUE(xmltype('<%3fxml+version%3d"1.0"+encodin
 
 **Goal:** Receive the password at your server.
 
-**Method:** Place the password in front of your domain name. The lookup carries it to you.
+**Method:** The password is prepended to a domain that the tester controls and is disclosed through the DNS lookup.
 
 **Steps**
 

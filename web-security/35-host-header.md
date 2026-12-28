@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / HTTP and caching
+[Home](../README.md) / [Web security](README.md) / HTTP and caching
 
 # Host header injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The site believes a false name for itself. |
-| **What can go wrong** | Password reset links and cached pages point to the attacker. |
-| **Best fix** | Set the site's own domain in the configuration instead of reading it from the header. |
-| **Practice** | 7 labs, step by step |
+| **Summary** | The application trusts the `Host` header supplied by the client. |
+| **Impact** | Password reset poisoning, cache poisoning and access to internal systems. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-644](https://cwe.mitre.org/data/definitions/644.html), [CWE-20](https://cwe.mitre.org/data/definitions/20.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Password reset emails, absolute links, virtual hosts, caches, routing |
+| **Tools** | Burp Suite, Collaborator |
+| **Remediation** | Define the domain in the server configuration and reject unknown `Host` values. |
+| **Practice** | 7 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [What to try](#what-to-try) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Test cases](#test-cases) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 The `Host` header tells a server which website the browser wants. Problems start when the app trusts it without checking.
 
@@ -27,7 +32,7 @@ Some proxies choose the destination from this header, so a change may send the r
 6. Business logic flaws
 7. Server-side flaws such as SQL injection
 
-## What to try
+## Test cases
 
 ### Changed values
 
@@ -79,7 +84,7 @@ Select a lab to open its steps.
 
 **Goal:** Log in as `carlos`.
 
-**Method:** The reset email builds its link from the `Host` header, so the token goes to the server you name.
+**Method:** The reset link is built from the `Host` header, so the token is sent to the attacker's domain.
 
 **Steps**
 
@@ -98,7 +103,7 @@ If `Host` is protected, try `X-Forwarded-Host`, as on the [Authentication](04-au
 
 **Goal:** Log in as `carlos`.
 
-**Method:** The email contains the new password. An unfinished link swallows it and sends it to you.
+**Method:** The email contains the new password. Dangling markup in the header captures it.
 
 **Steps**
 
@@ -120,7 +125,7 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 **Goal:** Show the cookie of everyone who opens the home page.
 
-**Method:** The cache reads the first `Host` header, but the page uses the second one for a script address.
+**Method:** The cache uses the first `Host` header, but the application uses the second for a script URL.
 
 **Steps**
 
@@ -137,7 +142,7 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 **Goal:** Delete `carlos`.
 
-**Method:** The admin panel is only for "local" users, and the server decides that from the header.
+**Method:** Access to the administration panel depends on the `Host` header.
 
 **Steps**
 
@@ -152,7 +157,7 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 **Goal:** Reach an internal admin panel and delete `carlos`.
 
-**Method:** A front-end server sends the request to whichever address `Host` contains.
+**Method:** The front-end server routes the request to the address in the `Host` header.
 
 **Steps**
 
@@ -173,7 +178,7 @@ GET /admin/delete?csrf=YOUR-TOKEN&username=carlos
 
 **Goal:** The same as in the previous lab.
 
-**Method:** `Host` is checked, but not when the request line contains the full address.
+**Method:** The `Host` header is not validated when the request line contains an absolute URL.
 
 **Steps**
 
@@ -194,7 +199,7 @@ Host: YOUR-COLLABORATOR
 
 **Goal:** Reach the admin panel at `192.168.0.1` and delete `carlos`.
 
-**Method:** The server checks only the first request on a connection and trusts the rest.
+**Method:** Only the first request on a connection is validated.
 
 **Steps**
 

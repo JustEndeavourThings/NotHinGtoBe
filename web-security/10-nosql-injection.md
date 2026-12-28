@@ -1,26 +1,31 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # NoSQL injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | SQL injection's cousin for databases such as MongoDB. |
-| **What can go wrong** | Logins are bypassed and private data is read or changed. |
-| **Best fix** | Accept only the expected type. A password must be text, never an object. |
-| **Practice** | 3 labs, step by step |
+| **Summary** | User input alters the syntax or operators of a NoSQL database query. |
+| **Impact** | Authentication bypass and disclosure or modification of data. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-943](https://cwe.mitre.org/data/definitions/943.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | JSON login requests, search filters, parameters that accept arrays or objects |
+| **Tools** | Burp Suite |
+| **Remediation** | Validate data types and reject objects where text is expected. |
+| **Practice** | 3 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 User input changes a query in a NoSQL database. There are two types.
 
 ## Impact
 
-- Login bypass.
+- Authentication bypass.
 - Private data read or changed.
 - Denial of service.
-- Sometimes code running on the server.
+- Code execution on the server in some configurations.
 
 ## Syntax injection
 
@@ -60,7 +65,7 @@ Select a lab to open its steps.
 
 **Goal:** Show products that are not released yet.
 
-**Method:** Break the query with a quote, then make its condition always true.
+**Method:** A quote breaks the query syntax, and an injected condition makes the result always true.
 
 **Steps**
 
@@ -87,7 +92,7 @@ Gifts'||1||'
 
 **Goal:** Log in as the administrator.
 
-**Method:** Instead of a password, send a rule: "anything that isn't empty".
+**Method:** A query operator replaces the password value, for example "not equal to empty".
 
 **Steps**
 
@@ -108,7 +113,7 @@ Gifts'||1||'
 
 **Goal:** Find the administrator's password.
 
-**Method:** The user lookup runs JavaScript, so you can ask it questions about the password.
+**Method:** The user lookup evaluates JavaScript, so injected conditions can extract the password character by character.
 
 **Steps**
 

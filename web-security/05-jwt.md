@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Access and login
+[Home](../README.md) / [Web security](README.md) / Access and login
 
 # JWT attacks
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Forged digital passes that a careless server accepts. |
-| **What can go wrong** | Become any user, including an administrator. |
-| **Best fix** | Always check the signature, and accept only the algorithm you expect. |
-| **Practice** | 8 labs, step by step |
+| **Summary** | Incorrect validation of JSON Web Tokens allows an attacker to forge identities or roles. |
+| **Impact** | Impersonation of any user, including administrators. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-347](https://cwe.mitre.org/data/definitions/347.html), [CWE-327](https://cwe.mitre.org/data/definitions/327.html), [CWE-287](https://cwe.mitre.org/data/definitions/287.html) |
+| **OWASP Top 10 (2025)** | A04 Cryptographic Failures, A07 Authentication Failures |
+| **Where to test** | `Authorization` headers, session cookies, `alg`, `kid`, `jku` and `jwk` values |
+| **Tools** | JWT Editor, jwt_tool, hashcat |
+| **Remediation** | Verify every signature and accept only the expected algorithm and trusted keys. |
+| **Practice** | 8 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A JSON Web Token (JWT) carries signed data between systems. The server does not have to store the session, because the data is in the token.
 
@@ -23,9 +28,9 @@ If the server handles tokens badly, an attacker can become another user or an ad
 
 ## Impact
 
-- Become any user, including an administrator.
-- Raise your own permissions.
-- Take over accounts without knowing a password.
+- Impersonation of any user, including administrators.
+- Privilege escalation.
+- Account takeover without the password.
 - Forged tokens can stay valid until the key is changed.
 
 ## How signing works
@@ -80,7 +85,7 @@ You need the **JWT Editor** extension in Burp. In every lab, the goal is to open
 
 **Goal:** Become `administrator`.
 
-**Method:** The developer decodes the token but never verifies it.
+**Method:** The application decodes the token but does not verify its signature.
 
 **Steps**
 
@@ -97,7 +102,7 @@ You need the **JWT Editor** extension in Burp. In every lab, the goal is to open
 
 **Goal:** Become `administrator` with an unsigned token.
 
-**Method:** The server accepts `alg: none`, which means "no seal needed".
+**Method:** The server accepts unsigned tokens with `alg: none`.
 
 **Steps**
 
@@ -113,7 +118,7 @@ You need the **JWT Editor** extension in Burp. In every lab, the goal is to open
 
 **Goal:** Find the secret and sign your own token.
 
-**Method:** The secret is a common word, so a wordlist finds it.
+**Method:** The signing secret is weak and can be recovered with a wordlist.
 
 **Steps**
 
@@ -136,7 +141,7 @@ hashcat -a 0 -m 16500 <jwt> <wordlist>
 
 **Goal:** Make the server trust your key.
 
-**Method:** The server uses whichever public key is inside the token itself.
+**Method:** The server trusts the public key embedded in the token header (`jwk`).
 
 **Steps**
 
@@ -161,7 +166,7 @@ You create a key pair
 
 **Goal:** Make the server download your key.
 
-**Method:** `jku` says "fetch the keys from this address", and `kid` says which one to use.
+**Method:** The server fetches keys from the address in `jku`. The `kid` value selects the key.
 
 **Steps**
 
@@ -179,7 +184,7 @@ You create a key pair
 
 **Goal:** Choose a key whose content you already know.
 
-**Method:** `kid` is used as a file path, and `/dev/null` is always empty.
+**Method:** The `kid` value is used as a file path. Pointing it to `/dev/null` results in an empty signing key.
 
 **Steps**
 
@@ -200,7 +205,7 @@ You create a key pair
 
 **Goal:** Use the server's public key as a secret.
 
-**Method:** The server expects RS256 but also accepts HS256. It then uses its **public** key as the shared secret, and everyone can read that key.
+**Method:** The server expects RS256 but also accepts HS256, so the **public** key is used as the HMAC secret (algorithm confusion).
 
 **Steps**
 
@@ -219,7 +224,7 @@ You create a key pair
 
 **Goal:** Do the same when the public key is not published.
 
-**Method:** Two tokens signed with the same RSA key are enough to calculate the public key.
+**Method:** The RSA public key can be derived from two tokens that were signed with the same key.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

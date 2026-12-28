@@ -1,14 +1,19 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # DDL hijacking
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Changing the database's structure instead of reading its data. |
-| **What can go wrong** | Tables are deleted or emptied, and the service stops. |
-| **Best fix** | Don't give the application's database account the right to use `CREATE`, `ALTER` or `DROP`. |
+| **Summary** | Misuse of Data Definition Language statements changes the structure or logic of a database. |
+| **Impact** | Loss of data and service interruption. |
+| **Typical severity** | High |
+| **CWE** | [CWE-89](https://cwe.mitre.org/data/definitions/89.html), [CWE-250](https://cwe.mitre.org/data/definitions/250.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Database accounts with `CREATE`, `ALTER` or `DROP` rights |
+| **Tools** | Database client |
+| **Remediation** | Remove `CREATE`, `ALTER` and `DROP` rights from the application's database account. |
 
-## What it is
+## Description
 
 An attacker misuses Data Definition Language (DDL) statements to change the structure or logic of a database.
 
@@ -24,9 +29,9 @@ DDL defines the structure of a database:
 
 ## Impact
 
-- Tables are deleted or emptied, and the service stops.
-- Hidden changes, such as a new trigger, keep working after the attack.
-- Permissions or rules in the database are changed.
+- Loss of data and service interruption.
+- Persistence through hidden changes, such as a new trigger.
+- Modification of database permissions or rules.
 
 ## Mitigation
 

@@ -2,13 +2,13 @@
 
 # jwt_tool
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Reads, checks and changes JSON Web Tokens (JWT). |
-| **Use it when** | The API uses a token that starts with `eyJ` |
-| **You need** | Python 3 or Docker |
+| **Purpose** | Reads, checks and changes JSON Web Tokens (JWT). |
+| **When to use** | The API uses a token that starts with `eyJ` |
+| **Requirements** | Python 3 or Docker |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
@@ -20,7 +20,7 @@ python3 -m pip install -r requirements.txt
 
 The first run only creates its settings file. Run your command again after that.
 
-## Step by step
+## Procedure
 
 1. **Read the token.** Check the user, role and expiry time:
 
@@ -64,7 +64,7 @@ python3 jwt_tool.py <TOKEN> -I -pc sub -pv administrator -S hs256 -p "<SECRET>"
 | `-V -pk public.pem` | Check the signature |
 | `-np` | Do not use a proxy |
 
-## What to look for
+## Interpreting the results
 
 - A changed token that still works.
 - Tokens that never expire, or still work after you log out.

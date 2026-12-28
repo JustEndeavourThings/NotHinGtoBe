@@ -2,13 +2,13 @@
 
 # Nuclei
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Checks a target against thousands of ready-made tests, called templates. |
-| **Use it when** | A quick check for known problems |
-| **You need** | Go, or a ready-made copy |
+| **Purpose** | Checks a target against thousands of ready-made tests, called templates. |
+| **When to use** | A quick check for known problems |
+| **Requirements** | Go, or a ready-made copy |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
@@ -16,7 +16,7 @@
 go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 ```
 
-## Step by step
+## Procedure
 
 1. **Look for exposed documentation and GraphQL:**
 
@@ -54,14 +54,14 @@ nuclei -u https://api.example.com -H "Authorization: Bearer <TOKEN>" -rl 10 -o r
 | `-tags` | Run only these kinds of tests |
 | `-rl` | Requests per second. The default is 150 |
 
-## What to look for
+## Interpreting the results
 
 - Public documentation, debug pages and default passwords.
 - Known weaknesses (CVEs) in the server software.
 
 ## Tips
 
-- Templates from strangers can be harmful. Use the official ones, or read a template before you run it.
+- Templates from unknown sources can be malicious. Use the official ones, or read a template before you run it.
 
 ---
 

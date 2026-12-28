@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / HTTP and caching
+[Home](../README.md) / [Web security](README.md) / HTTP and caching
 
 # HTTP request smuggling
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Two servers disagree about where one request ends and the next begins. |
-| **What can go wrong** | Security rules are bypassed and other users' requests are stolen. |
-| **Best fix** | Use HTTP/2 from the front end all the way to the back end. |
-| **Practice** | 12 labs, step by step |
+| **Summary** | Front-end and back-end servers disagree on the boundaries of HTTP requests. |
+| **Impact** | Bypass of front-end controls and capture of other users' requests. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-444](https://cwe.mitre.org/data/definitions/444.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Reverse proxies, load balancers, CDNs, HTTP/2 to HTTP/1.1 conversion |
+| **Tools** | HTTP Request Smuggler, Burp Suite |
+| **Remediation** | Use HTTP/2 from end to end and reject ambiguous requests. |
+| **Practice** | 12 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Before you start](#before-you-start) · [Labs: find the flaw](#labs-find-the-flaw) · [Labs: use the flaw](#labs-use-the-flaw) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Before you start](#before-you-start) · [Labs: detection](#labs-detection) · [Labs: exploitation](#labs-exploitation) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Many sites have a front-end server that passes requests to a back-end server. If they measure the length of a request differently, part of one request can become the start of the next.
 
@@ -25,10 +30,10 @@ Many sites have a front-end server that passes requests to a back-end server. If
 
 ## Impact
 
-- Front-end security rules are bypassed.
-- Other users' requests are captured, including their cookies.
-- Harmful pages are delivered without a click.
-- Caches are poisoned for many users.
+- Bypass of front-end security controls.
+- Capture of other users' requests, including session cookies.
+- Delivery of malicious content without user interaction.
+- Cache poisoning that affects many users.
 
 ## Before you start
 
@@ -37,7 +42,7 @@ Many sites have a front-end server that passes requests to a back-end server. If
 - End chunked requests with `0` and two line breaks (`\r\n\r\n`).
 - Send the request twice. The effect appears in the second reply.
 
-## Labs: find the flaw
+## Labs: detection
 
 Select a lab to open its steps.
 
@@ -46,7 +51,7 @@ Select a lab to open its steps.
 
 **Goal:** Make the back end see the method `GPOST`.
 
-**Method:** The front end counts 6 bytes and passes on everything. The back end stops at `0` and keeps the `G` for the next request.
+**Method:** The front end uses `Content-Length: 6` and forwards the full body. The back end stops at the `0` chunk and treats `G` as the start of the next request.
 
 **Steps**
 
@@ -74,7 +79,7 @@ G
 
 **Goal:** Make the back end see `GPOST`.
 
-**Method:** The front end reads the chunks. The back end reads only 4 bytes, so the rest becomes the next request.
+**Method:** The front end processes the chunks. The back end reads only 4 bytes and treats the rest as a new request.
 
 **Steps**
 
@@ -105,7 +110,7 @@ x=1
 
 **Goal:** Make the back end see `GPOST`.
 
-**Method:** Both servers understand chunks, but a strange second header confuses one of them.
+**Method:** Both servers support chunked encoding, but an obfuscated second header causes one of them to ignore it.
 
 **Steps**
 
@@ -126,7 +131,7 @@ Transfer-encoding: cow
 
 **Goal:** Prove the flaw with a "not found" page.
 
-**Method:** Hide a request for a page that doesn't exist. The next visitor gets its answer.
+**Method:** A smuggled request for a non-existent page changes the response to the next request.
 
 **Steps**
 
@@ -152,7 +157,7 @@ X-Ignore: X
 
 **Goal:** Prove the flaw with a "not found" page.
 
-**Method:** The same idea, with the hidden request inside a chunk.
+**Method:** The smuggled request is placed inside a chunk, and the next request receives its response.
 
 **Steps**
 
@@ -177,14 +182,14 @@ x=1
 
 </details>
 
-## Labs: use the flaw
+## Labs: exploitation
 
 <details>
 <summary><b>Lab 6: Bypass front-end rules (CL.TE)</b></summary>
 
 **Goal:** Delete `carlos`.
 
-**Method:** The front end blocks `/admin`, but it never sees the hidden request.
+**Method:** The front end blocks `/admin` but does not process the smuggled request.
 
 **Steps**
 
@@ -216,7 +221,7 @@ x=
 
 **Goal:** Delete `carlos`.
 
-**Method:** The same attack for the other type.
+**Method:** The same bypass applies, with the request placed inside a chunk.
 
 **Steps**
 
@@ -249,7 +254,7 @@ The first line of the body is the length of the hidden part in hexadecimal. Reca
 
 **Goal:** Delete `carlos`.
 
-**Method:** The front end adds a secret header with your IP address. Make the search page show it to you, then fake it.
+**Method:** The front end adds a header with the client's IP address. The search function reflects it, so the header can be identified and forged.
 
 **Steps**
 
@@ -302,7 +307,7 @@ A login form that repeats the email address can be used in the same way.
 
 **Goal:** Steal a visitor's session cookie.
 
-**Method:** Smuggle a comment that is not finished. The next visitor's request becomes the end of your comment, and you read it on the blog.
+**Method:** An incomplete smuggled comment captures the next user's request as its content.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -339,7 +344,7 @@ csrf=YOUR-TOKEN&postId=5&name=Test&email=test%40example.com&website=&comment=tes
 
 **Goal:** Show an alert to the next visitor.
 
-**Method:** The page repeats the `User-Agent` header. Normally you can't set another person's header, but a smuggled request does it for you.
+**Method:** The `User-Agent` header is reflected. Request smuggling delivers the payload without user interaction.
 
 **Steps**
 
@@ -371,7 +376,7 @@ x=1
 
 **Goal:** Send the next visitor to your server.
 
-**Method:** The site redirects `/home` to `/home/` and builds the address from the `Host` header.
+**Method:** The redirect from `/home` to `/home/` is built from the `Host` header.
 
 **Steps**
 
@@ -402,7 +407,7 @@ Location: https://attacker-website.com/home/
 
 **Goal:** Make every visitor load your script.
 
-**Method:** Combine the redirect trick with a cache. The cache stores your redirect as the answer for the site's own script.
+**Method:** The smuggled redirect is stored by the cache as the response for a script file.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -439,7 +444,7 @@ x=1
 
 **Goal:** Read the administrator's API key.
 
-**Method:** The victim's request for a public file gets the answer for their own account page, and the cache saves it.
+**Method:** The victim's request for a static file receives their account page, which the cache stores.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

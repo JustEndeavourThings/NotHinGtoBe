@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Access and login
+[Home](../README.md) / [Web security](README.md) / Access and login
 
 # Broken access control
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A user can see or do something that should be off limits to them. |
-| **What can go wrong** | People see or change data that isn't theirs, or become an admin. |
-| **Best fix** | Deny by default, and check permissions on the server for every request. |
-| **Practice** | 13 labs, step by step |
+| **Summary** | Missing or incorrect authorization checks allow users to reach data or functions beyond their permissions. |
+| **Impact** | Unauthorized access to other users' data or to administrative functions. |
+| **Typical severity** | Medium to Critical |
+| **CWE** | [CWE-284](https://cwe.mitre.org/data/definitions/284.html), [CWE-285](https://cwe.mitre.org/data/definitions/285.html), [CWE-639](https://cwe.mitre.org/data/definitions/639.html), [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | Object IDs, administration URLs, role parameters, HTTP methods, multi-step functions |
+| **Tools** | Burp Suite, Autorize |
+| **Remediation** | Deny access by default and enforce permissions on the server for every request. |
+| **Practice** | 13 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Types of access control](#types-of-access-control) · [Where hidden functions leak](#where-hidden-functions-leak) · [Ways it breaks](#ways-it-breaks) · [Labs](#labs) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Types of access control](#types-of-access-control) · [Sources of hidden functionality](#sources-of-hidden-functionality) · [Common weaknesses](#common-weaknesses) · [Labs](#labs) · [Impact](#impact) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Access control decides whether a user is allowed to perform an action. It is broken when a user can reach data or functions outside their permissions.
 
@@ -28,7 +33,7 @@ Access control decides whether a user is allowed to perform an action. It is bro
 - **Vertical:** a normal user reaches an admin function.
 - **Horizontal:** a user reaches another user's data.
 
-## Where hidden functions leak
+## Sources of hidden functionality
 
 - In `robots.txt`.
 - In JavaScript code, visible in the page source.
@@ -36,7 +41,7 @@ Access control decides whether a user is allowed to perform an action. It is bro
 
 Hiding a page behind an unusual URL is "security by obscurity". It does not protect the page.
 
-## Ways it breaks
+## Common weaknesses
 
 ### Platform misconfiguration
 
@@ -100,7 +105,7 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 **Goal:** Reach the admin panel and delete `carlos`.
 
-**Method:** The page is hidden, not protected. `robots.txt` tells us where it is.
+**Method:** The page is hidden but not protected, and `robots.txt` discloses its location.
 
 **Steps**
 
@@ -116,7 +121,7 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 **Goal:** Find an admin page with a random name.
 
-**Method:** The page's own JavaScript contains the address, so anyone can read it.
+**Method:** Client-side JavaScript discloses the address of the administration page.
 
 **Steps**
 
@@ -131,7 +136,7 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 **Goal:** Become an admin by changing one word.
 
-**Method:** The site trusts a cookie that you control.
+**Method:** The application relies on a role value in a cookie that the user controls.
 
 **Steps**
 
@@ -147,7 +152,7 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 **Goal:** Give yourself the admin role.
 
-**Method:** The email form accepts extra fields that it should ignore.
+**Method:** The email update function accepts additional fields, including the role (mass assignment).
 
 **Steps**
 
@@ -163,7 +168,7 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 **Goal:** Use the admin panel although `/admin` is blocked.
 
-**Method:** The front end blocks the URL, but the back end reads the address from another header.
+**Method:** The front end blocks the URL, but the back end takes the path from an alternative header.
 
 **Steps**
 
@@ -186,7 +191,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Promote yourself to admin.
 
-**Method:** The app blocks `POST` for normal users but forgets about `GET`.
+**Method:** The permission check applies to `POST` only and is not enforced for `GET`.
 
 **Steps**
 
@@ -203,7 +208,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Get the API key that belongs to `carlos`.
 
-**Method:** The page shows whichever user the URL asks for.
+**Method:** The page returns the account named in the URL without an authorization check.
 
 **Steps**
 
@@ -218,7 +223,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Read another account even though the IDs are random.
 
-**Method:** The ID can't be guessed, but the site shows it somewhere else.
+**Method:** The identifier is unpredictable, but the application discloses it elsewhere.
 
 **Steps**
 
@@ -234,7 +239,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Read data from a page that sends you away.
 
-**Method:** The browser follows the redirect, but the first response still contains the page.
+**Method:** The server redirects the user, but the body of the redirect response still contains the restricted page.
 
 **Steps**
 
@@ -250,7 +255,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Log in as the administrator.
 
-**Method:** The password is hidden with dots on screen, but it is plain text in the HTML.
+**Method:** The password field is masked on screen, but its value is present in the HTML.
 
 **Steps**
 
@@ -266,7 +271,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Find a password in someone else's chat.
 
-**Method:** Transcripts are saved as numbered files, and nobody checks who asks for them.
+**Method:** Transcripts are stored under sequential file names and served without an authorization check.
 
 **Steps**
 
@@ -282,7 +287,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Promote yourself to admin.
 
-**Method:** The first step is protected, but the confirmation step isn't.
+**Method:** The first step enforces permissions, but the confirmation step does not.
 
 **Steps**
 
@@ -299,7 +304,7 @@ X-Original-URL: /admin/delete
 
 **Goal:** Promote yourself to admin.
 
-**Method:** The app only checks that the request seems to come from `/admin`. You control that header.
+**Method:** Authorization depends on the `Referer` header, which the user controls.
 
 **Steps**
 

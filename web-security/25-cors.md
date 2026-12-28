@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # Cross-origin resource sharing (CORS)
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Rules that decide which other websites may read a site's data. |
-| **What can go wrong** | A malicious site reads the victim's private data, such as API keys. |
-| **Best fix** | **Allow only trusted sites.** Never copy the `Origin` header without checking it. |
-| **Practice** | 3 labs, step by step |
+| **Summary** | A permissive cross-origin policy allows other sites to read authenticated responses. |
+| **Impact** | Disclosure of the victim's private data, such as API keys. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-942](https://cwe.mitre.org/data/definitions/942.html), [CWE-346](https://cwe.mitre.org/data/definitions/346.html) |
+| **OWASP Top 10 (2025)** | A02 Security Misconfiguration |
+| **Where to test** | Responses with `Access-Control-Allow-Credentials`, reflected `Origin`, `null` origin |
+| **Tools** | Burp Suite (Repeater) |
+| **Remediation** | Allow only trusted origins from a fixed list and never reflect the `Origin` header. |
+| **Practice** | 3 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Quick test list](#quick-test-list) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Test checklist](#test-checklist) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 - The **same-origin policy** lets a site send requests to another site but normally stops it from reading the reply.
 - **CORS** relaxes this rule in a controlled way, using response headers.
@@ -27,11 +32,11 @@ CORS does not protect against [CSRF](23-csrf.md).
 
 ## Impact
 
-- A malicious site reads the victim's private data, such as API keys.
+- Disclosure of the victim's private data, such as API keys, to a malicious site.
 - Stolen tokens can lead to account takeover.
-- Internal sites can be read through an employee's browser.
+- Access to internal sites through an employee's browser.
 
-## Quick test list
+## Test checklist
 
 Change the `Origin` header to each of these and check whether the reply allows it:
 
@@ -51,7 +56,7 @@ In each lab, the goal is to get the administrator's API key.
 
 **Goal:** Get the administrator's API key.
 
-**Method:** The server copies any `Origin` into its reply, so every site is "trusted":
+**Method:** The server reflects any `Origin` value, so every site is trusted:
 
 ```http
 HTTP/1.1 200 OK
@@ -87,7 +92,7 @@ function reqListener() {
 
 **Goal:** Get the administrator's API key.
 
-**Method:** The site allows `Origin: null`. A sandboxed iframe sends exactly that value.
+**Method:** The server allows `Origin: null`, which a sandboxed iframe sends.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -118,7 +123,7 @@ function reqListener() {
 
 **Goal:** Get the administrator's API key.
 
-**Method:** The site trusts all its subdomains, even over plain HTTP. One of them has XSS, so your script runs from a trusted place.
+**Method:** The server trusts all subdomains, including over HTTP. XSS on one subdomain provides a trusted origin.
 
 **Steps**
 
@@ -135,7 +140,7 @@ document.location="http://stock.YOUR-LAB-ID.web-security-academy.net/?productId=
 
 5. Copy the API key from the log and submit it.
 
-**In real life** no XSS is needed if someone can intercept the victim's traffic:
+**In practice**, XSS is not required if the attacker can intercept the victim's traffic:
 
 1. The victim makes any plain HTTP request.
 2. The attacker redirects it to `http://trusted-subdomain.vulnerable-website.com`.

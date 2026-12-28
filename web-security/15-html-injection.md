@@ -1,14 +1,19 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # HTML injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | An attacker adds their own content to someone else's web page. |
-| **What can go wrong** | Visitors see fake content, such as a login form that steals passwords. |
-| **Best fix** | Encode output before displaying it. |
+| **Summary** | User input is rendered as HTML, which allows content to be added to the page. |
+| **Impact** | Content spoofing and credential theft through injected forms. |
+| **Typical severity** | Low to Medium |
+| **CWE** | [CWE-80](https://cwe.mitre.org/data/definitions/80.html), [CWE-116](https://cwe.mitre.org/data/definitions/116.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Comments, profile fields, search results, error messages, emails |
+| **Tools** | Burp Suite, browser developer tools |
+| **Remediation** | Encode output for the context in which it is displayed. |
 
-## What it is
+## Description
 
 The app displays user input as HTML without cleaning it, so an attacker can add or change page elements.
 
@@ -21,8 +26,8 @@ The app displays user input as HTML without cleaning it, so an attacker can add 
 - False information shown to users
 - Phishing through fake forms or links
 - Hidden buttons or fake alerts
-- Loss of trust in the brand
-- A first step towards XSS, if scripts can run later
+- Reputational damage
+- Escalation to XSS if scripts can be executed
 
 ## Mitigation
 

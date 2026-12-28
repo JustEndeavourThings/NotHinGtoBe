@@ -2,15 +2,15 @@
 
 # GraphQL tools
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Three tools for reading a GraphQL schema and finding common problems. |
-| **Use it when** | The API has a `/graphql` endpoint |
-| **You need** | Burp Suite and Python 3 |
+| **Purpose** | Three tools for reading a GraphQL schema and finding common problems. |
+| **When to use** | The API has a `/graphql` endpoint |
+| **Requirements** | Burp Suite and Python 3 |
 
-**Go to:** [Which one?](#which-one) · [Step by step](#step-by-step) · [What to look for](#what-to-look-for) · [Tips](#tips) · [Mitigation](#mitigation)
+**On this page:** [Choosing a method](#choosing-a-method) · [Procedure](#procedure) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips) · [Mitigation](#mitigation)
 
-## Which one?
+## Choosing a method
 
 | Tool | Use it to |
 |---|---|
@@ -20,7 +20,7 @@
 
 **Introspection** is a GraphQL feature that describes the whole API. It is useful for developers, and for attackers too.
 
-## Step by step
+## Procedure
 
 ### 1. Is introspection on?
 
@@ -62,7 +62,7 @@ clairvoyance https://api.example.com/graphql -o schema.json
 
 Then load `schema.json` into InQL.
 
-## What to look for
+## Interpreting the results
 
 - Introspection is on in production.
 - Another user's data appears when you change an ID.

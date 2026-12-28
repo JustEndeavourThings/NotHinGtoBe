@@ -1,25 +1,30 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # WebSocket vulnerabilities
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Problems in live, two-way connections such as chat. |
-| **What can go wrong** | Private messages are read, or harmful messages reach other users. |
-| **Best fix** | Protect the handshake against CSRF, and check every message on the server. |
-| **Practice** | 3 labs, step by step |
+| **Summary** | Input validation or handshake weaknesses in WebSocket communication. |
+| **Impact** | Disclosure of messages and delivery of malicious content to other users. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-1385](https://cwe.mitre.org/data/definitions/1385.html), [CWE-79](https://cwe.mitre.org/data/definitions/79.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | Chat and live data features, the WebSocket handshake, message content |
+| **Tools** | Burp Suite (WebSockets history) |
+| **Remediation** | Protect the handshake against CSRF and validate every message on the server. |
+| **Practice** | 3 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A WebSocket keeps a connection open so the browser and server can send messages at any time. It is used for chat and streaming. Burp shows the messages under **Proxy > WebSockets history**.
 
 ## Impact
 
-- Normal web flaws, such as XSS and SQL injection, through messages.
-- Another site opens the connection as the victim and reads private messages.
-- Actions are sent in the victim's name.
+- Common web vulnerabilities, such as XSS and SQL injection, through message content.
+- Disclosure of private messages through a connection opened by another site.
+- Actions performed as the victim.
 
 ## Labs
 
@@ -30,7 +35,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert in the support agent's browser.
 
-**Method:** The browser encodes your text before sending, but the server doesn't check it. Change it on the way.
+**Method:** Input is encoded by the browser only. Changing the message in transit bypasses this control.
 
 **Steps**
 
@@ -49,7 +54,7 @@ Select a lab to open its steps.
 
 **Goal:** Show an alert although the site blocks you.
 
-**Method:** The block uses your IP address, and a header can fake it. Then disguise the payload.
+**Method:** The block is based on the IP address, which a header can override. The payload is then obfuscated.
 
 **Steps**
 
@@ -73,7 +78,7 @@ X-Forwarded-For: 1.1.1.1
 
 **Goal:** Read the victim's chat and log in as them.
 
-**Method:** The handshake relies only on cookies, so your page can open the connection as the victim.
+**Method:** The handshake relies only on cookies, so another site can open the connection as the victim.
 
 **Steps**
 

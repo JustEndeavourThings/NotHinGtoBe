@@ -1,16 +1,21 @@
-[Home](../README.md) / [All topics](README.md) / Design, setup and data protection
+[Home](../README.md) / [Web security](README.md) / Design, setup and data protection
 
 # Security logging and monitoring failures
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | An attack happens and nobody notices. |
-| **What can go wrong** | Attackers stay hidden and can continue for months. |
-| **Best fix** | Log all important security events. |
+| **Summary** | Insufficient logging, monitoring or alerting delays the detection of attacks. |
+| **Impact** | Attacks remain undetected and continue for longer. |
+| **Typical severity** | Low to Medium |
+| **CWE** | [CWE-778](https://cwe.mitre.org/data/definitions/778.html), [CWE-223](https://cwe.mitre.org/data/definitions/223.html), [CWE-532](https://cwe.mitre.org/data/definitions/532.html) |
+| **OWASP Top 10 (2025)** | A09 Security Logging and Alerting Failures |
+| **Where to test** | Failed logins, access denials, administrative actions, sensitive data in logs |
+| **Tools** | Review with the client |
+| **Remediation** | Record security events centrally and alert on suspicious activity. |
 
-**Go to:** [What it is](#what-it-is) · [Why logging matters](#why-logging-matters) · [Common causes](#common-causes) · [What to record](#what-to-record) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Why logging matters](#why-logging-matters) · [Common causes](#common-causes) · [What to record](#what-to-record) · [Impact](#impact) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Weak logging, monitoring or response lets attackers work unseen. Many breaches are found months later.
 

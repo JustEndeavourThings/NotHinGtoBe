@@ -1,30 +1,35 @@
-[Home](../README.md) / [All topics](README.md) / HTTP and caching
+[Home](../README.md) / [Web security](README.md) / HTTP and caching
 
 # Web cache deception
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Your private page is stored where others can read it. |
-| **What can go wrong** | Private pages, such as profiles and account details, are read. |
-| **Best fix** | Send `Cache-Control: no-store, private` with every personal page. |
-| **Practice** | 4 labs, step by step |
+| **Summary** | A cache stores a private response at a URL that the attacker can read. |
+| **Impact** | Disclosure of private pages and account details. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-524](https://cwe.mitre.org/data/definitions/524.html) |
+| **OWASP Top 10 (2025)** | A02 Security Misconfiguration |
+| **Where to test** | Account pages, static file rules, path delimiters, normalization differences |
+| **Tools** | Burp Suite |
+| **Remediation** | Send `Cache-Control: no-store, private` with all personal content. |
+| **Practice** | 4 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Cache rules](#cache-rules) · [Example](#example) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How it works](#how-it-works) · [Cache rules](#cache-rules) · [Example](#example) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-The cache and the server read a URL differently. The attacker tricks the cache into storing a private page as if it were a public file.
+The cache and the server read a URL differently. The attacker causes the cache to store a private page as a public file.
 
 | | Cache poisoning | Cache deception |
 |---|---|---|
-| Goal | Give harmful content to others | Read someone's private content |
+| Goal | Deliver malicious content to other users | Read a user's private content |
 | Method | Store a bad response | Store the victim's own response |
 
 ## Impact
 
-- Private pages, such as profiles and account details, are read.
-- API keys and CSRF tokens leak, which can lead to account takeover.
-- The victim only needs to open one link.
+- Disclosure of private pages, such as profiles and account details.
+- Disclosure of API keys and CSRF tokens, which can lead to account takeover.
+- Low complexity: the victim only has to open one link.
 
 ## How it works
 
@@ -65,7 +70,7 @@ The goal in each lab is to get the API key that belongs to `carlos`. The method 
 
 **Goal:** Get the API key that belongs to `carlos`.
 
-**Method:** The server ignores anything extra after `/my-account`, but the cache sees `.js`.
+**Method:** The server ignores additional path segments after `/my-account`, but the cache stores the URL because it ends in `.js`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -88,7 +93,7 @@ The goal in each lab is to get the API key that belongs to `carlos`. The method 
 
 **Goal:** Get the API key that belongs to `carlos`.
 
-**Method:** The server stops reading at `;`, but the cache reads on to `.js`.
+**Method:** The server treats `;` as a delimiter, but the cache uses the full path ending in `.js`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -111,7 +116,7 @@ The goal in each lab is to get the API key that belongs to `carlos`. The method 
 
 **Goal:** Get the API key that belongs to `carlos`.
 
-**Method:** Everything under `/resources` is cached. The server resolves `..%2f`, but the cache doesn't.
+**Method:** The cache stores everything under `/resources`. The server normalizes `..%2f`, but the cache does not.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -133,7 +138,7 @@ The goal in each lab is to get the API key that belongs to `carlos`. The method 
 
 **Goal:** Get the API key that belongs to `carlos`.
 
-**Method:** The other way round. The server stops at an encoded `#`, while the cache resolves the path to `/resources`.
+**Method:** The server treats an encoded `#` as a delimiter, while the cache normalizes the path to `/resources`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 

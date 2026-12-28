@@ -2,13 +2,13 @@
 
 # Arjun
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Finds hidden parameters that an endpoint accepts. |
-| **Use it when** | You know the endpoint and want to know what else it accepts |
-| **You need** | Python 3 |
+| **Purpose** | Finds hidden parameters that an endpoint accepts. |
+| **When to use** | You know the endpoint and want to know what else it accepts |
+| **Requirements** | Python 3 |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results)
 
 ## Install
 
@@ -16,7 +16,7 @@
 pipx install arjun
 ```
 
-## Step by step
+## Procedure
 
 1. **Test a `GET` endpoint:**
 
@@ -54,7 +54,7 @@ arjun -u https://api.example.com/v1/users -oJ result.json
 | `--ratelimit` | Requests per second |
 | `--stable` | One request at a time, with pauses |
 
-## What to look for
+## Interpreting the results
 
 - Names such as `admin`, `role`, `debug`, `user_id` and `price`.
 - A parameter that changes the reply. It may lead to **mass assignment**.

@@ -2,13 +2,13 @@
 
 # curl and jq
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | curl sends requests from the terminal. jq reads the JSON that comes back. |
-| **Use it when** | Quick checks, scripts and proof for a report |
-| **You need** | A terminal |
+| **Purpose** | curl sends requests from the terminal. jq reads the JSON that comes back. |
+| **When to use** | Quick checks, scripts and proof for a report |
+| **Requirements** | A terminal |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful jq commands](#useful-jq-commands) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful jq commands](#useful-jq-commands) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
@@ -17,7 +17,7 @@
 
 The examples are for Bash. In Windows PowerShell, type `curl.exe` instead of `curl`.
 
-## Step by step
+## Procedure
 
 1. **Read something:**
 
@@ -62,7 +62,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://api.example.com/v1/orders/1
 | Only some items | `jq '.items[] \| select(.role == "admin")'` |
 | All field names | `jq 'keys'` |
 
-## What to look for
+## Interpreting the results
 
 - `200` where you expect `401` or `403`.
 - Hidden fields such as `isAdmin`, `role` or `password_hash`.

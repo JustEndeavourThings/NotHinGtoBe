@@ -1,26 +1,31 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # Directory listing
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | The server shows a list of all files in a folder. |
-| **What can go wrong** | Backups, settings, keys and private documents may be downloaded. |
-| **Best fix** | Turn off directory listing on the web server. |
+| **Summary** | The web server displays the contents of folders without an index file. |
+| **Impact** | Disclosure of backups, configuration files, keys and documents. |
+| **Typical severity** | Low to Medium |
+| **CWE** | [CWE-548](https://cwe.mitre.org/data/definitions/548.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | `/backup/`, `/uploads/`, `/assets/`, `/logs/` and other static folders |
+| **Tools** | Gobuster, ffuf |
+| **Remediation** | Disable directory listing on the web server. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Find it](#find-it) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Identification](#identification) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 If a folder has no index file, such as `index.html`, a badly configured server displays its contents instead of refusing with `403 Forbidden`. Visitors may find backups, settings or other private files.
 
 ## Impact
 
-- Backups, settings, keys and private documents may be downloaded.
-- The file names show an attacker how the site is built.
-- On its own it is often a small finding. What is in the folder decides how serious it is.
+- Disclosure of backups, settings, keys and private documents.
+- Disclosure of the application's structure through file names.
+- Severity depends on the content of the folder and is often low without sensitive files.
 
-## Find it
+## Identification
 
 Search with a Google dork:
 

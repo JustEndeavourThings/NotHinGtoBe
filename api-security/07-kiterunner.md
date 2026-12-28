@@ -2,19 +2,19 @@
 
 # Kiterunner
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Finds hidden API endpoints with paths, methods and values taken from real APIs. |
-| **Use it when** | You want endpoints that are not documented |
-| **You need** | The `kr` program |
+| **Purpose** | Finds hidden API endpoints with paths, methods and values taken from real APIs. |
+| **When to use** | You want endpoints that are not documented |
+| **Requirements** | The `kr` program |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
 Download a ready-made copy from the [releases page](https://github.com/assetnote/kiterunner/releases).
 
-## Step by step
+## Procedure
 
 1. **See the available wordlists:**
 
@@ -53,7 +53,7 @@ kr scan https://api.example.com -A=apiroutes-210228:20000 -x 5 -H "Authorization
 | `--ignore-length` | Hide replies with this length |
 | `--fail-status-codes` | Status codes that count as "not found" |
 
-## What to look for
+## Interpreting the results
 
 - Admin, debug and internal paths.
 - Endpoints that reply `401` or `403`. They exist, so test their permissions.

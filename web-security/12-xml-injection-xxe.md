@@ -1,27 +1,32 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # XML injection and XXE
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A crafted XML message makes the server read files or contact other systems. |
-| **What can go wrong** | Files on the server are read, including passwords and keys. |
-| **Best fix** | Disable external entities in the XML parser. |
-| **Practice** | 9 labs, step by step |
+| **Summary** | An XML parser processes external entities supplied by the attacker. |
+| **Impact** | Disclosure of server files, SSRF and denial of service. |
+| **Typical severity** | High to Critical |
+| **CWE** | [CWE-611](https://cwe.mitre.org/data/definitions/611.html), [CWE-91](https://cwe.mitre.org/data/definitions/91.html) |
+| **OWASP Top 10 (2025)** | A02 Security Misconfiguration |
+| **Where to test** | XML and SOAP requests, SVG and Office uploads, SAML, `Content-Type` changes |
+| **Tools** | Burp Suite, Collaborator |
+| **Remediation** | Disable external entities and DTD processing in the XML parser. |
+| **Practice** | 9 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [XML basics](#xml-basics) · [Labs](#labs) · [More places to look](#more-places-to-look) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [XML basics](#xml-basics) · [Labs](#labs) · [Additional test locations](#additional-test-locations) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 **XML injection** changes the XML an app processes, to alter its behaviour or read data. The best-known form is **XML external entity (XXE) injection**: the attacker's XML tells the parser to load a file or an address.
 
 ## Impact
 
-- Files on the server are read, including passwords and keys.
-- The server contacts internal systems for the attacker (SSRF).
-- Cloud credentials are stolen.
+- Disclosure of server files, including passwords and keys.
+- Requests to internal systems (SSRF).
+- Theft of cloud credentials.
 - Very large or nested XML can crash the service.
-- In rare setups, commands can run.
+- Command execution in rare configurations.
 
 ## XML basics
 
@@ -49,7 +54,7 @@ Most of these labs use the **Check stock** request, which sends this XML:
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** Define an entity that points to the file, then use it where the reply repeats your input.
+**Method:** An external entity refers to a local file, and its content appears where the response reflects the input.
 
 **Steps**
 
@@ -71,7 +76,7 @@ Most of these labs use the **Check stock** request, which sends this XML:
 
 **Goal:** Steal the server's cloud key.
 
-**Method:** Point the entity at the AWS metadata address, which only the server can reach.
+**Method:** The entity points to the AWS metadata address, which is reachable only from the server (SSRF).
 
 **Steps**
 
@@ -97,7 +102,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Prove XXE when nothing is shown.
 
-**Method:** If the server looks up your domain, it processed your entity.
+**Method:** A lookup of the Collaborator domain confirms that the entity was processed.
 
 **Steps**
 
@@ -116,7 +121,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Do the same when normal entities are blocked.
 
-**Method:** A parameter entity (`%`) is used inside the `DOCTYPE`, so you don't touch the product ID.
+**Method:** A parameter entity (`%`) is resolved inside the `DOCTYPE`, so no reflected value is required.
 
 **Steps**
 
@@ -135,7 +140,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Receive the contents of `/etc/hostname`.
 
-**Method:** Your own DTD reads the file and puts it in a URL that the server then visits.
+**Method:** An external DTD reads the file and sends its content to the exploit server in a URL.
 
 **Steps**
 
@@ -165,7 +170,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Read `/etc/passwd` from an error.
 
-**Method:** Ask for a file that doesn't exist and use the secret as its name. The error repeats the name.
+**Method:** The file content is used as the name of a non-existent file, so the error message discloses it.
 
 **Steps**
 
@@ -188,7 +193,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Read `/etc/passwd` when outgoing connections are blocked.
 
-**Method:** Load a DTD that is already on the server and redefine one of its entities with the error trick.
+**Method:** A DTD that already exists on the server is loaded, and one of its entities is redefined to trigger the error.
 
 **Steps**
 
@@ -218,7 +223,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Read `/etc/passwd` when you control only one value.
 
-**Method:** The server puts your value inside its own XML, for example a SOAP message. You can't add a `DOCTYPE`, but XInclude works anywhere.
+**Method:** The input is placed inside a server-side XML document. A `DOCTYPE` cannot be added, but XInclude is processed.
 
 **Steps**
 
@@ -240,7 +245,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 **Goal:** Read the server's host name.
 
-**Method:** An SVG image is XML. The server reads it to create your avatar.
+**Method:** SVG images are XML, and the server parses them when it creates the avatar.
 
 **Steps**
 
@@ -259,7 +264,7 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 </details>
 
-## More places to look
+## Additional test locations
 
 - **Hidden XML:** try `%26entity;` in a normal value. "Entities are not allowed" shows that an XML parser is in use.
 - **Changed content type:** some apps that expect form data also accept XML. Send both and compare:

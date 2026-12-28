@@ -2,13 +2,13 @@
 
 # OWASP ZAP
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | A free scanner that reads the API's documentation and tests every endpoint. |
-| **Use it when** | You have an OpenAPI, SOAP or GraphQL definition |
-| **You need** | Docker, or the ZAP app |
+| **Purpose** | A free scanner that reads the API's documentation and tests every endpoint. |
+| **When to use** | You have an OpenAPI, SOAP or GraphQL definition |
+| **Requirements** | Docker, or the ZAP app |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Useful options](#useful-options) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Useful options](#useful-options) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
@@ -18,7 +18,7 @@ Install [Docker](https://www.docker.com), then download ZAP:
 docker pull ghcr.io/zaproxy/zaproxy:stable
 ```
 
-## Step by step
+## Procedure
 
 1. **Start with a safe scan.** `-S` turns off the active attacks:
 
@@ -56,7 +56,7 @@ docker run -v "$(pwd)":/zap/wrk/:rw -e ZAP_AUTH_HEADER_VALUE="Bearer <TOKEN>" \
 | `-r` | HTML report |
 | `-J` | JSON report |
 
-## What to look for
+## Interpreting the results
 
 - SQL injection and other input problems.
 - Missing security headers and detailed errors.

@@ -1,26 +1,31 @@
-[Home](../README.md) / [All topics](README.md) / Access and login
+[Home](../README.md) / [Web security](README.md) / Access and login
 
 # Business logic vulnerabilities
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Every step works as built, but the rules can be abused. |
-| **What can go wrong** | Goods are bought for less, and limits or payment steps are skipped. |
-| **Best fix** | Never trust values from the browser, such as prices, roles and quantities. |
-| **Practice** | 12 labs, step by step |
+| **Summary** | Legitimate functions can be used in an unintended order or with unintended values. |
+| **Impact** | Financial loss and bypass of limits, payments or approval steps. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-841](https://cwe.mitre.org/data/definitions/841.html), [CWE-1284](https://cwe.mitre.org/data/definitions/1284.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Prices, quantities, coupons, multi-step workflows, role selection |
+| **Tools** | Burp Suite (Repeater) |
+| **Remediation** | Validate prices, quantities, roles and the order of steps on the server. |
+| **Practice** | 12 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs: shopping and payment](#labs-shopping-and-payment) · [Labs: accounts and access](#labs-accounts-and-access) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Labs: shopping and payment](#labs-shopping-and-payment) · [Labs: accounts and access](#labs-accounts-and-access) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-The design does not consider unusual behaviour, so an attacker can use normal features in a harmful way.
+The design does not consider unusual behaviour, so an attacker can misuse legitimate features.
 
 ## Impact
 
-- Goods bought for less, or for nothing.
+- Purchases at a reduced price or without payment.
 - Limits, approvals and payment steps skipped.
 - Access to admin functions or other accounts.
-- Losses that scanners don't notice, because every request looks normal.
+- Losses that automated scanners do not detect, because each request is valid.
 
 ## Labs: shopping and payment
 
@@ -33,7 +38,7 @@ The usual goal is to buy the leather jacket with too little money.
 
 **Goal:** Buy the jacket cheaply.
 
-**Method:** The price is sent by the browser, and the server believes it.
+**Method:** The price is supplied by the client and accepted by the server.
 
 **Steps**
 
@@ -48,7 +53,7 @@ The usual goal is to buy the leather jacket with too little money.
 
 **Goal:** Lower the total with items you don't want.
 
-**Method:** The server accepts a negative number of items.
+**Method:** The server accepts a negative quantity.
 
 **Steps**
 
@@ -64,7 +69,7 @@ The usual goal is to buy the leather jacket with too little money.
 
 **Goal:** Make the total so large that it becomes negative.
 
-**Method:** A whole number has a maximum. Go past it and it starts again from the lowest negative value.
+**Method:** The total exceeds the maximum integer value and wraps around to a negative number (integer overflow).
 
 **Steps**
 
@@ -82,7 +87,7 @@ The usual goal is to buy the leather jacket with too little money.
 
 **Goal:** Use the same discounts again and again.
 
-**Method:** The site only checks whether you used the same coupon *twice in a row*.
+**Method:** The application only prevents the same coupon from being used twice in succession.
 
 **Steps**
 
@@ -98,7 +103,7 @@ The usual goal is to buy the leather jacket with too little money.
 
 **Goal:** Get the jacket without paying.
 
-**Method:** The confirmation page completes the order and never checks that you paid.
+**Method:** The confirmation page completes the order without verifying the payment.
 
 **Steps**
 
@@ -119,7 +124,7 @@ GET /cart/order-confirmation?order-confirmed=true
 
 **Goal:** Create credit from nothing.
 
-**Method:** A gift card costs $10, but a 30% coupon makes it $7. Each round earns $3.
+**Method:** A $10 gift card costs $7 with a 30% coupon, so each cycle generates $3 of credit.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -141,7 +146,7 @@ GET /cart/order-confirmation?order-confirmed=true
 
 **Goal:** Reach the admin panel.
 
-**Method:** Company email addresses get admin rights, and nobody confirms a *changed* address.
+**Method:** Company email addresses receive administrative access, and a changed address is not verified.
 
 **Steps**
 
@@ -157,7 +162,7 @@ GET /cart/order-confirmation?order-confirmed=true
 
 **Goal:** Register an address that looks like a company one.
 
-**Method:** The site cuts long addresses to 255 characters *after* sending the confirmation email.
+**Method:** The address is truncated to 255 characters after the confirmation email has been sent.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -181,7 +186,7 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 **Goal:** Take over the administrator.
 
-**Method:** One form serves users and admins. Leave out the current password and the check is skipped.
+**Method:** One endpoint serves users and administrators. Omitting the current password parameter skips the check.
 
 **Steps**
 
@@ -197,7 +202,7 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 **Goal:** Get the admin role by skipping a question.
 
-**Method:** The site gives you a role after login. If you never choose, the default is administrator.
+**Method:** The role is assigned in a separate step after login. If that step is skipped, the role defaults to administrator.
 
 **Steps**
 
@@ -213,7 +218,7 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 **Goal:** Forge the administrator's login cookie.
 
-**Method:** The site encrypts any text you give it in one cookie and decrypts it for you in another place. The login cookie uses the same key.
+**Method:** One function encrypts user input in a cookie and another decrypts it. The login cookie uses the same key (encryption oracle).
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -236,7 +241,7 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 **Goal:** Register with a company address you don't own.
 
-**Method:** The registration check and the mail server read an encoded address differently.
+**Method:** The registration check and the mail server interpret an encoded address differently.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -255,7 +260,7 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 </details>
 
-### Also in this family
+### Related techniques
 
 These labs are explained step by step on the [Authentication](04-authentication.md) page:
 
@@ -270,7 +275,7 @@ These labs are explained step by step on the [Authentication](04-authentication.
 - Check on every step that the earlier steps were really completed.
 - Write down the assumptions behind each feature, then test what happens when they are false.
 - Use one shared way to read input, such as email addresses, in every part of the system.
-- Ask "how would someone cheat here?" in every design review.
+- Consider how each feature could be misused in every design review.
 
 ---
 

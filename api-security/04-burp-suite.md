@@ -2,19 +2,19 @@
 
 # Burp Suite for APIs
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it does** | Catches the requests between an app and its API, so you can read and change them. |
-| **Use it when** | Every API test |
-| **You need** | Burp Suite. The Community edition is enough to start |
+| **Purpose** | Catches the requests between an app and its API, so you can read and change them. |
+| **When to use** | Every API test |
+| **Requirements** | Burp Suite. The Community edition is enough to start |
 
-**Go to:** [Install](#install) · [Step by step](#step-by-step) · [Find permission problems with Autorize](#find-permission-problems-with-autorize) · [What to look for](#what-to-look-for) · [Tips](#tips)
+**On this page:** [Install](#install) · [Procedure](#procedure) · [Find permission problems with Autorize](#find-permission-problems-with-autorize) · [Interpreting the results](#interpreting-the-results) · [Tips](#tips)
 
 ## Install
 
 Download it from [portswigger.net](https://portswigger.net/burp/communitydownload). Useful free extensions are **Autorize**, **JWT Editor** and **InQL**, under **Extensions > BApp Store**.
 
-## Step by step
+## Procedure
 
 1. Open **Proxy > Open browser** and use the app normally. Click every feature.
 2. Open **Proxy > HTTP history** and filter for `/api`, `/v1` or `/graphql`.
@@ -40,7 +40,7 @@ Download it from [portswigger.net](https://portswigger.net/burp/communitydownloa
 4. Autorize repeats each request with the low-privilege login.
 5. Check every row marked **Bypassed!** by hand. Some are false alarms.
 
-## What to look for
+## Interpreting the results
 
 - The same reply for two different users.
 - Detailed errors with versions or file paths.

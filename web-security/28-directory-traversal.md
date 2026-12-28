@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Files and server
+[Home](../README.md) / [Web security](README.md) / Files and server
 
 # Directory traversal
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | A changed file path makes the server hand over files it should keep private. |
-| **What can go wrong** | Passwords, keys and source code are read. |
-| **Best fix** | Do not build file paths from user input. |
-| **Practice** | 6 labs, step by step |
+| **Summary** | Manipulated file paths give access to files outside the intended folder. |
+| **Impact** | Disclosure of credentials, configuration and source code. |
+| **Typical severity** | High |
+| **CWE** | [CWE-22](https://cwe.mitre.org/data/definitions/22.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | File and image parameters, download functions, archive extraction |
+| **Tools** | Burp Suite, ffuf |
+| **Remediation** | Avoid user input in file paths. Otherwise, resolve the path and confirm that it stays in the intended folder. |
+| **Practice** | 6 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 Directory traversal, also called path traversal, uses sequences such as `../` to leave the intended folder. It can expose:
 
@@ -21,9 +26,9 @@ Directory traversal, also called path traversal, uses sequences such as `../` to
 
 ## Impact
 
-- Passwords, keys and source code are read.
-- The attacker learns enough to plan the next step.
-- If files can also be written, the attacker may take over the server.
+- Disclosure of passwords, keys and source code.
+- Disclosure of technical details that support further attacks.
+- Possible server compromise if files can also be written.
 
 ## How it works
 
@@ -57,7 +62,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** Go up three folders, then down to the file.
+**Method:** A relative path moves three folders up and then to the target file.
 
 **Steps**
 
@@ -74,7 +79,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** `../` is blocked, so give the full address of the file.
+**Method:** `../` is blocked, but absolute paths are accepted.
 
 **Steps**
 
@@ -92,7 +97,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** The filter removes `../` one time. What remains of `....//` is `../`.
+**Method:** The filter removes `../` once and not recursively, so `....//` becomes `../`.
 
 **Steps**
 
@@ -109,7 +114,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** The filter checks first and decodes afterwards. Encode twice, so it sees nothing suspicious.
+**Method:** Validation takes place before decoding, so a double-encoded sequence bypasses it.
 
 **Steps**
 
@@ -127,7 +132,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** Begin with the folder the site expects, then walk out of it.
+**Method:** The application checks only that the path starts with the expected folder.
 
 **Steps**
 
@@ -145,7 +150,7 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 **Goal:** Read `/etc/passwd`.
 
-**Method:** `%00` is a null byte. In older software it ends the text early, so `.png` satisfies the check but is ignored.
+**Method:** In older software, a null byte (`%00`) ends the file name, so the `.png` extension passes validation but is ignored.
 
 **Steps**
 

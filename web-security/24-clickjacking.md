@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # Clickjacking
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | You think you are clicking one thing, but you are clicking something hidden. |
-| **What can go wrong** | Accounts deleted or settings changed by the victim's own click. |
-| **Best fix** | Send `Content-Security-Policy: frame-ancestors 'none'`. |
-| **Practice** | 5 labs, step by step |
+| **Summary** | A transparent frame causes a user to select a control on another site without realizing it. |
+| **Impact** | Unintended actions, such as account deletion or settings changes. |
+| **Typical severity** | Low to Medium |
+| **CWE** | [CWE-1021](https://cwe.mitre.org/data/definitions/1021.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | State-changing pages without `frame-ancestors` or `X-Frame-Options` |
+| **Tools** | Clickbandit |
+| **Remediation** | Send `Content-Security-Policy: frame-ancestors 'none'`. |
+| **Practice** | 5 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs](#labs) · [Clickbandit](#clickbandit) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Labs](#labs) · [Clickbandit](#clickbandit) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 The attacker loads a real site in an invisible frame and places it over a decoy page. The victim clicks "Win a prize" but really presses a button on the hidden site.
 
@@ -19,7 +24,7 @@ The attacker loads a real site in an invisible frame and places it over a decoy 
 
 ## Impact
 
-- Accounts deleted or settings changed by the victim's own click.
+- Deletion of accounts or changes to settings through the victim's own click.
 - Unwanted purchases, likes, follows or permissions.
 - Forms submitted with the attacker's values.
 - It works even when the site uses CSRF tokens, because the real page sends the request.
@@ -33,7 +38,7 @@ Select a lab to open its steps.
 
 **Goal:** Make the victim delete their account.
 
-**Method:** Place the real page, almost invisible, over a decoy.
+**Method:** The target page is loaded in a transparent frame above a decoy.
 
 **Steps**
 
@@ -59,7 +64,7 @@ div { position:absolute; top:535px; left:220px; z-index:1; }
 
 **Goal:** Change the victim's email address with one click.
 
-**Method:** The form accepts a value from the URL, so you fill it in and the victim only clicks **Update email**.
+**Method:** The form accepts a value from the URL, so the victim only has to select **Update email**.
 
 **Steps**
 
@@ -79,7 +84,7 @@ div { position:absolute; top:535px; left:220px; z-index:1; }
 
 **Goal:** Do the same although the page refuses to be framed.
 
-**Method:** The page's script tries to break out of the frame. The `sandbox` attribute stops the script but still allows the form.
+**Method:** The page uses a frame-busting script. The `sandbox` attribute disables the script but still permits forms.
 
 **Steps**
 
@@ -101,7 +106,7 @@ These scripts may check that the page is the top window, make frames visible, bl
 
 **Goal:** Call `print()` with the victim's click.
 
-**Method:** The feedback form has a DOM XSS flaw in the name, and the click submits it.
+**Method:** The feedback form contains DOM XSS in the name field, which is triggered by the click.
 
 **Steps**
 
@@ -121,7 +126,7 @@ These scripts may check that the page is the top window, make frames visible, bl
 
 **Goal:** Delete an account that asks "Are you sure?"
 
-**Method:** Two decoys, one for each click.
+**Method:** Two decoy elements capture the two required clicks.
 
 **Steps**
 

@@ -1,17 +1,22 @@
-[Home](../README.md) / [All topics](README.md) / Access and login
+[Home](../README.md) / [Web security](README.md) / Access and login
 
 # Race conditions
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Two requests arrive together and the system loses count. |
-| **What can go wrong** | Coupons, gift cards or votes used more often than allowed. |
-| **Best fix** | Check and update the value in one database transaction. |
-| **Practice** | 1 lab, step by step |
+| **Summary** | Parallel requests act on the same data before a check or update is complete. |
+| **Impact** | Limits on coupons, balances or votes are exceeded. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-362](https://cwe.mitre.org/data/definitions/362.html), [CWE-367](https://cwe.mitre.org/data/definitions/367.html) |
+| **OWASP Top 10 (2025)** | A06 Insecure Design |
+| **Where to test** | Coupons, balances, votes, one-time codes, file uploads |
+| **Tools** | Burp Suite (parallel requests), Turbo Intruder |
+| **Remediation** | Check and update the value within a single database transaction. |
+| **Practice** | 1 step-by-step lab |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 A site handles several requests at the same moment without proper protection, and they affect the same data.
 
@@ -27,7 +32,7 @@ A site handles several requests at the same moment without proper protection, an
 - Coupons, gift cards or votes used more often than allowed.
 - Accounts overdrawn or stock sold twice.
 - Login limits bypassed.
-- Security checks skipped in the moment before they run.
+- Bypass of security checks during the interval before they run.
 
 ## Labs
 
@@ -38,7 +43,7 @@ Select a lab to open its steps.
 
 **Goal:** Buy the jacket with your small credit.
 
-**Method:** The site checks "coupon already used?" and saves the answer a moment later. Many requests can slip in between.
+**Method:** The coupon is checked before its use is recorded. Parallel requests can complete within this race window.
 
 **Steps**
 

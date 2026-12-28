@@ -1,19 +1,24 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # Cross-site request forgery (CSRF)
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Another website makes your browser do something on a site where you are logged in. |
-| **What can go wrong** | The victim's email address, password or data is changed without their consent. |
-| **Best fix** | Use a CSRF token that is unpredictable, tied to the session and checked on every sensitive request. |
-| **Practice** | 12 labs, step by step |
+| **Summary** | A malicious site causes an authenticated user's browser to submit an unwanted request. |
+| **Impact** | Unauthorized changes to the victim's account or data. |
+| **Typical severity** | Medium to High |
+| **CWE** | [CWE-352](https://cwe.mitre.org/data/definitions/352.html) |
+| **OWASP Top 10 (2025)** | A01 Broken Access Control |
+| **Where to test** | Email and password changes, payments, account linking, cookie-based sessions |
+| **Tools** | Burp Suite (CSRF PoC generator) |
+| **Remediation** | Require an unpredictable CSRF token that is tied to the session. |
+| **Practice** | 12 step-by-step labs |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Labs: no defences](#labs-no-defences) · [How the attack is delivered](#how-the-attack-is-delivered) · [Common defences](#common-defences) · [Labs: bypassing CSRF tokens](#labs-bypassing-csrf-tokens) · [SameSite cookies](#samesite-cookies) · [Labs: bypassing Referer checks](#labs-bypassing-referer-checks) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Labs: no defences](#labs-no-defences) · [How the attack is delivered](#how-the-attack-is-delivered) · [Common defences](#common-defences) · [Labs: bypassing CSRF tokens](#labs-bypassing-csrf-tokens) · [SameSite cookies](#samesite-cookies) · [Labs: bypassing Referer checks](#labs-bypassing-referer-checks) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-The browser adds cookies to requests automatically. In a CSRF attack, a malicious page makes the victim's browser send a request to a site where they are logged in, so the site believes the victim asked for it.
+The browser adds cookies to requests automatically. In a CSRF attack, a malicious page makes the victim's browser send a request to a site where they are logged in, so the site treats it as a legitimate request.
 
 ## Impact
 
@@ -34,7 +39,7 @@ Select a lab to open its steps.
 
 **Goal:** Change the victim's email address.
 
-**Method:** The request contains nothing secret, so any page can send it.
+**Method:** The request contains no unpredictable value, so any site can submit it.
 
 **Steps**
 
@@ -85,7 +90,7 @@ In every lab, the goal is to change the victim's email address.
 
 **Goal:** Change the victim's email address.
 
-**Method:** The token is checked for `POST` but not for `GET`.
+**Method:** The token is validated for `POST` but not for `GET`.
 
 **Steps**
 
@@ -100,7 +105,7 @@ In every lab, the goal is to change the victim's email address.
 
 **Goal:** Change the victim's email address.
 
-**Method:** No token, no check.
+**Method:** The token is validated only when it is present.
 
 **Steps**
 
@@ -115,7 +120,7 @@ In every lab, the goal is to change the victim's email address.
 
 **Goal:** Change the victim's email address.
 
-**Method:** The site accepts any token it has ever issued, including yours.
+**Method:** The token is not tied to the user's session, so the attacker's own token is accepted.
 
 **Steps**
 
@@ -138,7 +143,7 @@ In every lab, the goal is to change the victim's email address.
 
 **Goal:** Change the victim's email address.
 
-**Method:** The token matches a `csrfKey` cookie, but that cookie has nothing to do with the session. If you can plant your cookie, your token works.
+**Method:** The token is tied to a `csrfKey` cookie that is independent of the session and can be set by the attacker.
 
 **Steps**
 
@@ -162,7 +167,7 @@ In every lab, the goal is to change the victim's email address.
 
 **Goal:** Change the victim's email address.
 
-**Method:** The site only checks that the cookie and the form value match. Any made-up word will do. This is called "double submit".
+**Method:** The application only compares the cookie with the form value (double submit), so any matching pair is accepted.
 
 **Steps**
 
@@ -214,7 +219,7 @@ Set-Cookie: trackingId=EXAMPLE; SameSite=None; Secure
 
 **Goal:** Change the victim's email address.
 
-**Method:** `Lax` cookies travel with a `GET` page visit, and the framework lets `_method` turn that into a `POST`.
+**Method:** `Lax` cookies are sent with top-level `GET` requests, and the framework accepts `_method` to override the method.
 
 **Steps**
 
@@ -242,7 +247,7 @@ document.location = "https://YOUR-LAB-ID.web-security-academy.net/my-account/cha
 
 **Goal:** Change the victim's email address.
 
-**Method:** JavaScript on the site itself redirects the user, so the second request counts as same-site and carries the cookies.
+**Method:** A client-side redirect creates a second, same-site request that includes the cookies.
 
 **Steps**
 
@@ -265,7 +270,7 @@ This doesn't work with server-side redirects, because the browser remembers that
 
 **Goal:** Read the victim's chat history and log in as them.
 
-**Method:** A subdomain counts as the same site. XSS there can open the chat's WebSocket with the victim's cookies.
+**Method:** A sibling domain counts as same-site. XSS on that domain can open the WebSocket with the victim's cookies.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -303,7 +308,7 @@ document.location = "https://cms-YOUR-LAB-ID.web-security-academy.net/login?user
 
 **Goal:** Change the victim's email address.
 
-**Method:** When a site sets no SameSite value, Chrome lets a brand-new cookie travel with cross-site `POST` requests for two minutes. So first make the site issue a new cookie.
+**Method:** Without a SameSite attribute, Chrome sends a new cookie with cross-site `POST` requests for two minutes, so the attack first forces a new cookie.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
@@ -339,7 +344,7 @@ The `Referer` header says which page sent the request. The name is a historic mi
 
 **Goal:** Change the victim's email address.
 
-**Method:** Tell the browser to send no `Referer` at all.
+**Method:** The `Referer` header is suppressed, and the application skips the check when it is absent.
 
 **Steps**
 
@@ -358,7 +363,7 @@ The `Referer` header says which page sent the request. The name is a historic mi
 
 **Goal:** Change the victim's email address.
 
-**Method:** The site only looks for its own name **somewhere** in the header, so put it in your address.
+**Method:** The application only checks that its domain appears within the header, so the domain is added to the attacker's URL.
 
 | Weak check | Bypass |
 |---|---|

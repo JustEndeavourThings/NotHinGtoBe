@@ -1,24 +1,29 @@
-[Home](../README.md) / [All topics](README.md) / Injection
+[Home](../README.md) / [Web security](README.md) / Injection
 
 # XPath injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | Like SQL injection, but against data stored in XML. |
-| **What can go wrong** | Someone logs in without a valid password and reads the XML data. |
-| **Best fix** | Use parameterized XPath queries if your library supports them. |
+| **Summary** | User input alters an XPath query that searches XML data. |
+| **Impact** | Authentication bypass and disclosure of XML data. |
+| **Typical severity** | High |
+| **CWE** | [CWE-643](https://cwe.mitre.org/data/definitions/643.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | Login and search functions backed by XML |
+| **Tools** | Burp Suite |
+| **Remediation** | Use parameterized XPath queries and validate input. |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
-XPath is a language for finding items in an XML document. Think of it as SQL for XML trees. If user input goes into an XPath query without checks, an attacker can change the query.
+XPath is a language for finding items in an XML document. It is comparable to SQL for relational databases. If user input goes into an XPath query without checks, an attacker can change the query.
 
 ## Impact
 
-- Login without a valid password.
-- The whole XML document read, piece by piece.
-- XPath has no user permissions, so nothing inside the document is off limits.
+- Authentication without a valid password.
+- Gradual extraction of the complete XML document.
+- Access to the entire document, because XPath has no access control.
 
 ## Example
 

@@ -1,24 +1,29 @@
-[Home](../README.md) / [All topics](README.md) / Browser attacks
+[Home](../README.md) / [Web security](README.md) / Browser attacks
 
 # Dangling markup injection
 
-| At a glance | |
+| Reference | Details |
 |---|---|
-| **What it means** | An unfinished HTML tag swallows part of the page and sends it away. |
-| **What can go wrong** | CSRF tokens are stolen, which allows actions as the victim. |
-| **Best fix** | Encode output, especially `<`, `>` and quotes. |
-| **Practice** | 1 lab, step by step |
+| **Summary** | An unclosed HTML element captures page content and sends it to an external server. |
+| **Impact** | Disclosure of CSRF tokens and other page content. |
+| **Typical severity** | Medium |
+| **CWE** | [CWE-80](https://cwe.mitre.org/data/definitions/80.html), [CWE-116](https://cwe.mitre.org/data/definitions/116.html) |
+| **OWASP Top 10 (2025)** | A05 Injection |
+| **Where to test** | HTML injection points where scripts are blocked by filters or CSP |
+| **Tools** | Burp Suite, exploit server |
+| **Remediation** | Encode output, in particular `<`, `>` and quotes. |
+| **Practice** | 1 step-by-step lab |
 
-**Go to:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [Description](#description) · [Impact](#impact) · [How it works](#how-it-works) · [Labs](#labs) · [Mitigation](#mitigation)
 
-## What it is
+## Description
 
 This technique captures data from a page when full XSS is not possible, for example because of filters or CSP.
 
 ## Impact
 
-- CSRF tokens are stolen, which allows actions as the victim.
-- Private text on the page, such as emails or financial data, leaks.
+- Theft of CSRF tokens, which allows actions as the victim.
+- Disclosure of private page content, such as emails or financial data.
 - It can work even where scripts are blocked.
 
 ## How it works
@@ -44,7 +49,7 @@ Select a lab to open its steps.
 
 **Goal:** Change the victim's email address although no outside scripts or images are allowed.
 
-**Method:** Add a button to the page's own form. When the victim clicks it, the form, including its CSRF token, goes to your server. Your page then uses the token.
+**Method:** An injected button changes the destination of the existing form. When the victim selects it, the CSRF token is sent to the exploit server and used in a second request.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
