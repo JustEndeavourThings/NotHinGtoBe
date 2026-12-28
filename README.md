@@ -11,6 +11,37 @@ Web, API and mobile security notes in simple English.
 
 > For learning and authorized testing only. Test systems you own or have written permission to test.
 
+## About me
+
+I'm **Zeeshan Siddique**, a penetration tester. I work in VAPT (vulnerability assessment and penetration testing): I look for security weaknesses in applications, show what they could lead to, and explain how to fix them.
+
+| | |
+|---|---|
+| **What I test** | Websites, APIs, mobile apps, desktop (thick client) apps and VS Code extensions |
+| **Tools I use often** | Burp Suite, Frida, objection, jadx, apktool, MobSF, SQLMap |
+| **Also learning** | Active Directory, Windows privilege escalation and cloud security |
+
+I made this repository to keep my notes in one place, and to make them easy for others to understand.
+
+## My pentesting journey
+
+| Stage | What I studied or practised |
+|---|---|
+| **1. The basics** | Linux (NDG Linux Essentials) and networking (CCNA) |
+| **2. Security foundations** | CyberOps Associate: how attacks are noticed and handled |
+| **3. Web security** | The OWASP Top 10, with labs from PortSwigger Web Security Academy and TryHackMe |
+| **4. APIs** | The OWASP API Top 10, API labs and a capture the flag (CTF) challenge |
+| **5. Mobile apps** | Android and iOS testing, with practice apps such as InsecureShop, AndroGoat and DVIA-v2 |
+| **6. Networks and Windows** | CPTS topics: Nmap, footprinting, Metasploit, Windows privilege escalation and Active Directory |
+| **7. Cloud** | MCRTA (Multi-Cloud Red Team Analyst) |
+
+What I keep in mind along the way:
+
+- **Understand it first.** Know why an attack works before using a tool.
+- **Check by hand.** A scanner result is only a starting point.
+- **Write it down.** Clear notes save time on the next test.
+- **Always have permission.** Test only what you are allowed to test.
+
 ## Quick links
 
 | You want to | Open |
