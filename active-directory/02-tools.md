@@ -4,6 +4,19 @@
 
 > Purpose of the main Active Directory tools.
 
+**On this page:** [How to choose](#how-to-choose) · [Enumeration](#enumeration) · [Authentication tests](#authentication-tests) · [Audit](#audit)
+
+## How to choose
+
+| Situation | Good first choice |
+|---|---|
+| Linux test machine, no account | Responder, Kerbrute, enum4linux-ng |
+| Linux test machine with an account | NetExec, BloodHound.py, Impacket |
+| Windows host in the domain | PowerView, SharpHound, Rubeus |
+| No tools may be copied | `net`, `dsquery`, WMI. See [Built-in tools](11-built-in-tools.md) |
+
+Learn what each tool sends to the network. Collecting all BloodHound data, for example, contacts every computer in the domain.
+
 ## Enumeration
 
 | Tool | Use |
@@ -38,4 +51,4 @@
 
 ---
 
-Previous: [Active Directory basics](01-ad-basics.md) | Next: [Initial enumeration](03-initial-enumeration.md)
+Previous: [Active Directory basics](01-ad-basics.md) | Next: [Red team basics](03-red-team-basics.md)
