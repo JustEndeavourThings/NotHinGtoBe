@@ -6,7 +6,7 @@
 
 This time the server is innocent. The page's own JavaScript picks up something from the URL and drops it in a dangerous place. We just have to follow the trail from start to finish.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How to test](#how-to-test) · [Labs: common sinks](#labs-common-sinks) · [Labs: third-party libraries](#labs-third-party-libraries) · [Labs: reflected and stored DOM XSS](#labs-reflected-and-stored-dom-xss) · [Labs: web messages](#labs-web-messages) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How to test](#how-to-test) · [Labs: common sinks](#labs-common-sinks) · [Labs: third-party libraries](#labs-third-party-libraries) · [Labs: reflected and stored DOM XSS](#labs-reflected-and-stored-dom-xss) · [Labs: web messages](#labs-web-messages) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (11)</b></summary>
@@ -25,7 +25,7 @@ This time the server is innocent. The page's own JavaScript picks up something f
 
 </details>
 
-## What it is
+## So, what is it?
 
 The DOM is the browser's live model of a page, which JavaScript can read and change.
 
@@ -34,7 +34,9 @@ The DOM is the browser's live model of a page, which JavaScript can read and cha
 
 DOM XSS happens when input travels from a source to a sink without being made safe.
 
-## Impact
+## Impact: why should you care?
+
+Quiet attacks are the hard ones to notice:
 
 - The same as for other XSS: stolen data, actions as the victim and account takeover.
 - The payload may never reach the server, for example after `#` in a URL, so logs and firewalls can miss it.
@@ -64,13 +66,15 @@ This extension comes with Burp's built-in browser. It helps find DOM XSS, includ
 
 ## Labs: common sinks
 
+Open your browser's developer tools. They're your torch in here.
+
 ### Lab: document.write with location.search
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** Your search word is written inside an image tag. Close the tag and add your own.
+**The method:** Your search word is written inside an image tag. Close the tag and add your own.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Search for a random word and inspect the page. It is inside an `img src` attribute.
 2. Search for:
@@ -81,11 +85,11 @@ This extension comes with Burp's built-in browser. It helps find DOM XSS, includ
 
 ### Lab: document.write inside a select element
 
-**Goal:** Show an alert from the stock checker.
+**Your goal:** Show an alert from the stock checker.
 
-**Method:** The page reads `storeId` from the URL and writes it into a drop-down list. Close the list first.
+**The method:** The page reads `storeId` from the URL and writes it into a drop-down list. Close the list first.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open a product and add `&storeId=abcd` to the URL. The word appears in the list.
 2. Change it to:
@@ -96,11 +100,11 @@ product?productId=1&storeId=abcd</select><img src=1 onerror=alert(1)>
 
 ### Lab: innerHTML with location.search
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** `innerHTML` does not run `script` tags or `svg onload`, but a broken image still works.
+**The method:** `innerHTML` does not run `script` tags or `svg onload`, but a broken image still works.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Search for:
 
@@ -114,15 +118,15 @@ product?productId=1&storeId=abcd</select><img src=1 onerror=alert(1)>
 
 ### Lab: jQuery link address
 
-**Goal:** Make the **Back** link show the page's cookie.
+**Your goal:** Make the **Back** link show the page's cookie.
 
-**Method:** The page takes the link address from the URL:
+**The method:** The page takes the link address from the URL:
 
 ```javascript
 $('#backLink').attr("href", (new URLSearchParams(window.location.search)).get('returnPath'));
 ```
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open the feedback page and find `returnPath` in the URL.
 2. Change it to `returnPath=javascript:alert(document.cookie)`.
@@ -130,9 +134,9 @@ $('#backLink').attr("href", (new URLSearchParams(window.location.search)).get('r
 
 ### Lab: jQuery hashchange event
 
-**Goal:** Call `print()` in the victim's browser.
+**Your goal:** Call `print()` in the victim's browser.
 
-**Method:** The page looks for a blog post named after `#`. Old jQuery versions create HTML from that text.
+**The method:** The page looks for a blog post named after `#`. Old jQuery versions create HTML from that text.
 
 ```javascript
 $(window).on('hashchange', function(){
@@ -141,7 +145,7 @@ $(window).on('hashchange', function(){
 });
 ```
 
-**Steps**
+**Let's do it, step by step**
 
 1. In the console, run `window.location.hash.slice(1)` to see the value it reads.
 2. Put this on the exploit server. It changes the hash without any help from the victim:
@@ -154,11 +158,11 @@ $(window).on('hashchange', function(){
 
 ### Lab: AngularJS expression
 
-**Goal:** Show an alert although angle brackets are encoded.
+**Your goal:** Show an alert although angle brackets are encoded.
 
-**Method:** When a page uses `ng-app`, AngularJS runs code inside `{{ }}`.
+**The method:** When a page uses `ng-app`, AngularJS runs code inside `{{ }}`.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Search the page source for `ng-app`. Other hints are `ng-controller`, `ng-model`, `ng-repeat`, `ng-bind` and `ng-if`.
 2. Search for:
@@ -171,11 +175,11 @@ $(window).on('hashchange', function(){
 
 ### Lab: Reflected DOM XSS
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** The server returns your word in JSON, and the page passes it to `eval()`. Quotes are escaped, but backslashes are not.
+**The method:** The server returns your word in JSON, and the page passes it to `eval()`. Quotes are escaped, but backslashes are not.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Search for a word and find it in the JSON response.
 2. Open `searchResults.js` and find `eval()`.
@@ -195,11 +199,11 @@ Your backslash cancels the site's one, so the quote closes the string. `}` ends 
 
 ### Lab: Stored DOM XSS
 
-**Goal:** Show an alert from a comment.
+**Your goal:** Show an alert from a comment.
 
-**Method:** The site encodes angle brackets with `replace()`, which changes only the first match. Give it a spare pair to use up.
+**The method:** The site encodes angle brackets with `replace()`, which changes only the first match. Give it a spare pair to use up.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Post this comment:
 
@@ -215,11 +219,11 @@ Pages can talk to each other with `postMessage`. Trouble starts when a page beli
 
 ### Lab: Message placed into the page
 
-**Goal:** Call `print()`.
+**Your goal:** Call `print()`.
 
-**Method:** The page inserts the message as HTML and never checks who sent it.
+**The method:** The page inserts the message as HTML and never checks who sent it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Find `addEventListener('message'` in the home page's source.
 2. Put this on the exploit server and deliver it:
@@ -230,9 +234,9 @@ Pages can talk to each other with `postMessage`. Trouble starts when a page beli
 
 ### Lab: Message used as a URL
 
-**Goal:** Call `print()`.
+**Your goal:** Call `print()`.
 
-**Method:** The page opens the address in the message if `http:` appears **anywhere** in it. We hide it in a comment at the end.
+**The method:** The page opens the address in the message if `http:` appears **anywhere** in it. We hide it in a comment at the end.
 
 ```javascript
 window.addEventListener('message', function(e) {
@@ -243,7 +247,7 @@ window.addEventListener('message', function(e) {
 }, false);
 ```
 
-**Steps**
+**Let's do it, step by step**
 
 1. Put this on the exploit server and deliver it:
 
@@ -253,9 +257,9 @@ window.addEventListener('message', function(e) {
 
 ### Lab: Message read with JSON.parse
 
-**Goal:** Call `print()`.
+**Your goal:** Call `print()`.
 
-**Method:** The page reads JSON. For the type `load-channel` it uses your address in an iframe:
+**The method:** The page reads JSON. For the type `load-channel` it uses your address in an iframe:
 
 ```javascript
 case "load-channel":
@@ -263,7 +267,7 @@ case "load-channel":
   break;
 ```
 
-**Steps**
+**Let's do it, step by step**
 
 1. Put this on the exploit server and deliver it:
 
@@ -271,10 +275,16 @@ case "load-channel":
 <iframe src=https://YOUR-LAB-ID.web-security-academy.net/ onload='this.contentWindow.postMessage("{\"type\":\"load-channel\",\"url\":\"javascript:print()\"}","*")'></iframe>
 ```
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+The cure is the same family of habits:
 
 Use the same steps as for [XSS](19-cross-site-scripting.md). For web messages, also check the sender's origin.
 
 ---
+
+### Before you go
+
+From source to sink, you followed the whole trail. Now let's meet the bouncer who should have stopped you.
 
 Previous: [Cross-site scripting (XSS)](19-cross-site-scripting.md) | Next: [Content Security Policy (CSP)](21-content-security-policy.md)

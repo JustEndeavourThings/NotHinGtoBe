@@ -6,7 +6,7 @@
 
 Your browser tells the server, "I'm looking for example.com." Some servers simply believe whatever name they hear and repeat it. So we introduce ourselves with a false one.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [What to try](#what-to-try) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [What to try](#what-to-try) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (7)</b></summary>
@@ -21,13 +21,15 @@ Your browser tells the server, "I'm looking for example.com." Some servers simpl
 
 </details>
 
-## What it is
+## So, what is it?
 
 The `Host` header tells a server which website the browser wants. Problems start when the app trusts it without checking.
 
 Some proxies choose the destination from this header, so a change may send the request elsewhere. Burp keeps the target and the header separate, which makes testing possible.
 
-## Impact
+## Impact: why should you care?
+
+One small lie, and many doors:
 
 1. Web cache poisoning
 2. Password reset poisoning
@@ -82,13 +84,15 @@ Proxies use extra headers to pass on the original host. Try these:
 
 ## Labs
 
+We start with a password reset email that goes to the wrong person.
+
 ### Lab: Basic password reset poisoning
 
-**Goal:** Log in as `carlos`.
+**Your goal:** Log in as `carlos`.
 
-**Method:** The reset email builds its link from the `Host` header, so the token goes to the server you name.
+**The method:** The reset email builds its link from the `Host` header, so the token goes to the server you name.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send `POST /forgot-password` to Repeater.
 2. Change `Host` to your exploit server and the username to `carlos`.
@@ -100,11 +104,11 @@ If `Host` is protected, try `X-Forwarded-Host`, as on the [Authentication](04-au
 
 ### Lab: Password reset poisoning with dangling markup
 
-**Goal:** Log in as `carlos`.
+**Your goal:** Log in as `carlos`.
 
-**Method:** The email contains the new password. An unfinished link swallows it and sends it to you.
+**The method:** The email contains the new password. An unfinished link swallows it and sends it to you.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add a port to the `Host` header, such as `:80`. The site accepts any text there.
 2. View the raw email. Your text appears inside a link.
@@ -119,11 +123,11 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 ### Lab: Web cache poisoning via an ambiguous request
 
-**Goal:** Show the cookie of everyone who opens the home page.
+**Your goal:** Show the cookie of everyone who opens the home page.
 
-**Method:** The cache reads the first `Host` header, but the page uses the second one for a script address.
+**The method:** The cache reads the first `Host` header, but the page uses the second one for a script address.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add `?cb=123` to the request, so you don't affect others while testing.
 2. Add a second `Host` header. Its value appears in the address of `/resources/js/tracking.js`.
@@ -133,11 +137,11 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 ### Lab: Host header authentication bypass
 
-**Goal:** Delete `carlos`.
+**Your goal:** Delete `carlos`.
 
-**Method:** The admin panel is only for "local" users, and the server decides that from the header.
+**The method:** The admin panel is only for "local" users, and the server decides that from the header.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/admin`. It says that only local users have access.
 2. Change `Host` to `localhost`. The panel opens.
@@ -145,11 +149,11 @@ Host: YOUR-LAB-ID.web-security-academy.net:'<a href="//YOUR-EXPLOIT-SERVER.explo
 
 ### Lab: Routing-based SSRF
 
-**Goal:** Reach an internal admin panel and delete `carlos`.
+**Your goal:** Reach an internal admin panel and delete `carlos`.
 
-**Method:** A front-end server sends the request to whichever address `Host` contains.
+**The method:** A front-end server sends the request to whichever address `Host` contains.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Put your Collaborator address in `Host`. A request arrives, so the server follows it.
 2. In Intruder, turn off **Update Host header to match target**.
@@ -163,11 +167,11 @@ GET /admin/delete?csrf=YOUR-TOKEN&username=carlos
 
 ### Lab: SSRF through flawed request parsing
 
-**Goal:** The same as in the previous lab.
+**Your goal:** The same as in the previous lab.
 
-**Method:** `Host` is checked, but not when the request line contains the full address.
+**The method:** `Host` is checked, but not when the request line contains the full address.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Write the request line with the full lab address:
 
@@ -181,11 +185,11 @@ Host: YOUR-COLLABORATOR
 
 ### Lab: Connection state attack
 
-**Goal:** Reach the admin panel at `192.168.0.1` and delete `carlos`.
+**Your goal:** Reach the admin panel at `192.168.0.1` and delete `carlos`.
 
-**Method:** The server checks only the first request on a connection and trusts the rest.
+**The method:** The server checks only the first request on a connection and trusts the rest.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Make two tabs: a normal `GET /` request, and `GET /admin` with `Host: 192.168.0.1`.
 2. Put them in a group and set `Connection: keep-alive`.
@@ -193,7 +197,9 @@ Host: YOUR-COLLABORATOR
 4. The second reply is the admin panel. Copy the CSRF token.
 5. Change the second request to a `POST` to `/admin/delete` with the token and `username=carlos`. Send the group again.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Teach the server its own name, so nobody else has to tell it:
 
 - Set the site's own domain in the configuration instead of reading it from the header.
 - If you must read it, compare it with a list of allowed domains.
@@ -202,5 +208,9 @@ Host: YOUR-COLLABORATOR
 - Don't host internal sites on the same server as public ones.
 
 ---
+
+### Before you go
+
+You've introduced yourself as somebody else seven times. Take a breath, because the next page is the hardest one here.
 
 Previous: [Buffer overflow](34-buffer-overflow.md) | Next: [HTTP request smuggling](36-request-smuggling.md)

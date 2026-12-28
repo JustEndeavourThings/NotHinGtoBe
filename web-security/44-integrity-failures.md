@@ -6,13 +6,15 @@
 
 A parcel arrives with the tape already cut. Do you eat the chocolates inside? Software does it every day when it installs updates without checking the seal.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
-## What it is
+## So, what is it?
 
 Software or infrastructure assumes that updates, code or data are genuine without verifying them. This is A08 in the OWASP Top 10 (2021).
 
-## Impact
+## Impact: why should you care?
+
+One bad parcel can travel far:
 
 - Harmful code runs inside trusted software.
 - One tampered update can reach thousands of organizations.
@@ -35,7 +37,9 @@ Software or infrastructure assumes that updates, code or data are genuine withou
 | event-stream (npm, 2018) | Malicious package | Cryptocurrency wallets targeted |
 | NotPetya (2017) | Hijacked software update | About $10 billion in damage |
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Check the seal, every time:
 
 - Verify digital signatures on software, updates and dependencies.
 - Use trusted sources and review packages before using them.
@@ -49,5 +53,9 @@ Software or infrastructure assumes that updates, code or data are genuine withou
 - Use a WAF as extra protection while the system runs.
 
 ---
+
+### Before you go
+
+Think about it the next time something says "update now". Last thing for the defenders: the cameras.
 
 Previous: [Vulnerable and outdated components](43-outdated-components.md) | Next: [Security logging and monitoring failures](45-logging-and-monitoring.md)

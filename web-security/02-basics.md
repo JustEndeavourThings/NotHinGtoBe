@@ -30,4 +30,8 @@ Every subject has its own secret language. Let's crack this one together before 
 
 ---
 
+### Before you go
+
+See? Not so scary. Now you speak enough of the language to open your first door.
+
 Previous: [OWASP Top 10 at a glance](01-owasp-top-10.md) | Next: [Broken access control](03-broken-access-control.md)

@@ -6,7 +6,7 @@
 
 Behind every app there's a kitchen, and the API is the hatch where orders go in and food comes out. The menu lists five dishes. Let's ask politely for something that isn't on the menu.
 
-**On this page:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
+**On this page:** [What is an API?](#what-is-an-api) · [Impact: why should you care?](#impact-why-should-you-care) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (3)</b></summary>
@@ -23,7 +23,9 @@ An application programming interface (API) lets software systems communicate and
 
 **Example:** you search a travel site for flights from India to London. The site asks many airlines, such as Air India and Qatar Airways, and shows all the answers in one place. It talks to the airlines through APIs.
 
-## Impact
+## Impact: why should you care?
+
+The hatch is small, but look what fits through it:
 
 - Other users' data is read or changed by changing an ID.
 - Normal users call admin functions.
@@ -77,13 +79,15 @@ A Java service usually works like this:
 
 ## Labs
 
+Read the menu first. The documentation is often your best friend.
+
 ### Lab: Use the documentation
 
-**Goal:** Delete `carlos`.
+**Your goal:** Delete `carlos`.
 
-**Method:** The API's own manual is public.
+**The method:** The API's own manual is public.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in, change your email address and find `PATCH /api/user/wiener` in Burp.
 2. Shorten the path step by step: `/api/user`, then `/api`.
@@ -92,11 +96,11 @@ A Java service usually works like this:
 
 ### Lab: Find and use an unused endpoint
 
-**Goal:** Buy the jacket for nothing.
+**Your goal:** Buy the jacket for nothing.
 
-**Method:** The page only reads the price, but the same address also accepts changes.
+**The method:** The page only reads the price, but the same address also accepts changes.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open the jacket and find `GET /api/products/1/price`.
 2. In Repeater, change the method to `OPTIONS`. `GET` and `PATCH` are allowed.
@@ -111,11 +115,11 @@ A Java service usually works like this:
 
 ### Lab: Mass assignment
 
-**Goal:** Buy the jacket with no credit.
+**Your goal:** Buy the jacket with no credit.
 
-**Method:** The server copies every field you send, even ones that the form never shows.
+**The method:** The server copies every field you send, even ones that the form never shows.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add the jacket to the cart and compare `GET /api/checkout` with `POST /api/checkout`. The `GET` reply has an extra field, `chosen_discount`.
 2. Add it to the `POST` request:
@@ -188,7 +192,9 @@ Content-Type: application/json
 2. The reply contains a path under `static/uploads/`, so the server fetched the address.
 3. Open that path. It contains demonstration secrets, including database settings and a JWT secret.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Check every order, even the ones that look normal:
 
 - Check on the server, for every request, that this user may use this object and this function.
 - Accept only the fields you expect, and return only the fields that are needed.
@@ -199,5 +205,9 @@ Content-Type: application/json
 - Limit which addresses the server may fetch.
 
 ---
+
+### Before you go
+
+You've seen the kitchen, and you've reached the last big topic. Only the drawer is left.
 
 Previous: [Information disclosure](46-information-disclosure.md) | Next: [Tools and reminders](48-tools-and-reminders.md)

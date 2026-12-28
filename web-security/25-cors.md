@@ -6,7 +6,7 @@
 
 Browsers keep websites in separate rooms so they can't read each other's letters. CORS is the polite way to open a door between two rooms. Some sites open it for everybody, and that's where we walk in.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Quick test list](#quick-test-list) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Quick test list](#quick-test-list) · [Labs](#labs) · [Internal sites without login](#internal-sites-without-login) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (3)</b></summary>
@@ -17,7 +17,7 @@ Browsers keep websites in separate rooms so they can't read each other's letters
 
 </details>
 
-## What it is
+## So, what is it?
 
 - The **same-origin policy** lets a site send requests to another site but normally stops it from reading the reply.
 - **CORS** relaxes this rule in a controlled way, using response headers.
@@ -31,7 +31,9 @@ CORS does not protect against [CSRF](23-csrf.md).
 | `Access-Control-Allow-Origin` | The site allowed to read the reply |
 | `Access-Control-Allow-Credentials: true` | Cookies may be included |
 
-## Impact
+## Impact: why should you care?
+
+An open door between two rooms can mean:
 
 - A malicious site reads the victim's private data, such as API keys.
 - Stolen tokens can lead to account takeover.
@@ -48,13 +50,15 @@ Change the `Origin` header to each of these and check whether the reply allows i
 
 ## Labs
 
+Three labs, three doors that were left open.
+
 In each lab, the goal is to get the administrator's API key.
 
 ### Lab: Basic origin reflection
 
-**Goal:** Get the administrator's API key.
+**Your goal:** Get the administrator's API key.
 
-**Method:** The server copies any `Origin` into its reply, so every site is "trusted":
+**The method:** The server copies any `Origin` into its reply, so every site is "trusted":
 
 ```http
 HTTP/1.1 200 OK
@@ -62,7 +66,7 @@ Access-Control-Allow-Origin: https://malicious-website.com
 Access-Control-Allow-Credentials: true
 ```
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and send the `/accountDetails` request to Repeater.
 2. Add an `Origin` header with any domain. The reply allows it.
@@ -85,13 +89,13 @@ function reqListener() {
 
 ### Lab: Trusted null origin
 
-**Goal:** Get the administrator's API key.
+**Your goal:** Get the administrator's API key.
 
-**Method:** The site allows `Origin: null`. A sandboxed iframe sends exactly that value.
+**The method:** The site allows `Origin: null`. A sandboxed iframe sends exactly that value.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. In Repeater, add `Origin: null` to `/accountDetails`. The reply allows it.
 2. Put this on the exploit server and deliver it:
@@ -113,11 +117,11 @@ function reqListener() {
 
 ### Lab: Trusted insecure protocols
 
-**Goal:** Get the administrator's API key.
+**Your goal:** Get the administrator's API key.
 
-**Method:** The site trusts all its subdomains, even over plain HTTP. One of them has XSS, so your script runs from a trusted place.
+**The method:** The site trusts all its subdomains, even over plain HTTP. One of them has XSS, so your script runs from a trusted place.
 
-**Steps**
+**Let's do it, step by step**
 
 1. In Repeater, test `Origin: http://stock.YOUR-LAB-ID.web-security-academy.net`. The reply allows it.
 2. Click **Check stock**. It opens that HTTP subdomain.
@@ -156,7 +160,9 @@ Access-Control-Allow-Origin: *
 
 An employee who visits a malicious site can become a bridge into the internal network.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Decide who gets a key, and check it every time:
 
 - **Allow only trusted sites.** Never copy the `Origin` header without checking it.
 - **Do not allow `null`.**
@@ -164,5 +170,9 @@ An employee who visits a malicious site can become a bridge into the internal ne
 - **Protect the server too.** CORS only guides browsers, so keep authentication and session checks in place.
 
 ---
+
+### Before you go
+
+If someone tells you "CORS protects us from CSRF", you can now explain why it doesn't. Next, a rumour in the family.
 
 Previous: [Clickjacking](24-clickjacking.md) | Next: [Prototype pollution](26-prototype-pollution.md)

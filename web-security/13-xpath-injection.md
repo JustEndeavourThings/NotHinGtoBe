@@ -6,13 +6,15 @@
 
 If you enjoyed SQL injection, meet its quieter cousin. Same trick, different filing cabinet. This one keeps its records in XML.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
-## What it is
+## So, what is it?
 
 XPath is a language for finding items in an XML document. Think of it as SQL for XML trees. If user input goes into an XPath query without checks, an attacker can change the query.
 
-## Impact
+## Impact: why should you care?
+
+No users, no permissions, no locked drawers:
 
 - Login without a valid password.
 - The whole XML document read, piece by piece.
@@ -60,7 +62,9 @@ The login query:
 '] | //user/*[contains(text(),'admin')]
 ```
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+You already know most of this from SQL injection:
 
 - Use parameterized XPath queries if your library supports them.
 - Otherwise, allow only expected characters, such as letters and digits, and reject quotes.
@@ -68,5 +72,9 @@ The login query:
 - Show users general error messages.
 
 ---
+
+### Before you go
+
+Short and sweet. Next, let's open the company's address book.
 
 Previous: [XML injection and XXE](12-xml-injection-xxe.md) | Next: [LDAP injection](14-ldap-injection.md)

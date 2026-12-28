@@ -6,7 +6,7 @@
 
 You can't get into the staff-only room. But the waiter can, and the waiter will fetch anything you ask for. In this story, the server is the waiter.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Example: an SMS feature](#example-an-sms-feature) · [Useful tool](#useful-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Example: an SMS feature](#example-an-sms-feature) · [Useful tool](#useful-tool) · [Labs](#labs) · [Labs: blind SSRF](#labs-blind-ssrf) · [TryHackMe lab](#tryhackme-lab) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (7)</b></summary>
@@ -21,11 +21,13 @@ You can't get into the staff-only room. But the waiter can, and the waiter will 
 
 </details>
 
-## What it is
+## So, what is it?
 
 The attacker controls an address that the server connects to. The server may then reach internal systems that are not open to the internet, or send sensitive data to an outside system. It works because internal systems often trust each other.
 
-## Impact
+## Impact: why should you care?
+
+What could that waiter bring back?
 
 - Internal admin pages and services are reached.
 - Cloud credentials are read from the metadata address.
@@ -47,15 +49,17 @@ If an attacker changes `server` to their own address, the web server sends them 
 
 ## Labs
 
+Your order goes in the stock check. Let's see what comes out of the kitchen.
+
 In labs 1 to 5, open a product, click **Check stock** and send the request to Repeater. The goal is to delete `carlos`.
 
 ### Lab: Basic SSRF against the server itself
 
-**Goal:** Delete `carlos` through the internal admin panel.
+**Your goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The server trusts requests that come from itself.
+**The method:** The server trusts requests that come from itself.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Change `stockApi` to `http://localhost/admin`. The admin page appears.
 2. Read the delete link in the HTML.
@@ -67,11 +71,11 @@ stockApi=http://localhost/admin/delete?username=carlos
 
 ### Lab: SSRF against another internal system
 
-**Goal:** Delete `carlos` through the internal admin panel.
+**Your goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The admin panel is somewhere in the internal network. Let Intruder look for it.
+**The method:** The admin panel is somewhere in the internal network. Let Intruder look for it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send the request to Intruder with `stockApi=http://192.168.0.1:8080/admin`.
 2. Mark the last number of the address and test 1 to 254.
@@ -80,11 +84,11 @@ stockApi=http://localhost/admin/delete?username=carlos
 
 ### Lab: Blacklist filter
 
-**Goal:** Delete `carlos` through the internal admin panel.
+**Your goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The words `localhost`, `127.0.0.1` and `admin` are blocked. Write them differently.
+**The method:** The words `localhost`, `127.0.0.1` and `admin` are blocked. Write them differently.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Use the short form `http://127.1/`. It works.
 2. Encode the `a` of `admin` twice:
@@ -108,13 +112,13 @@ stockApi=http://127.1/%2561dmin/delete?username=carlos
 
 ### Lab: Whitelist filter
 
-**Goal:** Delete `carlos` through the internal admin panel.
+**Your goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** Only `stock.weliketoshop.net` is allowed. The checker and the fetcher read this address differently, because of `@` and a twice-encoded `#`.
+**The method:** Only `stock.weliketoshop.net` is allowed. The checker and the fetcher read this address differently, because of `@` and a twice-encoded `#`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. `http://username@stock.weliketoshop.net/` is accepted, so a name before `@` is allowed.
 2. Adding `#` after the name is refused. Encode it twice as `%2523`. The odd error suggests that the server tried to connect to "username".
@@ -126,11 +130,11 @@ stockApi=http://localhost:80%2523@stock.weliketoshop.net/admin/delete?username=c
 
 ### Lab: Through an open redirect
 
-**Goal:** Delete `carlos` through the internal admin panel.
+**Your goal:** Delete `carlos` through the internal admin panel.
 
-**Method:** The filter allows only the shop's own site, but that site has a page that redirects anywhere.
+**The method:** The filter allows only the shop's own site, but that site has a page that redirects anywhere.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Click **Next product**. The `path` value is used for a redirect.
 2. Send:
@@ -145,11 +149,11 @@ The server sends the request but doesn't show you the reply.
 
 ### Lab: Out-of-band detection
 
-**Goal:** Make the server contact you.
+**Your goal:** Make the server contact you.
 
-**Method:** Analytics software visits the address in the `Referer` header.
+**The method:** Analytics software visits the address in the `Referer` header.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send a product page request to Repeater.
 2. Put your Collaborator address in the `Referer` header and send it.
@@ -157,13 +161,13 @@ The server sends the request but doesn't show you the reply.
 
 ### Lab: Shellshock
 
-**Goal:** Learn the name of the user on an internal server.
+**Your goal:** Learn the name of the user on an internal server.
 
-**Method:** Shellshock is an old Bash bug: text that looks like a function makes Bash run what follows it. The analytics software passes your `User-Agent` to the internal server.
+**The method:** Shellshock is an old Bash bug: text that looks like a function makes Bash run what follows it. The analytics software passes your `User-Agent` to the internal server.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send a product page request to Intruder.
 2. Set the `User-Agent` to:
@@ -194,7 +198,9 @@ http://hrms.thm/?url=localhost/url
 http://hrms.thm/url.php?id=192.168.2.10/bigImage.jpg
 ```
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Time to give the waiter some rules:
 
 1. Validate the input and allow only known destinations.
 2. Block unnecessary outgoing connections with a firewall.
@@ -202,5 +208,9 @@ http://hrms.thm/url.php?id=192.168.2.10/bigImage.jpg
 4. Test regularly.
 
 ---
+
+### Before you go
+
+You reached rooms that you can't even see from outside. Next, let's pack a suspicious suitcase.
 
 Previous: [Directory listing](31-directory-listing.md) | Next: [Insecure deserialization](33-insecure-deserialization.md)

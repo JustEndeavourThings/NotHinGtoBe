@@ -6,7 +6,7 @@
 
 "We don't use SQL, so we're safe!" Famous last words. The database speaks a different language, but it can still be tricked. Let's talk to it.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Syntax injection](#syntax-injection) · [Operator injection](#operator-injection) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (3)</b></summary>
@@ -17,11 +17,13 @@
 
 </details>
 
-## What it is
+## So, what is it?
 
 User input changes a query in a NoSQL database. There are two types.
 
-## Impact
+## Impact: why should you care?
+
+Different database, same headache:
 
 - Login bypass.
 - Private data read or changed.
@@ -59,13 +61,15 @@ You add a database operator to the query.
 
 ## Labs
 
+Three labs, and each one builds on the last, so go in order.
+
 ### Lab: Detecting NoSQL injection
 
-**Goal:** Show products that are not released yet.
+**Your goal:** Show products that are not released yet.
 
-**Method:** Break the query with a quote, then make its condition always true.
+**The method:** Break the query with a quote, then make its condition always true.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Click a category and send the request to Repeater.
 2. Add `'`. An error suggests that the input reaches the query.
@@ -85,11 +89,11 @@ Gifts'||1||'
 
 ### Lab: Operator injection to bypass a login
 
-**Goal:** Log in as the administrator.
+**Your goal:** Log in as the administrator.
 
-**Method:** Instead of a password, send a rule: "anything that isn't empty".
+**The method:** Instead of a password, send a rule: "anything that isn't empty".
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and send `POST /login` to Repeater. The body is JSON.
 2. Change the username to `{"$ne":""}`. You are still logged in, so operators work.
@@ -103,11 +107,11 @@ Gifts'||1||'
 
 ### Lab: Extracting data
 
-**Goal:** Find the administrator's password.
+**Your goal:** Find the administrator's password.
 
-**Method:** The user lookup runs JavaScript, so you can ask it questions about the password.
+**The method:** The user lookup runs JavaScript, so you can ask it questions about the password.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and find `GET /user/lookup?user=wiener`. Send it to Repeater.
 2. Find the length. Change the number until the user details disappear:
@@ -125,7 +129,9 @@ administrator' && this.password[0]=='a' || 'a'=='b
 4. Use **Cluster bomb** with positions 0 to 7 and letters a to z.
 5. The longer replies show the right letters. Put them in order and log in.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Here's how to keep the conversation polite:
 
 - Accept only the expected type. A password must be text, never an object.
 - Use the database library's safe query functions instead of joining text.
@@ -134,5 +140,9 @@ administrator' && this.password[0]=='a' || 'a'=='b
 - Give the database account the least access it needs.
 
 ---
+
+### Before you go
+
+Now you know why "we don't use SQL" isn't an answer. Ready to speak to the operating system itself?
 
 Previous: [SQLMap and SQL injection commands](09-sqlmap-and-sqli.md) | Next: [OS command injection](11-os-command-injection.md)

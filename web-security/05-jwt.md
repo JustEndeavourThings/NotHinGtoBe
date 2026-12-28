@@ -6,7 +6,7 @@
 
 Think of a JWT as a festival wristband. It says who you are, and a special seal proves it's real. But what if the guard never looks at the seal? Let's make some wristbands.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (8)</b></summary>
@@ -22,7 +22,7 @@ Think of a JWT as a festival wristband. It says who you are, and a special seal 
 
 </details>
 
-## What it is
+## So, what is it?
 
 A JSON Web Token (JWT) carries signed data between systems. The server does not have to store the session, because the data is in the token.
 
@@ -32,7 +32,9 @@ header.payload.signature
 
 If the server handles tokens badly, an attacker can become another user or an administrator.
 
-## Impact
+## Impact: why should you care?
+
+If you can write your own wristband, you decide who you are:
 
 - Become any user, including an administrator.
 - Raise your own permissions.
@@ -82,15 +84,17 @@ An RSA public key contains `n` and `e`. The private key also has `d`, `p`, `q`, 
 
 ## Labs
 
+Open Burp and get the JWT Editor ready. We'll start with a guard who doesn't look at all.
+
 You need the **JWT Editor** extension in Burp. In every lab, the goal is to open `/admin` and delete `carlos`.
 
 ### Lab: The signature is not checked
 
-**Goal:** Become `administrator`.
+**Your goal:** Become `administrator`.
 
-**Method:** The developer decodes the token but never verifies it.
+**The method:** The developer decodes the token but never verifies it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and send `GET /my-account` to Repeater.
 2. Change the path to `/admin`. It is refused.
@@ -100,11 +104,11 @@ You need the **JWT Editor** extension in Burp. In every lab, the goal is to open
 
 ### Lab: No signature needed
 
-**Goal:** Become `administrator` with an unsigned token.
+**Your goal:** Become `administrator` with an unsigned token.
 
-**Method:** The server accepts `alg: none`, which means "no seal needed".
+**The method:** The server accepts `alg: none`, which means "no seal needed".
 
-**Steps**
+**Let's do it, step by step**
 
 1. In Repeater, change the path to `/admin` and `sub` to `administrator`.
 2. Change `alg` in the header to `none`.
@@ -113,11 +117,11 @@ You need the **JWT Editor** extension in Burp. In every lab, the goal is to open
 
 ### Lab: Weak signing key
 
-**Goal:** Find the secret and sign your own token.
+**Your goal:** Find the secret and sign your own token.
 
-**Method:** The secret is a common word, so a wordlist finds it.
+**The method:** The secret is a common word, so a wordlist finds it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Check that the header says `HS256`.
 2. Crack the secret:
@@ -133,11 +137,11 @@ hashcat -a 0 -m 16500 <jwt> <wordlist>
 
 ### Lab: jwk header injection
 
-**Goal:** Make the server trust your key.
+**Your goal:** Make the server trust your key.
 
-**Method:** The server uses whichever public key is inside the token itself.
+**The method:** The server uses whichever public key is inside the token itself.
 
-**Steps**
+**Let's do it, step by step**
 
 1. In **JWT Editor**, create a new RSA key.
 2. In Repeater, change `sub` to `administrator`.
@@ -155,11 +159,11 @@ You create a key pair
 
 ### Lab: jku header injection
 
-**Goal:** Make the server download your key.
+**Your goal:** Make the server download your key.
 
-**Method:** `jku` says "fetch the keys from this address", and `kid` says which one to use.
+**The method:** `jku` says "fetch the keys from this address", and `kid` says which one to use.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Create an RSA key and choose **Copy Public Key as JWK**.
 2. On the exploit server, set the body to `{"keys": [ PASTE-KEY-HERE ]}` and store it.
@@ -170,11 +174,11 @@ You create a key pair
 
 ### Lab: kid header path traversal
 
-**Goal:** Choose a key whose content you already know.
+**Your goal:** Choose a key whose content you already know.
 
-**Method:** `kid` is used as a file path, and `/dev/null` is always empty.
+**The method:** `kid` is used as a file path, and `/dev/null` is always empty.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Create a symmetric key and replace `k` with `AA==`, a single null byte.
 2. In the token header, set `kid` to:
@@ -188,11 +192,11 @@ You create a key pair
 
 ### Lab: Algorithm confusion
 
-**Goal:** Use the server's public key as a secret.
+**Your goal:** Use the server's public key as a secret.
 
-**Method:** The server expects RS256 but also accepts HS256. It then uses its **public** key as the shared secret, and everyone can read that key.
+**The method:** The server expects RS256 but also accepts HS256. It then uses its **public** key as the shared secret, and everyone can read that key.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/jwks.json` and copy the key object.
 2. In **JWT Editor**, create an RSA key from it and choose **Copy Public Key as PEM**.
@@ -204,13 +208,13 @@ You create a key pair
 
 ### Lab: Algorithm confusion with no exposed key
 
-**Goal:** Do the same when the public key is not published.
+**Your goal:** Do the same when the public key is not published.
 
-**Method:** Two tokens signed with the same RSA key are enough to calculate the public key.
+**The method:** Two tokens signed with the same RSA key are enough to calculate the public key.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in, copy your token, log out, log in again and copy the second one.
 2. Calculate possible keys:
@@ -223,7 +227,9 @@ docker run --rm -it portswigger/sig2n <token1> <token2>
 4. The one that returns 200 belongs to the right key. Copy its Base64 X.509 key.
 5. Create a symmetric key with that value in `k`, then continue as in the previous lab from step 5.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+How do we wake that guard up?
 
 - Use an up-to-date JWT library and make sure developers understand it.
 - Always verify the signature.
@@ -232,5 +238,9 @@ docker run --rm -it portswigger/sig2n <token1> <token2>
 - Protect `kid` against path traversal and SQL injection.
 
 ---
+
+### Before you go
+
+Next time you see `eyJ` in a request, you'll smile. Shall we go shopping with minus one jacket?
 
 Previous: [Authentication vulnerabilities](04-authentication.md) | Next: [Business logic vulnerabilities](06-business-logic.md)

@@ -6,7 +6,7 @@
 
 No fancy payloads here. We just use the shop exactly as it was built, only a little too creatively. What happens if you buy minus one jacket? Let's find out.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Labs: shopping and payment](#labs-shopping-and-payment) · [Labs: accounts and access](#labs-accounts-and-access) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Labs: shopping and payment](#labs-shopping-and-payment) · [Labs: accounts and access](#labs-accounts-and-access) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (12)</b></summary>
@@ -26,11 +26,13 @@ No fancy payloads here. We just use the shop exactly as it was built, only a lit
 
 </details>
 
-## What it is
+## So, what is it?
 
 The design does not consider unusual behaviour, so an attacker can use normal features in a harmful way.
 
-## Impact
+## Impact: why should you care?
+
+It sounds funny until it's your shop:
 
 - Goods bought for less, or for nothing.
 - Limits, approvals and payment steps skipped.
@@ -39,15 +41,17 @@ The design does not consider unusual behaviour, so an attacker can use normal fe
 
 ## Labs: shopping and payment
 
+Forget payloads. For these labs you only need a naughty imagination.
+
 The usual goal is to buy the leather jacket with too little money.
 
 ### Lab: Trusting the browser
 
-**Goal:** Buy the jacket cheaply.
+**Your goal:** Buy the jacket cheaply.
 
-**Method:** The price is sent by the browser, and the server believes it.
+**The method:** The price is sent by the browser, and the server believes it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add the jacket to the cart and send `POST /cart` to Repeater.
 2. Change `price` to a small number, such as `1`.
@@ -55,11 +59,11 @@ The usual goal is to buy the leather jacket with too little money.
 
 ### Lab: Negative quantity
 
-**Goal:** Lower the total with items you don't want.
+**Your goal:** Lower the total with items you don't want.
 
-**Method:** The server accepts a negative number of items.
+**The method:** The server accepts a negative number of items.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add the jacket to the cart.
 2. Add a cheap item, intercept the request and set `quantity` to a negative number.
@@ -68,11 +72,11 @@ The usual goal is to buy the leather jacket with too little money.
 
 ### Lab: Number overflow
 
-**Goal:** Make the total so large that it becomes negative.
+**Your goal:** Make the total so large that it becomes negative.
 
-**Method:** A whole number has a maximum. Go past it and it starts again from the lowest negative value.
+**The method:** A whole number has a maximum. Go past it and it starts again from the lowest negative value.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send `POST /cart` for the jacket to Intruder with `quantity=99`.
 2. Use null payloads, continue indefinitely, with 1 request at a time.
@@ -83,11 +87,11 @@ The usual goal is to buy the leather jacket with too little money.
 
 ### Lab: Reusing coupons
 
-**Goal:** Use the same discounts again and again.
+**Your goal:** Use the same discounts again and again.
 
-**Method:** The site only checks whether you used the same coupon *twice in a row*.
+**The method:** The site only checks whether you used the same coupon *twice in a row*.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Copy the new customer code from the top of the page.
 2. Sign up for the newsletter at the bottom to get a second code.
@@ -96,11 +100,11 @@ The usual goal is to buy the leather jacket with too little money.
 
 ### Lab: Skipping the payment step
 
-**Goal:** Get the jacket without paying.
+**Your goal:** Get the jacket without paying.
 
-**Method:** The confirmation page completes the order and never checks that you paid.
+**The method:** The confirmation page completes the order and never checks that you paid.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Buy something cheap and note this request:
 
@@ -114,13 +118,13 @@ GET /cart/order-confirmation?order-confirmed=true
 
 ### Lab: Infinite money
 
-**Goal:** Create credit from nothing.
+**Your goal:** Create credit from nothing.
 
-**Method:** A gift card costs $10, but a 30% coupon makes it $7. Each round earns $3.
+**The method:** A gift card costs $10, but a 30% coupon makes it $7. Each round earns $3.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Sign up for the newsletter to get the `SIGNUP30` coupon.
 2. Buy a gift card with it, then redeem the card on **My account**. You gain $3.
@@ -133,11 +137,11 @@ GET /cart/order-confirmation?order-confirmed=true
 
 ### Lab: Inconsistent security controls
 
-**Goal:** Reach the admin panel.
+**Your goal:** Reach the admin panel.
 
-**Method:** Company email addresses get admin rights, and nobody confirms a *changed* address.
+**The method:** Company email addresses get admin rights, and nobody confirms a *changed* address.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/admin`. It says only `DontWannaCry` users have access.
 2. Register with the lab's email address and confirm it.
@@ -146,13 +150,13 @@ GET /cart/order-confirmation?order-confirmed=true
 
 ### Lab: Inconsistent handling of exceptional input
 
-**Goal:** Register an address that looks like a company one.
+**Your goal:** Register an address that looks like a company one.
 
-**Method:** The site cuts long addresses to 255 characters *after* sending the confirmation email.
+**The method:** The site cuts long addresses to 255 characters *after* sending the confirmation email.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Register with a very long address and see that your account page shows only 255 characters.
 2. Build an address in which the `m` of `@dontwannacry.com` is character number 255:
@@ -167,11 +171,11 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 ### Lab: Weak isolation on a dual-use endpoint
 
-**Goal:** Take over the administrator.
+**Your goal:** Take over the administrator.
 
-**Method:** One form serves users and admins. Leave out the current password and the check is skipped.
+**The method:** One form serves users and admins. Leave out the current password and the check is skipped.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Change your own password and send the request to Repeater.
 2. Remove the `current-password` parameter completely. It still works.
@@ -180,11 +184,11 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 ### Lab: Flawed state machine
 
-**Goal:** Get the admin role by skipping a question.
+**Your goal:** Get the admin role by skipping a question.
 
-**Method:** The site gives you a role after login. If you never choose, the default is administrator.
+**The method:** The site gives you a role after login. If you never choose, the default is administrator.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Turn on intercept and log in.
 2. Forward `POST /login`, then **drop** the next request, `GET /role-selector`.
@@ -193,13 +197,13 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 ### Lab: Encryption oracle
 
-**Goal:** Forge the administrator's login cookie.
+**Your goal:** Forge the administrator's login cookie.
 
-**Method:** The site encrypts any text you give it in one cookie and decrypts it for you in another place. The login cookie uses the same key.
+**The method:** The site encrypts any text you give it in one cookie and decrypts it for you in another place. The login cookie uses the same key.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in with **Stay logged in**.
 2. Post a comment with an invalid email address. The error text is stored, encrypted, in the `notification` cookie.
@@ -213,13 +217,13 @@ VERY-LONG-TEXT@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 ### Lab: Email parsing differences
 
-**Goal:** Register with a company address you don't own.
+**Your goal:** Register with a company address you don't own.
 
-**Method:** The registration check and the mail server read an encoded address differently.
+**The method:** The registration check and the mail server read an encoded address differently.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Try a normal address. Only `ginandjuice.shop` is allowed.
 2. Test encoded addresses. UTF-8 is blocked, but UTF-7 isn't.
@@ -240,7 +244,9 @@ These labs are explained step by step on the [Authentication](04-authentication.
 - Simple 2FA bypass
 - Broken 2FA logic
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+So how do you protect rules that nobody wrote down? Write them down:
 
 - Never trust values from the browser, such as prices, roles and quantities.
 - Set sensible limits, including a minimum of one item.
@@ -250,5 +256,9 @@ These labs are explained step by step on the [Authentication](04-authentication.
 - Ask "how would someone cheat here?" in every design review.
 
 ---
+
+### Before you go
+
+Did you notice that every request looked normal? That's why people beat scanners here. Next, let's be fast.
 
 Previous: [JWT attacks](05-jwt.md) | Next: [Race conditions](07-race-conditions.md)

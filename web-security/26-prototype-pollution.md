@@ -6,7 +6,7 @@
 
 Every JavaScript object has a family. Whisper something to the great-grandparent, and the whole family believes it. Whisper "isAdmin is true", and suddenly everyone is an admin.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Key terms](#key-terms) · [Pollution sources](#pollution-sources) · [Pollution sinks](#pollution-sinks) · [Pollution gadgets](#pollution-gadgets) · [Labs: in the browser](#labs-in-the-browser) · [Labs: on the server](#labs-on-the-server) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Key terms](#key-terms) · [Pollution sources](#pollution-sources) · [Pollution sinks](#pollution-sinks) · [Pollution gadgets](#pollution-gadgets) · [Labs: in the browser](#labs-in-the-browser) · [Labs: on the server](#labs-on-the-server) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (9)</b></summary>
@@ -23,11 +23,13 @@ Every JavaScript object has a family. Whisper something to the great-grandparent
 
 </details>
 
-## What it is
+## So, what is it?
 
 JavaScript objects inherit properties from a shared prototype. If an attacker can add a property to it, other objects receive that property too.
 
-## Impact
+## Impact: why should you care?
+
+A rumour spreads quickly in this family:
 
 - **In the browser:** usually DOM XSS, with everything that follows from it.
 - **On the server:** admin rights, changed behaviour, denial of service or code execution.
@@ -85,17 +87,19 @@ A gadget is existing code that reads a property nobody set. If you set it on the
 
 ## Labs: in the browser
 
+We start in the browser, then take the same idea to the server.
+
 **DOM Invader**, in Burp's browser, can find sources and gadgets for you. Turn on its prototype pollution option.
 
 ### Lab: DOM XSS via prototype pollution
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** A script loads a file from `config.transport_url`, which is never set. We set it on the prototype.
+**The method:** A script loads a file from `config.transport_url`, which is never set. We set it on the prototype.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/?__proto__[foo]=bar`. In the console, `Object.prototype` now contains `foo`.
 2. Read `searchLogger.js` and find `transport_url`.
@@ -107,13 +111,13 @@ A gadget is existing code that reads a property nobody set. If you set it on the
 
 ### Lab: Alternative pollution vector
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** The brackets don't work here, but a dot does. The gadget is `sequence`, which goes into `eval()`.
+**The method:** The brackets don't work here, but a dot does. The gadget is `sequence`, which goes into `eval()`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/?__proto__.foo=bar` and check `Object.prototype`.
 2. Find `manager.sequence` in the script. The code adds `1` to it, which would break your payload.
@@ -125,13 +129,13 @@ A gadget is existing code that reads a property nobody set. If you set it on the
 
 ### Lab: Flawed sanitization
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** The site removes `__proto__`, but only once. Hide one inside another.
+**The method:** The site removes `__proto__`, but only once. Hide one inside another.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. See that the normal payload is removed.
 2. Open:
@@ -142,13 +146,13 @@ A gadget is existing code that reads a property nobody set. If you set it on the
 
 ### Lab: Pollution via browser APIs
 
-**Goal:** Show an alert.
+**Your goal:** Show an alert.
 
-**Method:** The developer protected `transport_url` with `Object.defineProperty()` but forgot its `value`. The browser looks for it on the prototype.
+**The method:** The developer protected `transport_url` with `Object.defineProperty()` but forgot its `value`. The browser looks for it on the prototype.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Find `Object.defineProperty` in `searchLoggerConfigurable.js`. No `value` is given.
 2. Open:
@@ -159,13 +163,13 @@ A gadget is existing code that reads a property nobody set. If you set it on the
 
 ### Lab: Pollution in third-party libraries
 
-**Goal:** Show the victim's cookie.
+**Your goal:** Show the victim's cookie.
 
-**Method:** The gadget is hidden in a library, so let DOM Invader find it. It is `hitCallback`.
+**The method:** The gadget is hidden in a library, so let DOM Invader find it. It is `hitCallback`.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Turn on prototype pollution in DOM Invader and reload the page. It finds a source in the URL hash.
 2. Click **Scan for gadgets**, then **Exploit** to confirm.
@@ -183,13 +187,13 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 ### Lab: Privilege escalation
 
-**Goal:** Become an admin and delete `carlos`.
+**Your goal:** Become an admin and delete `carlos`.
 
-**Method:** The reply shows `isAdmin: false`. Set it for everybody through the prototype.
+**The method:** The reply shows `isAdmin: false`. Set it for everybody through the prototype.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Update your address and send the request to Repeater.
 2. Add this to the JSON:
@@ -205,13 +209,13 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 ### Lab: Detecting pollution when nothing is reflected
 
-**Goal:** Prove the pollution without damaging the site.
+**Your goal:** Prove the pollution without damaging the site.
 
-**Method:** Change something harmless, such as the status code used for errors.
+**The method:** Change something harmless, such as the status code used for errors.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send broken JSON, for example with a missing comma. Note the error's `status`.
 2. Repair it and add:
@@ -226,13 +230,13 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 ### Lab: Bypassing flawed input filters
 
-**Goal:** Become an admin and delete `carlos`.
+**Your goal:** Become an admin and delete `carlos`.
 
-**Method:** `__proto__` is filtered, but `constructor.prototype` leads to the same place.
+**The method:** `__proto__` is filtered, but `constructor.prototype` leads to the same place.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Confirm that the `__proto__` version changes nothing.
 2. Add this instead:
@@ -249,13 +253,13 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 ### Lab: Remote code execution
 
-**Goal:** Delete `/home/carlos/morale.txt`.
+**Your goal:** Delete `/home/carlos/morale.txt`.
 
-**Method:** The admin's maintenance jobs start new Node processes. `execArgv` adds options to them, including code to run.
+**The method:** The admin's maintenance jobs start new Node processes. `execArgv` adds options to them, including code to run.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. In the address request, add:
 
@@ -269,7 +273,9 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 
 2. Open the admin panel and click **Run maintenance jobs**.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+How do you stop a rumour? Don't let strangers near the grandparents:
 
 - Block the keys `__proto__`, `constructor` and `prototype` when merging objects. A list of allowed keys is even better.
 - Create objects without a prototype: `Object.create(null)`.
@@ -278,5 +284,9 @@ These labs use the address form on **My account**, which sends JSON. If you brea
 - Keep libraries updated.
 
 ---
+
+### Before you go
+
+Strange topic, isn't it? If it finally makes sense, you've done well. Next, let's listen in on a phone call.
 
 Previous: [Cross-origin resource sharing (CORS)](25-cors.md) | Next: [WebSocket vulnerabilities](27-websockets.md)

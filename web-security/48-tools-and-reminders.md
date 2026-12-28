@@ -35,4 +35,8 @@ Remove-NetFirewallRule -DisplayName "Allow ICMPv4"
 
 ---
 
+### Before you go
+
+That's it. You've reached the end! Thank you for reading. Pick a lab you skipped and try it today.
+
 Previous: [APIs: basics and testing](47-apis.md)

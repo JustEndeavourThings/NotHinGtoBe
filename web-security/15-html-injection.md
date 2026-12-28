@@ -6,14 +6,16 @@
 
 You leave a comment, and instead of words it becomes a login box on someone else's page. No script needed. It looks completely real, and that's the problem.
 
-## What it is
+## So, what is it?
 
 The app displays user input as HTML without cleaning it, so an attacker can add or change page elements.
 
 - **Stored:** the content is saved and shown to later visitors.
 - **Reflected:** the content comes back only in the response to a crafted link.
 
-## Impact
+## Impact: why should you care?
+
+Would you notice a fake login box on a site you trust? Most of us wouldn't:
 
 - Changed or defaced pages
 - False information shown to users
@@ -22,7 +24,9 @@ The app displays user input as HTML without cleaning it, so an attacker can add 
 - Loss of trust in the brand
 - A first step towards XSS, if scripts can run later
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Treat every visitor's text as text, and nothing else:
 
 - Encode output before displaying it.
 - Validate input against allowed values.
@@ -33,5 +37,9 @@ The app displays user input as HTML without cleaning it, so an attacker can add 
 - Test regularly.
 
 ---
+
+### Before you go
+
+Keep this one in mind when we reach XSS. First, let's make a server do maths.
 
 Previous: [LDAP injection](14-ldap-injection.md) | Next: [Server-side template injection (SSTI)](16-ssti.md)

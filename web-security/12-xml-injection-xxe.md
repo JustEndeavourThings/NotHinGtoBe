@@ -6,7 +6,7 @@
 
 XML has an old party trick: "before you read this letter, go and fetch that file and paste it here." Many servers still do it, for anyone who asks. You can guess what we're going to ask for.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [XML basics](#xml-basics) · [Labs](#labs) · [More places to look](#more-places-to-look) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [XML basics](#xml-basics) · [Labs](#labs) · [More places to look](#more-places-to-look) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (9)</b></summary>
@@ -23,11 +23,13 @@ XML has an old party trick: "before you read this letter, go and fetch that file
 
 </details>
 
-## What it is
+## So, what is it?
 
 **XML injection** changes the XML an app processes, to alter its behaviour or read data. The best-known form is **XML external entity (XXE) injection**: the attacker's XML tells the parser to load a file or an address.
 
-## Impact
+## Impact: why should you care?
+
+That little party trick can cost a lot:
 
 - Files on the server are read, including passwords and keys.
 - The server contacts internal systems for the attacker (SSRF).
@@ -47,6 +49,8 @@ XML has an old party trick: "before you read this letter, go and fetch that file
 
 ## Labs
 
+Take the first lab slowly. Once it makes sense, the rest are variations.
+
 Most of these labs use the **Check stock** request, which sends this XML:
 
 ```xml
@@ -56,11 +60,11 @@ Most of these labs use the **Check stock** request, which sends this XML:
 
 ### Lab: Read files
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** Define an entity that points to the file, then use it where the reply repeats your input.
+**The method:** Define an entity that points to the file, then use it where the reply repeats your input.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Click **Check stock** and send the request to Repeater.
 2. Add a `DOCTYPE` line and replace the product number with `&xxe;`:
@@ -75,11 +79,11 @@ Most of these labs use the **Check stock** request, which sends this XML:
 
 ### Lab: Reach internal systems (SSRF)
 
-**Goal:** Steal the server's cloud key.
+**Your goal:** Steal the server's cloud key.
 
-**Method:** Point the entity at the AWS metadata address, which only the server can reach.
+**The method:** Point the entity at the AWS metadata address, which only the server can reach.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add this line and use `&xxe;` as the product ID:
 
@@ -98,11 +102,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: Blind XXE with an external server
 
-**Goal:** Prove XXE when nothing is shown.
+**Your goal:** Prove XXE when nothing is shown.
 
-**Method:** If the server looks up your domain, it processed your entity.
+**The method:** If the server looks up your domain, it processed your entity.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add this line and use `&xxe;` as the product ID:
 
@@ -114,11 +118,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: Blind XXE with parameter entities
 
-**Goal:** Do the same when normal entities are blocked.
+**Your goal:** Do the same when normal entities are blocked.
 
-**Method:** A parameter entity (`%`) is used inside the `DOCTYPE`, so you don't touch the product ID.
+**The method:** A parameter entity (`%`) is used inside the `DOCTYPE`, so you don't touch the product ID.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add this line and leave the rest unchanged:
 
@@ -130,11 +134,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: Send data to your server
 
-**Goal:** Receive the contents of `/etc/hostname`.
+**Your goal:** Receive the contents of `/etc/hostname`.
 
-**Method:** Your own DTD reads the file and puts it in a URL that the server then visits.
+**The method:** Your own DTD reads the file and puts it in a URL that the server then visits.
 
-**Steps**
+**Let's do it, step by step**
 
 1. On the exploit server, host this DTD:
 
@@ -157,11 +161,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: Read data through an error message
 
-**Goal:** Read `/etc/passwd` from an error.
+**Your goal:** Read `/etc/passwd` from an error.
 
-**Method:** Ask for a file that doesn't exist and use the secret as its name. The error repeats the name.
+**The method:** Ask for a file that doesn't exist and use the secret as its name. The error repeats the name.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Host this DTD:
 
@@ -177,11 +181,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: Reuse a DTD already on the server
 
-**Goal:** Read `/etc/passwd` when outgoing connections are blocked.
+**Your goal:** Read `/etc/passwd` when outgoing connections are blocked.
 
-**Method:** Load a DTD that is already on the server and redefine one of its entities with the error trick.
+**The method:** Load a DTD that is already on the server and redefine one of its entities with the error trick.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Add this to the stock check:
 
@@ -204,11 +208,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: XInclude
 
-**Goal:** Read `/etc/passwd` when you control only one value.
+**Your goal:** Read `/etc/passwd` when you control only one value.
 
-**Method:** The server puts your value inside its own XML, for example a SOAP message. You can't add a `DOCTYPE`, but XInclude works anywhere.
+**The method:** The server puts your value inside its own XML, for example a SOAP message. You can't add a `DOCTYPE`, but XInclude works anywhere.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send the **Check stock** request to Repeater. The body is not XML.
 2. Replace the product ID with this, URL-encoded:
@@ -223,11 +227,11 @@ http://169.254.169.254/latest/meta-data/iam/security-credentials/admin
 
 ### Lab: XXE through an image upload
 
-**Goal:** Read the server's host name.
+**Your goal:** Read the server's host name.
 
-**Method:** An SVG image is XML. The server reads it to create your avatar.
+**The method:** An SVG image is XML. The server reads it to create your avatar.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Save this as `image.svg`:
 
@@ -269,7 +273,9 @@ Content-Length: 52
 <!ENTITY xxe SYSTEM "expect://id">
 ```
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+The fix is refreshingly simple:
 
 - Disable external entities in the XML parser.
 - Disable DTDs (`DOCTYPE`) completely if they are not needed.
@@ -280,5 +286,9 @@ Content-Length: 52
 - Keep XML libraries updated.
 
 ---
+
+### Before you go
+
+Entities inside entities inside entities. If your head is spinning, that's normal. The next page is much shorter.
 
 Previous: [OS command injection](11-os-command-injection.md) | Next: [XPath injection](13-xpath-injection.md)

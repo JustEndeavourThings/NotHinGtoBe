@@ -31,4 +31,8 @@ This is the 2025 edition. Older pages in these notes may use the 2021 numbering.
 
 ---
 
+### Before you go
+
+That's the whole map. Don't worry if half of it sounded strange. Next we'll make the strange words friendly.
+
 Next: [Basics and key terms](02-basics.md)

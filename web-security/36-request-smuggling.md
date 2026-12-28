@@ -6,7 +6,7 @@
 
 Two people read the same letter, but they can't agree on where it ends. So the last line of your letter becomes the first line of someone else's. This is the hardest topic here, so go slowly and read each request twice.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Before you start](#before-you-start) · [Labs: find the flaw](#labs-find-the-flaw) · [Labs: use the flaw](#labs-use-the-flaw) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [Before you start](#before-you-start) · [Labs: find the flaw](#labs-find-the-flaw) · [Labs: use the flaw](#labs-use-the-flaw) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (12)</b></summary>
@@ -26,7 +26,7 @@ Two people read the same letter, but they can't agree on where it ends. So the l
 
 </details>
 
-## What it is
+## So, what is it?
 
 Many sites have a front-end server that passes requests to a back-end server. If they measure the length of a request differently, part of one request can become the start of the next.
 
@@ -38,7 +38,9 @@ Many sites have a front-end server that passes requests to a back-end server. If
 
 > Smuggling can affect other users. Do not test it on a live site without clear permission.
 
-## Impact
+## Impact: why should you care?
+
+When two servers disagree, everybody behind you can pay for it:
 
 - Front-end security rules are bypassed.
 - Other users' requests are captured, including their cookies.
@@ -54,13 +56,15 @@ Many sites have a front-end server that passes requests to a back-end server. If
 
 ## Labs: find the flaw
 
+Be patient with yourself. Send every request twice, and count the empty lines.
+
 ### Lab: Basic CL.TE
 
-**Goal:** Make the back end see the method `GPOST`.
+**Your goal:** Make the back end see the method `GPOST`.
 
-**Method:** The front end counts 6 bytes and passes on everything. The back end stops at `0` and keeps the `G` for the next request.
+**The method:** The front end counts 6 bytes and passes on everything. The back end stops at `0` and keeps the `G` for the next request.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send this twice:
 
@@ -81,11 +85,11 @@ G
 
 ### Lab: Basic TE.CL
 
-**Goal:** Make the back end see `GPOST`.
+**Your goal:** Make the back end see `GPOST`.
 
-**Method:** The front end reads the chunks. The back end reads only 4 bytes, so the rest becomes the next request.
+**The method:** The front end reads the chunks. The back end reads only 4 bytes, so the rest becomes the next request.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Turn off **Update Content-Length**.
 2. Send this twice, including the two empty lines at the end:
@@ -109,11 +113,11 @@ x=1
 
 ### Lab: Disguised TE header
 
-**Goal:** Make the back end see `GPOST`.
+**Your goal:** Make the back end see `GPOST`.
 
-**Method:** Both servers understand chunks, but a strange second header confuses one of them.
+**The method:** Both servers understand chunks, but a strange second header confuses one of them.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Use the same request as in the TE.CL lab.
 2. Write the header twice:
@@ -127,11 +131,11 @@ Transfer-encoding: cow
 
 ### Lab: Confirm CL.TE
 
-**Goal:** Prove the flaw with a "not found" page.
+**Your goal:** Prove the flaw with a "not found" page.
 
-**Method:** Hide a request for a page that doesn't exist. The next visitor gets its answer.
+**The method:** Hide a request for a page that doesn't exist. The next visitor gets its answer.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send this twice. The second reply is a 404:
 
@@ -150,11 +154,11 @@ X-Ignore: X
 
 ### Lab: Confirm TE.CL
 
-**Goal:** Prove the flaw with a "not found" page.
+**Your goal:** Prove the flaw with a "not found" page.
 
-**Method:** The same idea, with the hidden request inside a chunk.
+**The method:** The same idea, with the hidden request inside a chunk.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Turn off **Update Content-Length** and send this twice:
 
@@ -179,11 +183,11 @@ x=1
 
 ### Lab: Bypass front-end rules (CL.TE)
 
-**Goal:** Delete `carlos`.
+**Your goal:** Delete `carlos`.
 
-**Method:** The front end blocks `/admin`, but it never sees the hidden request.
+**The method:** The front end blocks `/admin`, but it never sees the hidden request.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Smuggle `GET /admin` first. The reply says that only local users have access.
 2. Add `Host: localhost`, and a body so that the next request doesn't cause a conflict.
@@ -208,11 +212,11 @@ x=
 
 ### Lab: Bypass front-end rules (TE.CL)
 
-**Goal:** Delete `carlos`.
+**Your goal:** Delete `carlos`.
 
-**Method:** The same attack for the other type.
+**The method:** The same attack for the other type.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Turn off **Update Content-Length**.
 2. Send this twice:
@@ -238,11 +242,11 @@ The first line of the body is the length of the hidden part in hexadecimal. Reca
 
 ### Lab: Reveal headers added by the front end
 
-**Goal:** Delete `carlos`.
+**Your goal:** Delete `carlos`.
 
-**Method:** The front end adds a secret header with your IP address. Make the search page show it to you, then fake it.
+**The method:** The front end adds a secret header with your IP address. Make the search page show it to you, then fake it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send this, then a normal request:
 
@@ -288,13 +292,13 @@ A login form that repeats the email address can be used in the same way.
 
 ### Lab: Capture other users' requests
 
-**Goal:** Steal a visitor's session cookie.
+**Your goal:** Steal a visitor's session cookie.
 
-**Method:** Smuggle a comment that is not finished. The next visitor's request becomes the end of your comment, and you read it on the blog.
+**The method:** Smuggle a comment that is not finished. The next visitor's request becomes the end of your comment, and you read it on the blog.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Post a comment and send the request to Repeater. Move `comment` to the end of the body.
 2. Smuggle it with a large inner length. Leave **Update Content-Length** on for the outer request:
@@ -322,11 +326,11 @@ csrf=YOUR-TOKEN&postId=5&name=Test&email=test%40example.com&website=&comment=tes
 
 ### Lab: Deliver reflected XSS
 
-**Goal:** Show an alert to the next visitor.
+**Your goal:** Show an alert to the next visitor.
 
-**Method:** The page repeats the `User-Agent` header. Normally you can't set another person's header, but a smuggled request does it for you.
+**The method:** The page repeats the `User-Agent` header. Normally you can't set another person's header, but a smuggled request does it for you.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open a blog post and see that your `User-Agent` is in the form.
 2. Send:
@@ -352,11 +356,11 @@ x=1
 
 ### Example: Turn an on-site redirect into an open redirect
 
-**Goal:** Send the next visitor to your server.
+**Your goal:** Send the next visitor to your server.
 
-**Method:** The site redirects `/home` to `/home/` and builds the address from the `Host` header.
+**The method:** The site redirects `/home` to `/home/` and builds the address from the `Host` header.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Smuggle a request with your host:
 
@@ -382,13 +386,13 @@ Location: https://attacker-website.com/home/
 
 ### Lab: Web cache poisoning through smuggling
 
-**Goal:** Make every visitor load your script.
+**Your goal:** Make every visitor load your script.
 
-**Method:** Combine the redirect trick with a cache. The cache stores your redirect as the answer for the site's own script.
+**The method:** Combine the redirect trick with a cache. The cache stores your redirect as the answer for the site's own script.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. The **Next post** link, `/post/next?postId=3`, redirects using the `Host` header.
 2. On the exploit server, create the file `/post` with type `text/javascript` and `alert(document.cookie)`.
@@ -416,13 +420,13 @@ x=1
 
 ### Lab: Web cache deception through smuggling
 
-**Goal:** Read the administrator's API key.
+**Your goal:** Read the administrator's API key.
 
-**Method:** The victim's request for a public file gets the answer for their own account page, and the cache saves it.
+**The method:** The victim's request for a public file gets the answer for their own account page, and the cache saves it.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Smuggle this several times. The victim's cookies are added to it:
 
@@ -443,7 +447,9 @@ X-Ignore: X
 3. In Burp, search all replies for `Your API Key`. It appears in one of the static files.
 4. If it is missing, repeat. Then submit the key.
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+There's only one real answer: both must read in the same way:
 
 - Use HTTP/2 from the front end all the way to the back end.
 - Make both servers use the same rules for the length of a request.
@@ -452,5 +458,9 @@ X-Ignore: X
 - Keep proxies and servers updated.
 
 ---
+
+### Before you go
+
+If you solved even one of these, be proud. Truly. The next page is about a helpful shopkeeper.
 
 Previous: [Host header injection](35-host-header.md) | Next: [Web cache poisoning](37-web-cache-poisoning.md)

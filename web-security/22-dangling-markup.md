@@ -6,7 +6,7 @@
 
 You start a sentence and never finish it, so the listener takes everything that follows as part of it. Leave one HTML quote open and the browser does exactly that, then sends it all to you.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How it works](#how-it-works) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (1)</b></summary>
@@ -15,11 +15,13 @@ You start a sentence and never finish it, so the listener takes everything that 
 
 </details>
 
-## What it is
+## So, what is it?
 
 This technique captures data from a page when full XSS is not possible, for example because of filters or CSP.
 
-## Impact
+## Impact: why should you care?
+
+One missing quote is enough:
 
 - CSRF tokens are stolen, which allows actions as the victim.
 - Private text on the page, such as emails or financial data, leaks.
@@ -41,15 +43,17 @@ The captured text may include CSRF tokens, emails or financial data.
 
 ## Labs
 
+This is a tricky one, so read the code once before you run it.
+
 ### Lab: Very strict CSP
 
-**Goal:** Change the victim's email address although no outside scripts or images are allowed.
+**Your goal:** Change the victim's email address although no outside scripts or images are allowed.
 
-**Method:** Add a button to the page's own form. When the victim clicks it, the form, including its CSRF token, goes to your server. Your page then uses the token.
+**The method:** Add a button to the page's own form. When the victim clicks it, the form, including its CSRF token, goes to your server. Your page then uses the token.
 
 *This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and see that the `email` value in the URL appears in the form. Closing the quote works.
 2. Notice that the CSP does not limit where forms are sent, because `form-action` is missing.
@@ -85,12 +89,18 @@ if (csrf) {
 
 Further reading: PortSwigger's [research on evading CSP](https://portswigger.net/research/evading-csp-with-dom-based-dangling-markup).
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Close the quotes, close the case:
 
 - Encode output, especially `<`, `>` and quotes.
 - Limit images, links and forms in the CSP with `img-src`, `base-uri` and `form-action`.
 - Keep secrets out of pages that display user input.
 
 ---
+
+### Before you go
+
+Clever, isn't it? Next, a page about cute cats and bank accounts.
 
 Previous: [Content Security Policy (CSP)](21-content-security-policy.md) | Next: [Cross-site request forgery (CSRF)](23-csrf.md)

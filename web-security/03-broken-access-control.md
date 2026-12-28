@@ -6,7 +6,7 @@
 
 Imagine a hotel where your room key also opens the manager's office. Nobody broke the lock. The hotel just never checked which doors your key should open. That is broken access control, and you are about to walk through thirteen of those doors.
 
-**On this page:** [What it is](#what-it-is) · [Types of access control](#types-of-access-control) · [Where hidden functions leak](#where-hidden-functions-leak) · [Ways it breaks](#ways-it-breaks) · [Labs](#labs) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Types of access control](#types-of-access-control) · [Where hidden functions leak](#where-hidden-functions-leak) · [Ways it breaks](#ways-it-breaks) · [Labs](#labs) · [Impact: why should you care?](#impact-why-should-you-care) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (13)</b></summary>
@@ -27,7 +27,7 @@ Imagine a hotel where your room key also opens the manager's office. Nobody brok
 
 </details>
 
-## What it is
+## So, what is it?
 
 Access control decides whether a user is allowed to perform an action. It is broken when a user can reach data or functions outside their permissions.
 
@@ -107,15 +107,17 @@ Limits based on country can often be avoided with a proxy, a VPN or changed brow
 
 ## Labs
 
+Ready to try some handles? Start at the top. The first one takes about two minutes.
+
 In most of these labs you log in as `wiener`, and your target is `carlos` or the admin panel.
 
 ### Lab: Unprotected admin page
 
-**Goal:** Reach the admin panel and delete `carlos`.
+**Your goal:** Reach the admin panel and delete `carlos`.
 
-**Method:** The page is hidden, not protected. `robots.txt` tells us where it is.
+**The method:** The page is hidden, not protected. `robots.txt` tells us where it is.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/robots.txt`.
 2. Look for a `Disallow` line. It names the admin path.
@@ -124,11 +126,11 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 ### Lab: Admin page with an unpredictable URL
 
-**Goal:** Find an admin page with a random name.
+**Your goal:** Find an admin page with a random name.
 
-**Method:** The page's own JavaScript contains the address, so anyone can read it.
+**The method:** The page's own JavaScript contains the address, so anyone can read it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open the home page and view its source.
 2. Search for `admin`. A script contains the full path.
@@ -136,11 +138,11 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 ### Lab: Role stored in a cookie
 
-**Goal:** Become an admin by changing one word.
+**Your goal:** Become an admin by changing one word.
 
-**Method:** The site trusts a cookie that you control.
+**The method:** The site trusts a cookie that you control.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and look at your cookies in Burp.
 2. Find `Admin=false` and change it to `Admin=true`.
@@ -149,11 +151,11 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 ### Lab: Role can be changed in the profile
 
-**Goal:** Give yourself the admin role.
+**Your goal:** Give yourself the admin role.
 
-**Method:** The email form accepts extra fields that it should ignore.
+**The method:** The email form accepts extra fields that it should ignore.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Change your email address and send that request to Repeater.
 2. Look at the response. It contains `roleid`.
@@ -162,11 +164,11 @@ In most of these labs you log in as `wiener`, and your target is `carlos` or the
 
 ### Lab: URL-based control can be bypassed
 
-**Goal:** Use the admin panel although `/admin` is blocked.
+**Your goal:** Use the admin panel although `/admin` is blocked.
 
-**Method:** The front end blocks the URL, but the back end reads the address from another header.
+**The method:** The front end blocks the URL, but the back end reads the address from another header.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open `/admin`. The plain "access denied" suggests that a front-end system blocked it.
 2. In Repeater, change the path to `/` and add `X-Original-URL: /invalid`.
@@ -182,11 +184,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Method-based control can be bypassed
 
-**Goal:** Promote yourself to admin.
+**Your goal:** Promote yourself to admin.
 
-**Method:** The app blocks `POST` for normal users but forgets about `GET`.
+**The method:** The app blocks `POST` for normal users but forgets about `GET`.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in as the admin, upgrade `carlos` and send that request to Repeater.
 2. In a private window, log in as `wiener` and copy that session cookie.
@@ -196,11 +198,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: User ID in the request
 
-**Goal:** Get the API key that belongs to `carlos`.
+**Your goal:** Get the API key that belongs to `carlos`.
 
-**Method:** The page shows whichever user the URL asks for.
+**The method:** The page shows whichever user the URL asks for.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Log in and open **My account**. Your username is in the URL.
 2. Change `id=wiener` to `id=carlos`.
@@ -208,11 +210,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Unpredictable user ID
 
-**Goal:** Read another account even though the IDs are random.
+**Your goal:** Read another account even though the IDs are random.
 
-**Method:** The ID can't be guessed, but the site shows it somewhere else.
+**The method:** The ID can't be guessed, but the site shows it somewhere else.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Find a blog post written by `carlos`.
 2. Click the author's name and copy the ID from the URL.
@@ -221,11 +223,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Data leak in a redirect
 
-**Goal:** Read data from a page that sends you away.
+**Your goal:** Read data from a page that sends you away.
 
-**Method:** The browser follows the redirect, but the first response still contains the page.
+**The method:** The browser follows the redirect, but the first response still contains the page.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send your **My account** request to Repeater.
 2. Change the ID to `carlos` and send it.
@@ -234,11 +236,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Password disclosure
 
-**Goal:** Log in as the administrator.
+**Your goal:** Log in as the administrator.
 
-**Method:** The password is hidden with dots on screen, but it is plain text in the HTML.
+**The method:** The password is hidden with dots on screen, but it is plain text in the HTML.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Open **My account** and change the ID to `administrator`.
 2. Look at the response in Burp and find the password field's value.
@@ -247,11 +249,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Chat transcript IDOR
 
-**Goal:** Find a password in someone else's chat.
+**Your goal:** Find a password in someone else's chat.
 
-**Method:** Transcripts are saved as numbered files, and nobody checks who asks for them.
+**The method:** Transcripts are saved as numbered files, and nobody checks who asks for them.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send a message in the live chat and click **View transcript**.
 2. In Burp, see that it downloads a file such as `2.txt`.
@@ -260,11 +262,11 @@ X-Original-URL: /admin/delete
 
 ### Lab: Multi-step process with one unchecked step
 
-**Goal:** Promote yourself to admin.
+**Your goal:** Promote yourself to admin.
 
-**Method:** The first step is protected, but the confirmation step isn't.
+**The method:** The first step is protected, but the confirmation step isn't.
 
-**Steps**
+**Let's do it, step by step**
 
 1. As the admin, upgrade `carlos` and click through to the confirmation.
 2. Send the **confirmation** request to Repeater. It contains `confirmed=true`.
@@ -274,18 +276,20 @@ X-Original-URL: /admin/delete
 
 ### Lab: Referer-based control
 
-**Goal:** Promote yourself to admin.
+**Your goal:** Promote yourself to admin.
 
-**Method:** The app only checks that the request seems to come from `/admin`. You control that header.
+**The method:** The app only checks that the request seems to come from `/admin`. You control that header.
 
-**Steps**
+**Let's do it, step by step**
 
 1. As the admin, upgrade `carlos` and send the request to Repeater.
 2. Open the same URL directly as `wiener`. Without the header it is refused.
 3. In Repeater, use the `wiener` cookie and username, and keep the `Referer` header.
 4. Send it. You are promoted.
 
-## Impact
+## Impact: why should you care?
+
+Think about what sits behind those doors:
 
 1. Unauthorized data access
 2. Privilege escalation
@@ -294,7 +298,9 @@ X-Original-URL: /admin/delete
 5. Damage to reputation
 6. Financial loss
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Now switch sides. You own the hotel. How do you keep guests out of the office?
 
 - **Deny by default.** Allow access only where it is needed.
 - **Check on the server,** never only in the browser.
@@ -308,5 +314,9 @@ X-Original-URL: /admin/delete
 - **Train developers** in secure coding.
 
 ---
+
+### Before you go
+
+You've just been an admin about a dozen times. Next question: how does a site know who you are in the first place?
 
 Previous: [Basics and key terms](02-basics.md) | Next: [Authentication vulnerabilities](04-authentication.md)

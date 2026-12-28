@@ -6,7 +6,7 @@
 
 "Please bring me photo 218." No problem. "Please go up three floors, into the private office, and bring me the password list." If the server says "no problem" again, you've found directory traversal.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [Impact: why should you care?](#impact-why-should-you-care) · [How it works](#how-it-works) · [Types](#types) · [Labs](#labs) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
 <details>
 <summary><b>Jump to a lab (6)</b></summary>
@@ -20,7 +20,7 @@
 
 </details>
 
-## What it is
+## So, what is it?
 
 Directory traversal, also called path traversal, uses sequences such as `../` to leave the intended folder. It can expose:
 
@@ -28,7 +28,9 @@ Directory traversal, also called path traversal, uses sequences such as `../` to
 - Passwords for back-end systems
 - Sensitive operating system files
 
-## Impact
+## Impact: why should you care?
+
+It's only a file, right? It depends which one:
 
 - Passwords, keys and source code are read.
 - The attacker learns enough to plan the next step.
@@ -57,15 +59,17 @@ https://insecure-website.com/loadImage?filename=..\..\..\windows\win.ini
 
 ## Labs
 
+Same treasure six times, but a different lock each time. Try to guess the bypass before you read it.
+
 In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a product, find the image request in Burp and send it to Repeater. Then change `filename`.
 
 ### Lab: Simple case
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** Go up three folders, then down to the file.
+**The method:** Go up three folders, then down to the file.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Set the file name and send it:
 
@@ -75,11 +79,11 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 ### Lab: Traversal blocked, absolute path accepted
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** `../` is blocked, so give the full address of the file.
+**The method:** `../` is blocked, so give the full address of the file.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Try `../../../etc/passwd`. It fails.
 2. Send:
@@ -90,11 +94,11 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 ### Lab: Traversal removed once
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** The filter removes `../` one time. What remains of `....//` is `../`.
+**The method:** The filter removes `../` one time. What remains of `....//` is `../`.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send:
 
@@ -104,11 +108,11 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 ### Lab: Traversal removed before a second decode
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** The filter checks first and decodes afterwards. Encode twice, so it sees nothing suspicious.
+**The method:** The filter checks first and decodes afterwards. Encode twice, so it sees nothing suspicious.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Try `%2e%2e%2f`. It fails.
 2. Encode the percent sign too and send:
@@ -119,11 +123,11 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 ### Lab: Start of the path is checked
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** Begin with the folder the site expects, then walk out of it.
+**The method:** Begin with the folder the site expects, then walk out of it.
 
-**Steps**
+**Let's do it, step by step**
 
 1. See that the normal value starts with `/var/www/images/`.
 2. Send:
@@ -134,11 +138,11 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 
 ### Lab: File ending is checked
 
-**Goal:** Read `/etc/passwd`.
+**Your goal:** Read `/etc/passwd`.
 
-**Method:** `%00` is a null byte. In older software it ends the text early, so `.png` satisfies the check but is ignored.
+**The method:** `%00` is a null byte. In older software it ends the text early, so `.png` satisfies the check but is ignored.
 
-**Steps**
+**Let's do it, step by step**
 
 1. Send:
 
@@ -146,7 +150,9 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 ../../../etc/passwd%00.png
 ```
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+So how do you keep visitors on their own floor?
 
 - Do not build file paths from user input.
 - If you must, compare the input with a list of allowed names and check that the final path stays in the intended folder.
@@ -154,5 +160,9 @@ In all six labs, the goal is to read `/etc/passwd`. Start the same way: open a p
 - Add a web application firewall (WAF) as an extra layer.
 
 ---
+
+### Before you go
+
+Six locks, six ways past them. Next, what if the server doesn't only read the file, but runs it?
 
 Previous: [WebSocket vulnerabilities](27-websockets.md) | Next: [File inclusion (LFI and RFI)](29-file-inclusion.md)

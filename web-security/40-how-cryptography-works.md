@@ -6,9 +6,9 @@
 
 Keys, locks and wax seals. People have been doing this for thousands of years, and computers only made it faster. No maths needed on this page, I promise.
 
-**On this page:** [What it is](#what-it-is) · [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
+**On this page:** [So, what is it?](#so-what-is-it) · [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
 
-## What it is
+## So, what is it?
 
 Cryptography is the science of keeping information private, unchanged and provably from the right person. This page explains how it works. For what goes wrong, see [Cryptographic failures](39-cryptographic-failures.md).
 
@@ -97,5 +97,9 @@ Cryptography is the science of keeping information private, unchanged and provab
 - **Digital rights management:** limiting unauthorized copies.
 
 ---
+
+### Before you go
+
+Keys, hashes and signatures, and no maths. I kept my promise! Next, what if the plan itself is wrong?
 
 Previous: [Cryptographic failures](39-cryptographic-failures.md) | Next: [Insecure design](41-insecure-design.md)

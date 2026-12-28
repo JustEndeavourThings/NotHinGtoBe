@@ -6,9 +6,9 @@
 
 Big companies keep a giant address book of people, printers and permissions. LDAP is how you search it. A star in the wrong place can turn "find Alice" into "find everybody".
 
-**On this page:** [What it is](#what-it-is) · [How it works](#how-it-works) · [Impact](#impact) · [Mitigation](#mitigation)
+**On this page:** [So, what is it?](#so-what-is-it) · [How it works](#how-it-works) · [Impact: why should you care?](#impact-why-should-you-care) · [Mitigation: how do we fix it?](#mitigation-how-do-we-fix-it)
 
-## What it is
+## So, what is it?
 
 LDAP directories store users, roles, printers and servers. Many websites use them for login. LDAP injection happens when user input is placed in an LDAP search without cleaning.
 
@@ -18,7 +18,9 @@ LDAP directories store users, roles, printers and servers. Many websites use the
 2. The attacker adds special characters such as `*`, `(` or `)`.
 3. The filter changes meaning, which can bypass the login or return extra records.
 
-## Impact
+## Impact: why should you care?
+
+One star too many, and this can happen:
 
 - Access to other users' accounts
 - Exposed usernames and passwords
@@ -28,7 +30,9 @@ LDAP directories store users, roles, printers and servers. Many websites use the
 - Malware placed in systems
 - Damage to reputation and financial loss
 
-## Mitigation
+## Mitigation: how do we fix it?
+
+Let's give that address book a careful librarian:
 
 - **Escape user input,** especially special and control characters.
 - **Use an allowlist** of accepted characters.
@@ -36,5 +40,9 @@ LDAP directories store users, roles, printers and servers. Many websites use the
 - **Write tests** that check LDAP queries for injection.
 
 ---
+
+### Before you go
+
+Now you know why a login form should worry about brackets. Next, a fake login box.
 
 Previous: [XPath injection](13-xpath-injection.md) | Next: [HTML injection](15-html-injection.md)
