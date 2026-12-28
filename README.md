@@ -1,5 +1,7 @@
 ![NotHinGtoBe: web, mobile, network and cloud penetration testing notes](assets/banner.svg)
 
+> *"In order to become nothing, you should first become everything."*
+
 **[Contents](#contents)** · **[Getting started](#getting-started)** · **[Vulnerability index](vulnerability-index.md)** · **[About the author](#about-the-author)** · **[How to use these notes](#how-to-use-these-notes)** · **[Sources](#sources)**
 
 A structured reference for penetration testing of web applications, APIs, mobile apps, Windows, Active Directory, networks and AWS. Each topic explains the weakness, its impact, how to test for it and how to fix it, in clear and simple English.
