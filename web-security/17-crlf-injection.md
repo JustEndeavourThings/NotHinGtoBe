@@ -4,7 +4,9 @@
 
 > **In plain words:** Hidden line breaks add extra lines to a server's reply.
 
-**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Test payloads](#test-payloads) · [To read](#to-read)
+Press Enter in the right place and one line becomes two. Servers separate their headers with line breaks, so a hidden Enter lets you write a line of your own.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Test payloads](#test-payloads) · [To read](#to-read) · [Mitigation](#mitigation)
 
 ## What it is
 
@@ -49,6 +51,13 @@ Add a full second response that shows an alert:
 ## To read
 
 - [CRLFsuite, a CRLF injection scanner](https://medium.com/@aswinchandran274/crlfsuite-crlf-injection-scanner-54a29f7ff86a)
+
+## Mitigation
+
+- Remove or reject `\r` and `\n` in anything that goes into a header.
+- Use the framework's own functions for headers, cookies and redirects.
+- Encode user input before writing it to logs.
+- Keep servers and proxies updated.
 
 ---
 

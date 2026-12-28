@@ -4,7 +4,9 @@
 
 > **In plain words:** The site loads a file chosen by the attacker.
 
-**On this page:** [What it is](#what-it-is) · [What to try](#what-to-try) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion)
+Some sites build a page from smaller files and let the URL choose which one. That's a bit like letting a stranger pick what goes into your sandwich.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Practice: step by step](#practice-step-by-step) · [How the PHP wrapper works](#how-the-php-wrapper-works) · [LFI or path traversal?](#lfi-or-path-traversal) · [Remote file inclusion](#remote-file-inclusion) · [Mitigation](#mitigation)
 
 ## What it is
 
@@ -13,9 +15,21 @@
 
 It can expose private data or run code.
 
-## What to try
+## Impact
 
-1. **System files:** `/etc/passwd`
+- Source code, settings and passwords are read.
+- With LFI, code can run if the attacker can place it in a file, such as a log.
+- With RFI, the attacker's own code runs on the server.
+
+## Practice: step by step
+
+**Goal:** Find out how far a `page=` or `file=` parameter can take you.
+
+**Method:** Start with a file that is safe to read, then try more useful ones.
+
+**Steps**
+
+1. **System file:** try `/etc/passwd`, then `../../../../etc/passwd`.
 2. **Application files:**
 
 ```text
@@ -23,16 +37,16 @@ It can expose private data or run code.
 ../../../../var/www/app/config/database.php
 ```
 
-3. **Apache logs:** put code in the `User-Agent` header, then include the log file.
-4. **PHP wrappers:** read source code as Base64:
+3. **Source code:** use a PHP wrapper and decode the Base64 result:
 
 ```text
 ?file=php://filter/convert.base64-encode/resource=index.php
 ```
 
-5. **Session files:** `/var/lib/php/sessions/sess_<id>`
-6. **Environment variables:** `/proc/self/environ`
-7. **Application logs:** `/var/log/apache2/error.log` or `/var/log/nginx/error.log`
+4. **Session files:** `/var/lib/php/sessions/sess_<id>`
+5. **Environment variables:** `/proc/self/environ`
+6. **Logs:** `/var/log/apache2/error.log` or `/var/log/nginx/error.log`
+7. **Log poisoning, only in a lab:** put PHP code in the `User-Agent` header, then include the access log. If the code runs, you have proved the highest impact.
 
 ## How the PHP wrapper works
 
@@ -68,6 +82,14 @@ allow_url_include = On
 ```
 
 Without `allow_url_include`, it is not possible.
+
+## Mitigation
+
+- Don't pass file names from users to `include()`. Use a fixed list, such as `home` for `home.php`.
+- Keep `allow_url_include` off, and `allow_url_fopen` too if you don't need it.
+- Limit PHP to its own folders with `open_basedir`.
+- Give the web server account the least access it needs.
+- Store logs and uploads where they can't be included.
 
 ---
 

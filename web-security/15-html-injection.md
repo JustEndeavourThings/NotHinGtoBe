@@ -4,6 +4,8 @@
 
 > **In plain words:** An attacker adds their own content to someone else's web page.
 
+You leave a comment, and instead of words it becomes a login box on someone else's page. No script needed. It looks completely real, and that's the problem.
+
 ## What it is
 
 The app displays user input as HTML without cleaning it, so an attacker can add or change page elements.

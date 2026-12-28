@@ -4,11 +4,19 @@
 
 > **In plain words:** The system trusts code or data without checking that nobody changed it.
 
-**On this page:** [What it is](#what-it-is) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
+A parcel arrives with the tape already cut. Do you eat the chocolates inside? Software does it every day when it installs updates without checking the seal.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Key categories](#key-categories) · [Real-world examples](#real-world-examples) · [Mitigation](#mitigation)
 
 ## What it is
 
 Software or infrastructure assumes that updates, code or data are genuine without verifying them. This is A08 in the OWASP Top 10 (2021).
+
+## Impact
+
+- Harmful code runs inside trusted software.
+- One tampered update can reach thousands of organizations.
+- Data is changed without anyone noticing.
 
 ## Key categories
 

@@ -4,6 +4,8 @@
 
 > **In plain words:** The short words and ideas used across these notes.
 
+Every subject has its own secret language. Let's crack this one together before we go any further. Five minutes here will save you an hour later.
+
 ## Key terms
 
 | Term | Meaning |

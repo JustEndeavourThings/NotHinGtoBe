@@ -4,11 +4,19 @@
 
 > **In plain words:** The weakness is in the plan itself, not in a coding mistake.
 
-**On this page:** [What it is](#what-it-is) · [Examples](#examples) · [Common causes](#common-causes) · [Mitigation](#mitigation)
+You can build a bank vault perfectly and still forget to plan a door lock. No amount of good building fixes a bad plan. So this page is about thinking first.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Examples](#examples) · [Common causes](#common-causes) · [Mitigation](#mitigation)
 
 ## What it is
 
 Insecure design means a flaw in the architecture, design or logic of a system. Perfect code cannot fix a missing security control.
+
+## Impact
+
+- Whole features can be abused, even though the code has no bugs.
+- Fraud, free goods and account takeover.
+- Repairs are expensive, because the design has to change.
 
 ## Examples
 

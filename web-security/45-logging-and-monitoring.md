@@ -4,6 +4,8 @@
 
 > **In plain words:** An attack happens and nobody notices.
 
+A burglar visits your house every night for six months, and you never notice, because nobody looked at the camera. Let's look at the camera.
+
 **On this page:** [What it is](#what-it-is) · [Why logging matters](#why-logging-matters) · [Common causes](#common-causes) · [What to record](#what-to-record) · [Impact](#impact) · [Mitigation](#mitigation)
 
 ## What it is

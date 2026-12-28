@@ -4,6 +4,8 @@
 
 > **In plain words:** A program receives more data than it has room for.
 
+Pour a litre of water into a small cup and the table gets wet. In a computer, the "table" is memory, and what gets wet might be the instruction for what to do next.
+
 **On this page:** [What it is](#what-it-is) · [How attackers use it](#how-attackers-use-it) · [Types](#types) · [Impact](#impact) · [Which languages are affected?](#which-languages-are-affected) · [Mitigation](#mitigation)
 
 ## What it is

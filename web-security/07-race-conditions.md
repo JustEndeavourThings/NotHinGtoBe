@@ -4,6 +4,17 @@
 
 > **In plain words:** Two requests arrive together and the system loses count.
 
+Two people grab the last cinema ticket at exactly the same moment. Who gets it? If the website isn't careful, both do. That tiny moment is what we're after.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Labs](#labs) · [Mitigation](#mitigation)
+
+<details>
+<summary><b>Jump to a lab (1)</b></summary>
+
+1. [Limit overrun](#lab-limit-overrun)
+
+</details>
+
 ## What it is
 
 A site handles several requests at the same moment without proper protection, and they affect the same data.
@@ -15,13 +26,39 @@ A site handles several requests at the same moment without proper protection, an
 | TOCTOU | "Time of check to time of use": things change between the check and the action |
 | Network jitter | Small changes in delivery time that make requests harder to line up |
 
-## Lab: limit overrun
+## Impact
 
-1. Apply the coupon and send that request to Repeater.
-2. Remove the coupon from the cart.
-3. Open **Custom actions**, create one from the **Trigger race condition** template, and run it with 20 requests.
-4. Refresh the cart. The discount has been applied several times.
-5. Buy the jacket.
+- Coupons, gift cards or votes used more often than allowed.
+- Accounts overdrawn or stock sold twice.
+- Login limits bypassed.
+- Security checks skipped in the moment before they run.
+
+## Labs
+
+### Lab: Limit overrun
+
+**Goal:** Buy the jacket with your small credit.
+
+**Method:** The site checks "coupon already used?" and saves the answer a moment later. Many requests can slip in between.
+
+**Steps**
+
+1. Log in, add the jacket to the cart and apply the coupon `PROMO20`.
+2. Send `POST /cart/coupon` to Repeater, then remove the coupon from the cart.
+3. Duplicate the tab about 20 times and put the tabs in one group.
+4. Choose **Send group in parallel**.
+5. Refresh the cart. The discount was applied several times.
+6. If the price is still too high, remove the coupon and try again. Then order.
+
+**Another way:** in **Custom actions**, create one from the **Trigger race condition** template. It sends 20 copies for you.
+
+## Mitigation
+
+- Check and update the value in one database transaction.
+- Use locks or unique rules in the database, such as "one coupon per order".
+- Do not mix data from different places in one security check.
+- Make important actions safe to repeat, so a second identical request changes nothing.
+- Test with parallel requests, not only one at a time.
 
 ---
 

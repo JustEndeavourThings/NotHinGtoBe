@@ -4,6 +4,8 @@
 
 > **In plain words:** Input changes a search in the company's user directory.
 
+Big companies keep a giant address book of people, printers and permissions. LDAP is how you search it. A star in the wrong place can turn "find Alice" into "find everybody".
+
 **On this page:** [What it is](#what-it-is) · [How it works](#how-it-works) · [Impact](#impact) · [Mitigation](#mitigation)
 
 ## What it is

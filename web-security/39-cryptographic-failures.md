@@ -4,6 +4,8 @@
 
 > **In plain words:** Sensitive data is not protected properly, so someone else can read or change it.
 
+You wrote a secret letter, then sent it on a postcard. That's a cryptographic failure: the secret was there, but the protection wasn't.
+
 **On this page:** [What it is](#what-it-is) · [Examples](#examples) · [Impact](#impact) · [Mitigation](#mitigation)
 
 ## What it is

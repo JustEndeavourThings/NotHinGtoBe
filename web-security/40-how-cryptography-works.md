@@ -4,7 +4,13 @@
 
 > **In plain words:** A beginner's guide to keys, hashes and digital signatures.
 
-**On this page:** [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
+Keys, locks and wax seals. People have been doing this for thousands of years, and computers only made it faster. No maths needed on this page, I promise.
+
+**On this page:** [What it is](#what-it-is) · [Building blocks](#building-blocks) · [How each type works](#how-each-type-works) · [The whole process](#the-whole-process) · [Other techniques](#other-techniques) · [Where it is used](#where-it-is-used)
+
+## What it is
+
+Cryptography is the science of keeping information private, unchanged and provably from the right person. This page explains how it works. For what goes wrong, see [Cryptographic failures](39-cryptographic-failures.md).
 
 ## Building blocks
 

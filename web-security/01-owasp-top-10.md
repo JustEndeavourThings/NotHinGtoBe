@@ -4,6 +4,8 @@
 
 > **In plain words:** The ten most important web risks in one table.
 
+New here? Perfect, start with this page. These are the ten problems that hurt websites most. Don't try to memorise them. Just get a feel for each one, then follow the links when something makes you curious.
+
 ## The list
 
 | ID | Category | Simple explanation |
@@ -20,6 +22,12 @@
 | A10 | Mishandling of Exceptional Conditions | Errors and unusual situations are handled badly |
 
 This is the 2025 edition. Older pages in these notes may use the 2021 numbering.
+
+## How to use this list
+
+- **Curious reader:** read the simple explanations and stop there. You already know more than most.
+- **Developer:** check your own project against each row.
+- **Tester:** use it as a reminder of what to cover, then open the matching page for the labs.
 
 ---
 

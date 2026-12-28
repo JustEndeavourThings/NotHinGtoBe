@@ -4,7 +4,23 @@
 
 > **In plain words:** Forged digital passes that a careless server accepts.
 
-**On this page:** [What it is](#what-it-is) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Lab techniques](#lab-techniques) · [Mitigation](#mitigation)
+Think of a JWT as a festival wristband. It says who you are, and a special seal proves it's real. But what if the guard never looks at the seal? Let's make some wristbands.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How signing works](#how-signing-works) · [Useful header fields](#useful-header-fields) · [Labs](#labs) · [Mitigation](#mitigation)
+
+<details>
+<summary><b>Jump to a lab (8)</b></summary>
+
+1. [The signature is not checked](#lab-the-signature-is-not-checked)
+2. [No signature needed](#lab-no-signature-needed)
+3. [Weak signing key](#lab-weak-signing-key)
+4. [jwk header injection](#lab-jwk-header-injection)
+5. [jku header injection](#lab-jku-header-injection)
+6. [kid header path traversal](#lab-kid-header-path-traversal)
+7. [Algorithm confusion](#lab-algorithm-confusion)
+8. [Algorithm confusion with no exposed key](#lab-algorithm-confusion-with-no-exposed-key)
+
+</details>
 
 ## What it is
 
@@ -15,6 +31,13 @@ header.payload.signature
 ```
 
 If the server handles tokens badly, an attacker can become another user or an administrator.
+
+## Impact
+
+- Become any user, including an administrator.
+- Raise your own permissions.
+- Take over accounts without knowing a password.
+- Forged tokens can stay valid until the key is changed.
 
 ## How signing works
 
@@ -57,70 +80,148 @@ An RSA public key contains `n` and `e`. The private key also has `d`, `p`, `q`, 
 | `cty` | Content type of the payload | Changed to `text/xml` or `application/x-java-serialized-object` |
 | `x5c` | Certificate chain | The attacker adds a self-signed certificate |
 
-## Lab techniques
+## Labs
 
-These use the **JWT Editor** extension in Burp.
+You need the **JWT Editor** extension in Burp. In every lab, the goal is to open `/admin` and delete `carlos`.
 
-### 1. The signature is not checked
+### Lab: The signature is not checked
 
-The developer decodes the token but does not verify it. Change `sub` from `wiener` to `administrator` and open `/admin`.
+**Goal:** Become `administrator`.
 
-### 2. No signature needed
+**Method:** The developer decodes the token but never verifies it.
 
-1. Set `alg` to `none`.
-2. Change the user to `administrator`.
-3. Remove the signature but keep the last dot.
+**Steps**
 
-### 3. Weak secret
+1. Log in and send `GET /my-account` to Repeater.
+2. Change the path to `/admin`. It is refused.
+3. In the **JSON Web Token** tab, change `sub` to `administrator`.
+4. Send it. The admin panel opens.
+5. Send `/admin/delete?username=carlos` in the same way.
 
-1. Confirm that the header says `HS256`.
-2. Find the secret with a wordlist:
+### Lab: No signature needed
+
+**Goal:** Become `administrator` with an unsigned token.
+
+**Method:** The server accepts `alg: none`, which means "no seal needed".
+
+**Steps**
+
+1. In Repeater, change the path to `/admin` and `sub` to `administrator`.
+2. Change `alg` in the header to `none`.
+3. Remove the signature but **keep the last dot**: `header.payload.`
+4. Send it, then delete `carlos`.
+
+### Lab: Weak signing key
+
+**Goal:** Find the secret and sign your own token.
+
+**Method:** The secret is a common word, so a wordlist finds it.
+
+**Steps**
+
+1. Check that the header says `HS256`.
+2. Crack the secret:
 
 ```bash
 hashcat -a 0 -m 16500 <jwt> <wordlist>
 ```
 
-3. Change the user and sign the token with that secret.
+3. Encode the secret in Base64.
+4. In **JWT Editor**, create a new symmetric key and paste that value into `k`.
+5. In Repeater, change `sub` to `administrator`, click **Sign** and choose your key.
+6. Open `/admin` and delete `carlos`.
 
-### 4. `jwk` injection
+### Lab: jwk header injection
 
-1. Create a new RSA key in JWT Editor.
-2. Change the user to `administrator`.
-3. Choose **Attack > Embedded JWK** and select your key.
-4. The server uses the key inside the token, so it trusts your signature.
+**Goal:** Make the server trust your key.
 
-### 5. `jku` injection
+**Method:** The server uses whichever public key is inside the token itself.
 
-`jku` tells the server where to fetch the keys, and `kid` tells it which one to use.
+**Steps**
 
-1. Create an RSA key and copy its public part.
-2. Put it on the exploit server as a key set: `{"keys": [ ... ]}`.
-3. Set `kid` to your key's ID and `jku` to your exploit server.
-4. Change the user, then sign with your key without letting the tool change the header.
+1. In **JWT Editor**, create a new RSA key.
+2. In Repeater, change `sub` to `administrator`.
+3. Click **Attack > Embedded JWK** and choose your key.
+4. Send it. The server checks your seal with your own key and is happy.
+5. Delete `carlos`.
 
-### 6. `kid` path traversal
+```text
+You create a key pair
+  -> you sign the token with your private key
+  -> you put your public key in the token (jwk)
+  -> the server checks the token with that key
+  -> the check passes
+```
 
-1. Create a symmetric key and set `k` to `AA==`, which is a null byte.
-2. Point `kid` at an empty file:
+### Lab: jku header injection
+
+**Goal:** Make the server download your key.
+
+**Method:** `jku` says "fetch the keys from this address", and `kid` says which one to use.
+
+**Steps**
+
+1. Create an RSA key and choose **Copy Public Key as JWK**.
+2. On the exploit server, set the body to `{"keys": [ PASTE-KEY-HERE ]}` and store it.
+3. In the token header, set `kid` to your key's ID and add `jku` with your exploit server's address.
+4. Change `sub` to `administrator`.
+5. Click **Sign**, choose your key and select **Don't modify header**.
+6. Send it and delete `carlos`.
+
+### Lab: kid header path traversal
+
+**Goal:** Choose a key whose content you already know.
+
+**Method:** `kid` is used as a file path, and `/dev/null` is always empty.
+
+**Steps**
+
+1. Create a symmetric key and replace `k` with `AA==`, a single null byte.
+2. In the token header, set `kid` to:
 
 ```text
 ../../../../../../../dev/null
 ```
 
-3. Change `sub` to `administrator` and sign with that key.
+3. Change `sub` to `administrator`.
+4. Sign with your key, send it and delete `carlos`.
 
-### 7. Algorithm confusion
+### Lab: Algorithm confusion
 
-The server expects RS256 but accepts HS256. It then uses its **public** key as the shared secret, which anyone can get.
+**Goal:** Use the server's public key as a secret.
 
-1. Get the public key from `/jwks.json` or `/.well-known/jwks.json`.
-2. In JWT Editor, create an RSA key from it and copy it as PEM.
+**Method:** The server expects RS256 but also accepts HS256. It then uses its **public** key as the shared secret, and everyone can read that key.
+
+**Steps**
+
+1. Open `/jwks.json` and copy the key object.
+2. In **JWT Editor**, create an RSA key from it and choose **Copy Public Key as PEM**.
 3. Encode the PEM in Base64.
 4. Create a symmetric key and paste that text into `k`.
-5. Change `alg` to `HS256` and `sub` to `administrator`.
-6. Sign with the symmetric key and send the request.
+5. In the token, set `alg` to `HS256` and `sub` to `administrator`.
+6. Sign with the symmetric key, choosing **Don't modify header**.
+7. Send it and delete `carlos`.
 
-*One lab in this topic is still to do.*
+### Lab: Algorithm confusion with no exposed key
+
+**Goal:** Do the same when the public key is not published.
+
+**Method:** Two tokens signed with the same RSA key are enough to calculate the public key.
+
+*This lab was not in my original notes. The steps come from general knowledge and have not been run again, so check each one as you go.*
+
+**Steps**
+
+1. Log in, copy your token, log out, log in again and copy the second one.
+2. Calculate possible keys:
+
+```bash
+docker run --rm -it portswigger/sig2n <token1> <token2>
+```
+
+3. The tool prints several keys and a test token for each. Try the test tokens on `/my-account`.
+4. The one that returns 200 belongs to the right key. Copy its Base64 X.509 key.
+5. Create a symmetric key with that value in `k`, then continue as in the previous lab from step 5.
 
 ## Mitigation
 

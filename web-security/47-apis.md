@@ -4,13 +4,31 @@
 
 > **In plain words:** How applications talk to each other, and how to check those doors are locked.
 
-**On this page:** [What is an API?](#what-is-an-api) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Lab techniques](#lab-techniques) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank)
+Behind every app there's a kitchen, and the API is the hatch where orders go in and food comes out. The menu lists five dishes. Let's ask politely for something that isn't on the menu.
+
+**On this page:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
+
+<details>
+<summary><b>Jump to a lab (3)</b></summary>
+
+1. [Use the documentation](#lab-use-the-documentation)
+2. [Find and use an unused endpoint](#lab-find-and-use-an-unused-endpoint)
+3. [Mass assignment](#lab-mass-assignment)
+
+</details>
 
 ## What is an API?
 
 An application programming interface (API) lets software systems communicate and share data. A web service is an API available over the web.
 
 **Example:** you search a travel site for flights from India to London. The site asks many airlines, such as Air India and Qatar Airways, and shows all the answers in one place. It talks to the airlines through APIs.
+
+## Impact
+
+- Other users' data is read or changed by changing an ID.
+- Normal users call admin functions.
+- Hidden fields, such as a price or role, are changed.
+- Data is collected in bulk, because APIs are made for machines.
 
 ## SOAP, REST and RPC
 
@@ -57,26 +75,59 @@ A Java service usually works like this:
 | 9 | Improper Inventory Management | Old versions are still available | `/api/v1/` works beside `/api/v2/` |
 | 10 | Unsafe Consumption of APIs | Data from other APIs is trusted | Unchecked JSON from a partner |
 
-## Lab techniques
+## Labs
 
-### 1. Use the documentation
+### Lab: Use the documentation
 
-1. You see a request to `/api/user/wiener`.
-2. Open the parent paths, such as `/api`, to find the documentation.
-3. Send `DELETE /api/user/carlos`.
+**Goal:** Delete `carlos`.
 
-### 2. Find an unused endpoint
+**Method:** The API's own manual is public.
 
-1. Test other methods on the price endpoint. `PATCH` is allowed.
-2. Add `Content-Type: application/json`.
-3. Send a new price for the jacket.
+**Steps**
 
-### 3. Mass assignment
+1. Log in, change your email address and find `PATCH /api/user/wiener` in Burp.
+2. Shorten the path step by step: `/api/user`, then `/api`.
+3. `/api` shows the documentation.
+4. Send `DELETE /api/user/carlos`.
 
-Mass assignment lets users set fields they should not control.
+### Lab: Find and use an unused endpoint
 
-1. Add an item to the cart and look at the `GET /api/checkout` reply. It contains a hidden discount field.
-2. Add that field to the `POST` request when ordering.
+**Goal:** Buy the jacket for nothing.
+
+**Method:** The page only reads the price, but the same address also accepts changes.
+
+**Steps**
+
+1. Open the jacket and find `GET /api/products/1/price`.
+2. In Repeater, change the method to `OPTIONS`. `GET` and `PATCH` are allowed.
+3. Log in and use `PATCH`. The errors tell you what is missing: first the content type, then the `price`.
+4. Send this body with `Content-Type: application/json`:
+
+```json
+{"price": 0}
+```
+
+5. Reload the page, add the jacket to the cart and order it.
+
+### Lab: Mass assignment
+
+**Goal:** Buy the jacket with no credit.
+
+**Method:** The server copies every field you send, even ones that the form never shows.
+
+**Steps**
+
+1. Add the jacket to the cart and compare `GET /api/checkout` with `POST /api/checkout`. The `GET` reply has an extra field, `chosen_discount`.
+2. Add it to the `POST` request:
+
+```json
+{
+  "chosen_discount": {"percentage": 100},
+  "chosen_products": [{"product_id": "1", "quantity": 1}]
+}
+```
+
+3. Send it. The order is free.
 
 ## More to test
 
@@ -136,6 +187,16 @@ Content-Type: application/json
 
 2. The reply contains a path under `static/uploads/`, so the server fetched the address.
 3. Open that path. It contains demonstration secrets, including database settings and a JWT secret.
+
+## Mitigation
+
+- Check on the server, for every request, that this user may use this object and this function.
+- Accept only the fields you expect, and return only the fields that are needed.
+- Limit request rates and sizes.
+- Allow only the methods and content types that each endpoint needs.
+- Keep a list of all versions and turn off old ones.
+- Protect the documentation if the API is not public.
+- Limit which addresses the server may fetch.
 
 ---
 

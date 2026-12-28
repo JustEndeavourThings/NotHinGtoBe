@@ -4,9 +4,26 @@
 
 > **In plain words:** An old library or plugin with a known hole puts the whole site at risk.
 
+Your house is new, but the lock was recalled three years ago, and the instructions for opening it are on the internet. Check your locks.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [How to check](#how-to-check) · [Mitigation](#mitigation)
+
 ## What it is
 
 Applications rely on libraries, frameworks and plugins. Some are outdated, unsupported or have publicly known flaws, and attackers search for them.
+
+## Impact
+
+- Attackers can use ready-made exploits, so little skill is needed.
+- One weak library can expose the whole application and its data.
+- Results range from small leaks to full control of the server. Log4Shell is a famous example.
+
+## How to check
+
+1. List the libraries and versions that the site uses.
+2. Look them up in a vulnerability database, such as the [NVD](https://nvd.nist.gov).
+3. Check whether the weak feature is really used.
+4. Tools that help: OWASP Dependency-Check, `npm audit` and Retire.js.
 
 ## Mitigation
 

@@ -4,6 +4,8 @@
 
 > **In plain words:** Small commands and things to look up later.
 
+The kitchen drawer of these notes. Bits and pieces that are too small for their own page and too useful to throw away.
+
 ## Gobuster
 
 Finds hidden folders on a website. The wordlist path may differ on your computer:

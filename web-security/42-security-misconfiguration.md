@@ -4,9 +4,20 @@
 
 > **In plain words:** The software is fine, but it was set up in an unsafe way.
 
+The alarm system is excellent. The code is still 0000. Most break-ins on this page need no skill at all, only someone who reads the manual.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Examples](#examples) · [Mitigation](#mitigation)
+
 ## What it is
 
 An application, server or cloud service is configured insecurely, through default settings, unfinished setup or human error.
+
+## Impact
+
+- Admin access through default passwords.
+- Private data exposed, for example in open cloud storage.
+- Detailed errors that help an attacker plan.
+- Full control of the server in serious cases.
 
 ## Examples
 

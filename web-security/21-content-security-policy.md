@@ -4,7 +4,16 @@
 
 > **In plain words:** A browser rule list that limits what a page may load.
 
-**On this page:** [What it is](#what-it-is) · [Limiting scripts](#limiting-scripts) · [Bypassing CSP by policy injection](#bypassing-csp-by-policy-injection) · [Stopping clickjacking](#stopping-clickjacking)
+CSP is the bouncer at the door of your web page: "You're not on the list, you're not loading." It's a good bouncer. But what if a guest can write their own name on the list?
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Limiting scripts](#limiting-scripts) · [Labs](#labs) · [Stopping clickjacking](#stopping-clickjacking) · [Mitigation](#mitigation)
+
+<details>
+<summary><b>Jump to a lab (1)</b></summary>
+
+1. [Reflected XSS with CSP bypass](#lab-reflected-xss-with-csp-bypass)
+
+</details>
 
 ## What it is
 
@@ -15,6 +24,14 @@ Content-Security-Policy: script-src 'self'; frame-ancestors 'none'
 ```
 
 A policy has one or more directives, separated by semicolons.
+
+## Impact
+
+A missing or weak policy is not usually an attack by itself, but it removes a safety net:
+
+- XSS can run without any obstacle.
+- Stolen data can be sent to any address.
+- The page can be framed for [clickjacking](24-clickjacking.md).
 
 ## Limiting scripts
 
@@ -31,21 +48,25 @@ A policy has one or more directives, separated by semicolons.
 
 Many policies still allow images, so an `img` tag may be able to send data out. Chrome blocks some of these requests.
 
-## Bypassing CSP by policy injection
+## Labs
 
-Some sites place user input in the policy itself, often in `report-uri`. A semicolon then lets an attacker add a directive.
+### Lab: Reflected XSS with CSP bypass
 
-**Lab: reflected XSS protected by CSP**
+**Goal:** Show an alert although CSP blocks scripts.
+
+**Method:** The site copies a `token` value into its own policy. A semicolon lets you add a rule. `script-src-elem` takes priority over `script-src` for script tags.
+
+**Steps**
 
 1. Search for `<img src=1 onerror=alert(1)>`. CSP blocks it.
-2. In the response, the `report-uri` directive contains a `token` parameter that you control.
-3. Add a directive through that parameter:
+2. In the response, find `report-uri` in the policy. It contains `token`.
+3. Open this address in Chrome:
 
 ```text
 https://YOUR-LAB-ID.web-security-academy.net/?search=<script>alert(1)</script>&token=;script-src-elem 'unsafe-inline'
 ```
 
-`script-src-elem` applies only to script elements and takes priority over `script-src` for them.
+For a policy too strict for this trick, see [Dangling markup](22-dangling-markup.md).
 
 ## Stopping clickjacking
 
@@ -58,6 +79,15 @@ https://YOUR-LAB-ID.web-security-academy.net/?search=<script>alert(1)</script>&t
 - It is more flexible than `X-Frame-Options`, because it accepts several domains and wildcards.
 - It checks every parent frame.
 - Use both headers if you need to support old browsers.
+
+## Mitigation
+
+- Start with a strict policy, using a new nonce for every page load.
+- Avoid `'unsafe-inline'`, `'unsafe-eval'` and wide wildcards.
+- Never place user input in the policy.
+- Set `object-src 'none'`, `base-uri 'none'` and `frame-ancestors`.
+- Use `Content-Security-Policy-Report-Only` to test before you enforce it.
+- Treat CSP as a second layer. Still fix the XSS itself.
 
 ---
 

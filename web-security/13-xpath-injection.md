@@ -4,9 +4,19 @@
 
 > **In plain words:** Like SQL injection, but against data stored in XML.
 
+If you enjoyed SQL injection, meet its quieter cousin. Same trick, different filing cabinet. This one keeps its records in XML.
+
+**On this page:** [What it is](#what-it-is) · [Impact](#impact) · [Example](#example) · [Common test payloads](#common-test-payloads) · [Mitigation](#mitigation)
+
 ## What it is
 
 XPath is a language for finding items in an XML document. Think of it as SQL for XML trees. If user input goes into an XPath query without checks, an attacker can change the query.
+
+## Impact
+
+- Login without a valid password.
+- The whole XML document read, piece by piece.
+- XPath has no user permissions, so nothing inside the document is off limits.
 
 ## Example
 
@@ -49,6 +59,13 @@ The login query:
 '] | //user/*
 '] | //user/*[contains(text(),'admin')]
 ```
+
+## Mitigation
+
+- Use parameterized XPath queries if your library supports them.
+- Otherwise, allow only expected characters, such as letters and digits, and reject quotes.
+- Never store plain-text passwords in XML files.
+- Show users general error messages.
 
 ---
 
