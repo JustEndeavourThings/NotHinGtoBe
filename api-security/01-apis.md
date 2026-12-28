@@ -1,4 +1,4 @@
-[Home](../README.md) / [All topics](README.md) / APIs and tools
+[Home](../README.md) / [API security](README.md) / API security: start here
 
 # APIs: basics and testing
 
@@ -9,7 +9,7 @@
 | **Best fix** | Check on the server, for every request, that this user may use this object and this function. |
 | **Practice** | 3 labs, step by step |
 
-**Go to:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
+**Go to:** [What is an API?](#what-is-an-api) · [Impact](#impact) · [SOAP, REST and RPC](#soap-rest-and-rpc) · [Data formats](#data-formats) · [API types compared](#api-types-compared) · [OWASP API Security Top 10](#owasp-api-security-top-10) · [Tools](#tools) · [Labs](#labs) · [More to test](#more-to-test) · [Practice: One Request CTF](#practice-one-request-ctf) · [Practice: Vulnerable Bank](#practice-vulnerable-bank) · [Mitigation](#mitigation)
 
 ## What is an API?
 
@@ -68,6 +68,10 @@ A Java service usually works like this:
 | 8 | Security Misconfiguration | Unsafe settings | Open CORS, debug data, default passwords |
 | 9 | Improper Inventory Management | Old versions are still available | `/api/v1/` works beside `/api/v2/` |
 | 10 | Unsafe Consumption of APIs | Data from other APIs is trusted | Unchecked JSON from a partner |
+
+## Tools
+
+See [Which tool should I use?](02-choose-a-tool.md) for a guide to 12 API testing tools.
 
 ## Labs
 
@@ -144,7 +148,7 @@ Select a lab to open its steps.
 grep -oE "[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]+" response.json
 ```
 
-- *To do: check for security misconfiguration with OWASP ZAP.*
+- **Security misconfiguration:** scan the API with [OWASP ZAP](12-zap.md) or [Nuclei](13-nuclei.md).
 - **To read:** [redteamer403's web API notes](https://redteamer403.github.io/notes/web/api/)
 
 ## Practice: One Request CTF
@@ -205,4 +209,4 @@ Content-Type: application/json
 
 ---
 
-Previous: [Information disclosure](46-information-disclosure.md) | Next: [Tools and reminders](48-tools-and-reminders.md)
+Previous: [Tools and reminders](../web-security/47-tools-and-reminders.md) | Next: [Which tool should I use?](02-choose-a-tool.md)

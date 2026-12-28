@@ -99,11 +99,12 @@ Weaknesses in planning, settings and operations.
 | [Security logging and monitoring failures](./45-logging-and-monitoring.md) | An attack happens and nobody notices. | – |
 | [Information disclosure](./46-information-disclosure.md) | The site gives away details it should keep private. | 5 |
 
-### APIs and tools
+### Reminders
 
-Testing APIs, and small commands to remember.
+Small commands to remember.
 
 | Topic | What it means | Labs |
 |---|---|---|
-| [APIs: basics and testing](./47-apis.md) | How applications talk to each other, and how to check those doors are locked. | 3 |
-| [Tools and reminders](./48-tools-and-reminders.md) | Small commands and things to look up later. | – |
+| [Tools and reminders](./47-tools-and-reminders.md) | Small commands and things to look up later. | – |
+
+Testing an API? See the [API security folder](../api-security/README.md).

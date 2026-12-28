@@ -1,4 +1,4 @@
-[Home](../README.md) / [All topics](README.md) / APIs and tools
+[Home](../README.md) / [All topics](README.md) / Reminders
 
 # Tools and reminders
 
@@ -33,4 +33,4 @@ Remove-NetFirewallRule -DisplayName "Allow ICMPv4"
 
 ---
 
-Previous: [APIs: basics and testing](47-apis.md)
+Previous: [Information disclosure](46-information-disclosure.md) | Next: [APIs: basics and testing](../api-security/01-apis.md)
