@@ -1,8 +1,8 @@
-![NotHinGtoBe: web, API and mobile penetration testing notes](assets/banner.svg)
+![NotHinGtoBe: web, mobile, network and cloud penetration testing notes](assets/banner.svg)
 
 **[Contents](#contents)** · **[Getting started](#getting-started)** · **[Vulnerability index](vulnerability-index.md)** · **[About the author](#about-the-author)** · **[How to use these notes](#how-to-use-these-notes)** · **[Sources](#sources)**
 
-A structured reference for web, API and mobile application penetration testing. Each topic explains the vulnerability, its impact, how to test for it and how to fix it, in clear and simple English.
+A structured reference for penetration testing of web applications, APIs, mobile apps, networks, Windows, Active Directory and AWS. Each topic explains the weakness, its impact, how to test for it and how to fix it, in clear and simple English.
 
 ## Contents
 
@@ -12,6 +12,10 @@ A structured reference for web, API and mobile application penetration testing. 
 | **[API security](api-security/README.md)** | API basics, labs and guides for testing tools | 14 | 3 labs, 12 tools |
 | **[Android pentesting](android-pentesting/README.md)** | Static and dynamic testing of Android apps | 25 | 76 tests |
 | **[iOS pentesting](ios-pentesting/README.md)** | Static and dynamic testing of iPhone and iPad apps | 16 | 40 tests |
+| **[Network pentesting](network-pentesting/README.md)** | Scanning, service footprinting, file transfers and Metasploit | 21 | 50 tests |
+| **[Windows privilege escalation](windows-privilege-escalation/README.md)** | Checks that show whether a normal user can gain full control of a Windows host | 24 | 41 tests |
+| **[Active Directory](active-directory/README.md)** | Enumeration, attacks and defense of Windows domains | 22 | 46 tests |
+| **[Cloud security](cloud-security/README.md)** | AWS identity and access management (IAM): access, enumeration, privilege escalation and hardening | 5 | 5 tests |
 
 Select an area to see its topics:
 
@@ -69,6 +73,62 @@ Select an area to see its topics:
 
 </details>
 
+<details>
+<summary><b>Network pentesting</b></summary>
+
+| Group | Topics |
+|---|---|
+| **Start here** | [Methodology and checklist](network-pentesting/01-methodology.md) |
+| **Scanning with Nmap** | [Nmap: host discovery](network-pentesting/02-nmap-host-discovery.md) · [Nmap: port scanning](network-pentesting/03-nmap-port-scanning.md) · [Nmap: services, scripts and output](network-pentesting/04-nmap-services-scripts.md) · [Nmap: performance and firewalls](network-pentesting/05-nmap-performance-firewalls.md) |
+| **Footprinting** | [External information gathering](network-pentesting/06-external-recon.md) · [FTP and TFTP (21, 69)](network-pentesting/07-ftp-tftp.md) · [SMB (139, 445)](network-pentesting/08-smb.md) · [NFS and Rsync (111, 2049, 873)](network-pentesting/09-nfs-rsync.md) · [DNS (53)](network-pentesting/10-dns.md) · [Mail services (25, 110, 143, 993, 995)](network-pentesting/11-mail-services.md) · [SNMP (161, 162)](network-pentesting/12-snmp.md) · [Databases (1433, 1521, 3306)](network-pentesting/13-databases.md) · [IPMI (623)](network-pentesting/14-ipmi.md) · [Remote administration services](network-pentesting/15-remote-administration.md) |
+| **File transfers** | [File transfer: Windows](network-pentesting/16-file-transfer-windows.md) · [File transfer: Linux and code](network-pentesting/17-file-transfer-linux.md) · [File transfer: protection and detection](network-pentesting/18-file-transfer-protection.md) |
+| **Metasploit** | [Metasploit: basics](network-pentesting/19-metasploit-basics.md) · [Metasploit: payloads and handlers](network-pentesting/20-metasploit-payloads.md) · [Metasploit: sessions and database](network-pentesting/21-metasploit-sessions.md) |
+
+</details>
+
+<details>
+<summary><b>Windows privilege escalation</b></summary>
+
+| Group | Topics |
+|---|---|
+| **Start here** | [Windows authorization basics](windows-privilege-escalation/01-windows-basics.md) · [Tools](windows-privilege-escalation/02-tools.md) · [Enumeration checklist](windows-privilege-escalation/03-enumeration-checklist.md) |
+| **User privileges** | [Token impersonation (SeImpersonate)](windows-privilege-escalation/04-seimpersonate.md) · [SeDebugPrivilege](windows-privilege-escalation/05-sedebug.md) · [SeTakeOwnershipPrivilege](windows-privilege-escalation/06-setakeownership.md) |
+| **Privileged groups** | [Backup Operators](windows-privilege-escalation/07-backup-operators.md) · [Event Log Readers](windows-privilege-escalation/08-event-log-readers.md) · [DnsAdmins](windows-privilege-escalation/09-dnsadmins.md) · [Hyper-V Administrators](windows-privilege-escalation/10-hyper-v-administrators.md) · [Print Operators](windows-privilege-escalation/11-print-operators.md) · [Server Operators](windows-privilege-escalation/12-server-operators.md) |
+| **System weaknesses** | [User Account Control (UAC)](windows-privilege-escalation/13-user-account-control.md) · [Weak service and file permissions](windows-privilege-escalation/14-weak-permissions.md) · [Kernel exploits and old systems](windows-privilege-escalation/15-kernel-exploits.md) · [Vulnerable third-party services](windows-privilege-escalation/16-vulnerable-services.md) · [DLL injection and hijacking](windows-privilege-escalation/17-dll-injection.md) |
+| **Credentials** | [Credential hunting](windows-privilege-escalation/18-credential-hunting.md) · [Saved credentials](windows-privilege-escalation/19-saved-credentials.md) · [Pillaging](windows-privilege-escalation/20-pillaging.md) |
+| **Other techniques** | [Restricted desktop breakout](windows-privilege-escalation/21-restricted-desktop.md) · [Attacks that need a user](windows-privilege-escalation/22-user-interaction.md) · [Other techniques](windows-privilege-escalation/23-misc-techniques.md) |
+| **Defense** | [Windows hardening](windows-privilege-escalation/24-hardening.md) |
+
+</details>
+
+<details>
+<summary><b>Active Directory</b></summary>
+
+| Group | Topics |
+|---|---|
+| **Start here** | [Active Directory basics](active-directory/01-ad-basics.md) · [Tools](active-directory/02-tools.md) · [Initial enumeration](active-directory/03-initial-enumeration.md) |
+| **First access** | [LLMNR and NBT-NS poisoning](active-directory/04-llmnr-poisoning.md) · [Password spraying](active-directory/05-password-spraying.md) |
+| **Enumeration** | [Security controls](active-directory/06-security-controls.md) · [Enumeration with an account](active-directory/07-credentialed-enumeration.md) |
+| **Kerberos** | [Kerberoasting](active-directory/08-kerberoasting.md) · [AS-REP roasting](active-directory/09-as-rep-roasting.md) · [Kerberos delegation](active-directory/10-kerberos-delegation.md) |
+| **Permissions** | [Weak object permissions (ACL)](active-directory/11-acl-abuse.md) · [DCSync](active-directory/12-dcsync.md) |
+| **Lateral movement** | [Privileged access (RDP, WinRM, SQL)](active-directory/13-privileged-access.md) · [Kerberos double hop](active-directory/14-double-hop.md) |
+| **Vulnerabilities and misconfigurations** | [noPac, PrintNightmare and PetitPotam](active-directory/15-recent-vulnerabilities.md) · [Other misconfigurations](active-directory/16-misconfigurations.md) · [Group Policy abuse](active-directory/17-gpo-abuse.md) |
+| **Domain trusts** | [Domain trusts](active-directory/18-trusts.md) · [Child to parent domain](active-directory/19-child-to-parent.md) · [Cross-forest attacks](active-directory/20-cross-forest.md) |
+| **Defense** | [Active Directory hardening](active-directory/21-hardening.md) · [Active Directory auditing](active-directory/22-auditing.md) |
+
+</details>
+
+<details>
+<summary><b>Cloud security</b></summary>
+
+| Group | Topics |
+|---|---|
+| **Start here** | [AWS access and credentials](cloud-security/01-aws-access.md) · [IAM basics](cloud-security/02-iam-basics.md) |
+| **Testing** | [IAM enumeration](cloud-security/03-iam-enumeration.md) · [Policy version privilege escalation](cloud-security/04-iam-policy-versions.md) |
+| **Defense** | [AWS IAM hardening](cloud-security/05-aws-hardening.md) |
+
+</details>
+
 > [!IMPORTANT]
 > For learning and authorized testing only. Test systems you own or have written permission to test.
 
@@ -83,6 +143,10 @@ Select an area to see its topics:
 | Test an API | [Which tool should I use?](api-security/02-choose-a-tool.md) |
 | Test an Android app | [Android test checklist](android-pentesting/04-test-checklist.md) |
 | Test an iOS app | [iOS test checklist](ios-pentesting/04-test-checklist.md) |
+| Test a network | [Methodology and checklist](network-pentesting/01-methodology.md) |
+| Check a Windows host | [Enumeration checklist](windows-privilege-escalation/03-enumeration-checklist.md) |
+| Test Active Directory | [Active Directory basics](active-directory/01-ad-basics.md) |
+| Review AWS permissions | [IAM enumeration](cloud-security/03-iam-enumeration.md) |
 | Find a command | [SQLMap and SQL injection commands](web-security/09-sqlmap-and-sqli.md) |
 
 ## About the author
@@ -132,7 +196,11 @@ Each vulnerability page starts with a reference table: summary, impact, typical 
 | `api.example.com` | The API you are testing |
 | `<TOKEN>` | Your test token |
 | `com.example.app` | The name of the app you are testing |
-| `192.168.1.10` | Your computer's IP address |
+| `192.168.1.10`, `ATTACKER_IP` | Your computer's IP address |
+| `TARGET`, `HOST_IP`, `HOST01` | The host you are testing |
+| `DC_IP`, `DC01` | The domain controller |
+| `example.local` | The domain you are testing |
+| `USER`, `PASSWORD` | Your test account |
 
 </details>
 
@@ -149,4 +217,4 @@ Each vulnerability page starts with a reference table: summary, impact, typical 
 
 ## Sources
 
-[PortSwigger Web Security Academy](https://portswigger.net/web-security) (most labs), [OWASP](https://owasp.org) and [TryHackMe](https://tryhackme.com). The API and mobile pages also use the tools' official documentation and [OWASP MAS](https://mas.owasp.org).
+[PortSwigger Web Security Academy](https://portswigger.net/web-security) (most labs), [OWASP](https://owasp.org) and [TryHackMe](https://tryhackme.com). The network, Windows and Active Directory pages follow the topics of the Hack The Box CPTS path, rewritten in my own structure without lab answers. The cloud pages follow my MCRTA study. The API and mobile pages also use the tools' official documentation and [OWASP MAS](https://mas.owasp.org).

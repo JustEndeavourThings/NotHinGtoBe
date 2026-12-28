@@ -1,0 +1,125 @@
+[Home](../README.md) / [Windows privilege escalation](README.md) / Windows: System weaknesses
+
+# Weak service and file permissions
+
+| Reference | Details |
+|---|---|
+| **Summary** | Users can change programs, services or registry keys that run with high rights. |
+| **Impact** | Escalation from a normal user to `SYSTEM`. |
+| **Typical severity** | High |
+| **CWE** | [CWE-732](https://cwe.mitre.org/data/definitions/732.html), [CWE-428](https://cwe.mitre.org/data/definitions/428.html) |
+| **Tools** | SharpUp, AccessChk, icacls |
+| **Remediation** | Allow only administrators to change service files, settings and registry keys. |
+| **Practice** | 4 step-by-step tests |
+
+## What it is
+
+| Weakness | Example |
+|---|---|
+| Weak file permissions | A user can replace the service program |
+| Weak service permissions | A user can change the service path |
+| Unquoted path | `C:\Program Files\My App\app.exe` without quotation marks |
+| Weak registry permissions | A user can change `ImagePath` |
+| Writable startup program | A user can change a program that starts with Windows |
+
+## Tests
+
+Select a test to open its steps.
+
+<details>
+<summary><b>Test 1: Find weak services</b></summary>
+
+**Goal:** List services that a normal user can change.
+
+**Method:** Use a tool to find them, then confirm by hand.
+
+**Steps**
+
+1. Run the audit:
+
+```cmd
+SharpUp.exe audit
+```
+
+2. Check the program file. Look for `(F)`, `(M)` or `(W)` for `Users` or `Everyone`:
+
+```cmd
+icacls "C:\Program Files\App\service.exe"
+```
+
+3. Check the service rights:
+
+```cmd
+accesschk.exe /accepteula -quvcw SERVICE
+```
+
+4. Check the registry keys:
+
+```cmd
+accesschk.exe /accepteula "Users" -kvuqsw HKLM\SYSTEM\CurrentControlSet\Services
+```
+
+</details>
+
+<details>
+<summary><b>Test 2: Find unquoted service paths</b></summary>
+
+**Goal:** Find paths where Windows may start a different program.
+
+**Method:** List automatic services without quotation marks, then check for write access.
+
+**Steps**
+
+1. List them:
+
+```powershell
+Get-CimInstance Win32_Service | Where-Object { $_.PathName -notmatch '^"' -and $_.PathName -match ' .*\.exe' -and $_.PathName -notmatch 'C:\\Windows' } | Select Name,PathName,StartMode
+```
+
+2. Check whether a normal user can write to a folder in the path. Without write access it is only a hardening point.
+
+</details>
+
+<details>
+<summary><b>Test 3: Prove a weak service</b></summary>
+
+**Goal:** Show command execution as `SYSTEM`.
+
+**Method:** Change the setting with approval and restore it.
+
+**Steps**
+
+1. Save the original file or path.
+2. Set a harmless command, as shown in [Server Operators](12-server-operators.md).
+3. Restart the service, record the result and restore everything.
+
+</details>
+
+<details>
+<summary><b>Test 4: Review startup programs</b></summary>
+
+**Goal:** Find startup programs that users can change.
+
+**Method:** List them, then check file permissions.
+
+**Steps**
+
+1. List the programs:
+
+```powershell
+Get-CimInstance Win32_StartupCommand | Select Name,Command,Location,User
+```
+
+2. Check each file with `icacls`.
+
+</details>
+
+## Mitigation
+
+- Install programs in `Program Files` and keep the default permissions.
+- Put service paths in quotation marks.
+- Check permissions after each software installation.
+
+---
+
+Previous: [User Account Control (UAC)](13-user-account-control.md) | Next: [Kernel exploits and old systems](15-kernel-exploits.md)
